@@ -1,4 +1,5 @@
 import { allLanguages, registerLanguage } from './core/catalog.js';
+import { ExamSession } from './core/exam.js';
 import { loadMessages, t } from './core/i18n.js';
 import { setupOffline } from './core/offline.js';
 import { loadState, store } from './core/store.js';
@@ -7,7 +8,7 @@ import { createApp } from './ui/app.js';
 import { refresh } from './ui/navigation.js';
 import { applyLanguageColors } from './ui/theme.js';
 import { toast } from './ui/toast.js';
-import { restore, snapshot } from './ui/ui-state.js';
+import { restore, snapshot, ui } from './ui/ui-state.js';
 
 async function start() {
   const [, ...languages] = await Promise.all([loadMessages(), ...LANGUAGE_FACTORIES.map(create => create())]);
@@ -15,6 +16,7 @@ async function start() {
   applyLanguageColors(allLanguages());
   store.onSaveError = () => toast(t('backup.saveFailed'));
   loadState();
+  ui.exam = ExamSession.load();
 
   // Khi trang được cập nhật lúc đang mở (chỉ có ở bản xem thử), giữ nguyên bài đang làm.
   const hot = globalThis.claude?.hot;

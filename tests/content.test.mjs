@@ -20,6 +20,11 @@ test('mọi câu hỏi đều hợp lệ', () => {
       assert.ok(question.prompt && question.explanation && question.say, context);
       assert.ok(question.text || question.glyph || question.audio, context);
       assert.doesNotMatch(context, /undefined|\[object|\{\w+\}|(ask|explain)\.\w+\./, context);
+      if (question.type === 'build') {
+        const left = [...question.tiles];
+        for (const tile of question.answer.split(' ')) assert.ok(left.includes(tile) && left.splice(left.indexOf(tile), 1), context);
+        assert.ok(left.length <= 1 && question.tiles.length >= 3, context);
+      }
       if (question.type === 'choice') {
         assert.equal(new Set(question.options).size, question.options.length, context);
         assert.ok(question.options.includes(question.answer) && question.options.length >= 2, context);

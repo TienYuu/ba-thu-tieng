@@ -1,6 +1,6 @@
 /**
  * Danh mục mọi mục học. Mỗi ngôn ngữ tự đăng ký các mục của mình, phần còn lại của app chỉ biết tới:
- *   { id, lang, group, skill: 'choice' | 'draw' | 'type', kind, data, baseId?, listenable? }
+ *   { id, lang, group, skill: 'choice' | 'draw' | 'type' | 'build' | 'read', kind, data, baseId?, listenable?, isReviewable? }
  * id được ghi vào tiến độ của người học, nên không được đổi.
  */
 const languages = new Map();

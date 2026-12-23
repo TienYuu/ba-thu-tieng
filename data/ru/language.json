@@ -30,6 +30,19 @@
     {
       "id": "grammar",
       "name": "Ngữ pháp"
+    },
+    {
+      "id": "dialogue",
+      "name": "Hội thoại"
+    },
+    {
+      "id": "reading",
+      "name": "Đọc hiểu"
     }
+  ],
+  "properNouns": [
+    "Вьетнам",
+    "Москва",
+    "Россия"
   ]
 }

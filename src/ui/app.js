@@ -8,7 +8,9 @@ import { currentRoute, onNavigate, refresh } from './navigation.js';
 import { padActions } from './pad.js';
 import { say } from './say.js';
 import { cardsScreen } from './screens/cards.js';
+import { examScreen } from './screens/exam.js';
 import { homeScreen } from './screens/home.js';
+import { mistakesScreen } from './screens/mistakes.js';
 import { planScreen } from './screens/plan.js';
 import { quizRunScreen } from './screens/quiz-run.js';
 import { quizSetupScreen } from './screens/quiz-setup.js';
@@ -48,7 +50,7 @@ function showSelected() {
 
 export function createApp() {
   const languageScreens = createLanguageScreens();
-  const screens = { home: homeScreen, plan: planScreen, quiz: quizSetupScreen, run: quizRunScreen, cards: cardsScreen, write: writingScreen, stats: statsScreen, ...languageScreens };
+  const screens = { home: homeScreen, plan: planScreen, quiz: quizSetupScreen, run: quizRunScreen, cards: cardsScreen, write: writingScreen, exam: examScreen, mistakes: mistakesScreen, stats: statsScreen, ...languageScreens };
   const actions = Object.assign({}, sharedActions, ...Object.values(screens).map(screen => screen.actions));
   const inputs = Object.assign({}, ...Object.values(screens).map(screen => screen.inputs ?? {}));
   const active = () => screens[currentRoute().name] ?? homeScreen;

@@ -33,7 +33,7 @@
   "speech": { "unsupported": "Trình duyệt này không có giọng đọc.", "noVoice": "Máy chưa có giọng {language}. Tải thêm trong Cài đặt, mục Chuyển văn bản thành giọng nói." },
   "cards": { "title": "Thẻ {index}/{total}", "previous": "Thẻ trước", "next": "Thẻ tiếp", "quiz": "Làm quiz", "empty": "Bạn đã học hết phần này." },
   "quiz": {
-    "title": "Quiz", "language": "Ngôn ngữ", "allLanguages": "Cả ba", "part": "Phần", "mode": "Dạng câu", "modes": { "choice": "Trắc nghiệm", "listen": "Nghe", "write": "Viết", "mixed": "Trộn" },
+    "title": "Quiz", "language": "Ngôn ngữ", "allLanguages": "Cả ba", "part": "Phần", "mode": "Dạng câu", "modes": { "choice": "Trắc nghiệm", "listen": "Nghe", "write": "Viết", "build": "Ghép câu", "mixed": "Trộn" },
     "source": "Lấy câu từ", "sources": { "all": "Mọi mục", "seen": "Mục đã học", "weak": "Mục hay sai" }, "size": "Số câu", "start": "Bắt đầu quiz", "recent": "Kết quả gần đây",
     "empty": "Chưa có câu nào phù hợp.", "exit": "Thoát", "finish": "Xong", "right": "Đúng", "wrong": "Chưa đúng", "retrying": "Làm lại câu sai",
     "slow": "Nghe chậm", "skip": "Không nghe được, bỏ qua câu này", "allCorrect": "Đúng hết.", "missed": "Sai {count} mục. Ngày mai các mục này sẽ quay lại.",
@@ -56,7 +56,7 @@
   },
   "stats": {
     "title": "Tiến độ", "streak": "Bạn đã học {days} ngày liên tiếp.", "noStreak": "Trả lời một câu để bắt đầu chuỗi ngày học.", "week": "Số câu đã trả lời trong {days} ngày",
-    "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"], "learned": "Đã học {seen}/{total}", "mastered": "Nhớ lâu {count}", "drawing": "Viết tay", "typing": "Gõ chữ"
+    "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"], "learned": "Đã học {seen}/{total}", "mastered": "Nhớ lâu {count}", "drawing": "Viết tay", "typing": "Gõ chữ", "building": "Ghép câu", "reading": "Đọc hiểu"
   },
   "ask": {
     "radical": { "meaning": "Bộ này nghĩa là gì?", "char": "Chọn đúng bộ thủ", "byMeaning": "{meaning} (bộ {hanviet})", "pinyin": "Pinyin là gì?", "hanviet": "Âm Hán Việt là gì?", "draw": "Viết bộ {hanviet} ({pinyin})" },
@@ -64,7 +64,8 @@
     "letter": { "sound": "Chữ này đọc thế nào?", "char": "Chọn đúng chữ cái", "bySound": "Âm: {sound}", "missing": "Điền chữ còn thiếu: {meaning}", "draw": "Viết tay chữ thường này" },
     "word": { "meaning": "Từ này nghĩa là gì?", "text": "Chọn từ đúng nghĩa", "pinyin": "Pinyin là gì?", "blank": "Từ nào hợp với chỗ trống?", "listenText": "Từ nào vừa được đọc?", "listenMeaning": "Từ vừa nghe nghĩa là gì?", "listenSentence": "Câu vừa nghe nghĩa là gì?", "dictation": "Nghe rồi gõ lại", "type": "Gõ từ này bằng tiếng Nga" },
     "phrase": { "meaning": "Cụm này nghĩa là gì?", "text": "Chọn cụm đúng nghĩa", "blank": "Cụm nào hợp với chỗ trống?", "listenSentence": "Câu vừa nghe nghĩa là gì?" },
-    "verb": "{infinitive} ({meaning}), {tense}", "tense": { "use": "Đây là cách dùng của thì nào?" }, "blank": "Chọn dạng đúng"
+    "verb": "{infinitive} ({meaning}), {tense}", "tense": { "use": "Đây là cách dùng của thì nào?" }, "blank": "Chọn từ đúng cho chỗ trống",
+    "sentence": { "order": "Xếp các từ thành câu", "withExtra": "Xếp thành câu, có một từ thừa" }, "reply": "Bạn trả lời thế nào?", "gap": "Chỗ trống số {number}"
   },
   "explain": {
     "radical": "**{char}** {pinyin}, bộ {hanviet}: {meaning}.", "examples": "Ví dụ: {list}.", "pinyin": "**{char}** {pinyin}: {meaning}. Thanh {tone}.",
@@ -73,10 +74,34 @@
     "verb": "{subject} **{answer}**: {reason}.", "conjugation": "động từ nhóm {number}", "past": "{reason}, đuôi -{ending}", "future": "быть chia theo ngôi, động từ chính giữ nguyên thể",
     "tense": "**{name}**: {form}. {example}", "blank": "**{answer}**. {explanation} ({source})"
   },
+  "skills": { "draw": "viết tay", "type": "gõ chữ", "build": "ghép câu" },
+  "vocabulary": { "build": "Ghép câu" },
+  "build": { "tray": "Câu của bạn", "empty": "Chạm các từ bên dưới theo thứ tự.", "otherOrder": "Câu mẫu ở dưới. Có câu xếp được nhiều cách, nếu câu của bạn vẫn đúng thì bấm Tính là đúng." },
+  "mistakes": {
+    "title": "Sổ câu sai", "open": "Sổ câu sai: {count} mục", "subtitle": "{count} mục cần luyện thêm", "about": "Gồm các mục bạn trả lời đúng dưới {value}%. Trả lời đúng thêm vài lần thì mục đó tự rời khỏi sổ.",
+    "empty": "Chưa có mục nào hay sai. Khi bạn trả lời sai, mục đó sẽ nằm ở đây.", "practice": "Luyện {count} mục sai nhiều nhất", "practicePart": "Luyện {count} mục phần này",
+    "section": "{count} mục, đúng {value}%", "skill": "{name}, {skill}", "score": "Đúng {correct}/{seen}"
+  },
+  "practice": { "subtitle": "{dialogues} hội thoại, {readings} bài đọc", "dialogues": "Hội thoại", "readings": "Đọc hiểu" },
+  "dialogue": {
+    "intro": "Nghe câu của người kia rồi chọn câu trả lời. Chữ được giấu lúc đầu để bạn tập nghe, bấm Hiện chữ khi cần.", "start": "Bắt đầu", "hidden": "Nghe rồi trả lời", "show": "Hiện chữ",
+    "yourTurn": "Bạn trả lời thế nào?", "finished": "Xong hội thoại, đúng {correct}/{total} câu", "again": "Nghe lại từ đầu"
+  },
+  "reading": {
+    "tapHint": "Chạm từ có gạch chân để xem nghĩa.", "questions": "Câu hỏi", "gap": "({number}) ____", "help": { "none": "Chỉ bài đọc", "pinyin": "Pinyin", "translation": "Bản dịch" },
+    "known": "Đã học {seen}/{total} từ", "unread": "Chưa đọc", "finished": "Đúng {correct}/{total} câu", "again": "Làm lại bài này"
+  },
+  "exam": {
+    "title": "Đề Part 5 mini", "about": "{questions} câu trong {minutes} phút, trộn ngữ pháp, các thì và từ vựng. Chỉ biết đúng sai sau khi nộp bài.", "start": "Bắt đầu tính giờ", "resume": "Làm tiếp đề đang dở",
+    "leave": "Thoát, đồng hồ vẫn chạy", "question": "Câu {index}/{total}", "previous": "Câu trước", "skip": "Bỏ qua", "review": "Xem lại", "submit": "Nộp bài",
+    "unanswered": "Còn {count} câu chưa chọn", "allAnswered": "Đã chọn hết các câu", "reviewHint": "Chạm số câu để quay lại. Ô tô kín là câu đã chọn.",
+    "result": "Kết quả", "time": "Thời gian làm bài: {time}", "bySection": "Theo chủ điểm", "bySectionHint": "Phần yếu nhất ở trên cùng. Chạm để xem lại.", "another": "Làm đề khác",
+    "missed": "{count} câu chưa đúng", "yourAnswer": "Bạn chọn: {answer}", "blank": "bỏ trống"
+  },
   "grammar": { "subtitle": "{count} chủ điểm cơ bản", "mixed": "Quiz trộn {count} câu", "quiz": "Làm {count} câu" },
   "pinyin": { "title": "Pinyin", "subtitle": "Bốn thanh và các âm dễ nhầm", "tone": "Thanh {number}", "toneMeaning": "Thanh {tone}: {meaning}", "learn": "Học: {name}", "quiz": "Quiz nghe pinyin", "tapHint": "Chạm từng ô để nghe và so sánh." },
   "zh": {
-    "sections": { "radicals": "Bộ thủ", "writing": "Tập viết", "pinyin": "Pinyin", "words": "Từ vựng", "grammar": "Ngữ pháp" },
+    "sections": { "radicals": "Bộ thủ", "writing": "Tập viết", "pinyin": "Pinyin", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành" },
     "radicals": {
       "name": "Bộ thủ", "title": "{pinyin}, bộ {hanviet}", "subtitle": "Đã học {seen}/{total} bộ", "learn": "Học {count} bộ mới", "search": "Tìm bộ thủ", "placeholder": "Tìm: nước, thủy, shui, 水", "notFound": "Không tìm thấy bộ nào.",
       "traditional": "Phồn thể", "variants": "Dạng khác", "number": "Số thứ tự", "foundIn": "Có trong"
@@ -86,7 +111,7 @@
   },
   "ru": {
     "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ cơ bản", "grammar": "{topics} chủ điểm: giống, số nhiều và các cách" },
-    "sections": { "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp" },
+    "sections": { "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành" },
     "letters": { "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
     "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Xem thứ tự nét, tô theo mẫu, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
     "typing": { "intro": "Gõ bằng bàn phím Nga có sẵn trong app, không cần cài thêm. Không phải gõ dấu trọng âm, е và ё đều được chấp nhận.", "learn": "Gõ {count} từ mới", "again": "Gõ lại {count} từ", "score": "Đúng {correct}/{seen}", "tense": "Tập gõ dạng đúng", "learnedWords": "Gõ lại từ đã học" },
@@ -94,9 +119,10 @@
     "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: дом, nhà" } }
   },
   "en": {
-    "sections": { "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ TOEIC" },
+    "sections": { "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ TOEIC", "practice": "Luyện đề" },
     "tenses": { "subtitle": "12 thì, câu hỏi theo kiểu TOEIC Part 5", "diagnose": "Kiểm tra xem quên thì nào", "pairs": "Các cặp dễ nhầm", "use": "Dùng khi", "negative": "Phủ định", "question": "Câu hỏi", "signals": "Dấu hiệu", "pitfall": "Dễ sai" },
     "grammar": { "subtitle": "{count} chủ điểm hay gặp trong Part 5" },
+    "practice": { "subtitle": "Đề có tính giờ và bài đọc", "part": "Part {part}", "parts": { "part6": "Điền từ hoặc câu vào chỗ trống trong bài.", "part7": "Đọc rồi trả lời câu hỏi." } },
     "vocabulary": {
       "business": { "subtitle": "{count} từ hay gặp trong đề TOEIC", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: refund, hợp đồng" },
       "phrasalVerbs": { "subtitle": "{count} phrasal verb", "learn": "Học {count} cụm mới", "search": "Tìm cụm", "placeholder": "Tìm: take, off, hoãn" },

@@ -35,6 +35,10 @@
     {
       "id": "grammar",
       "name": "Ngữ pháp TOEIC"
+    },
+    {
+      "id": "reading",
+      "name": "Đọc hiểu"
     }
   ],
   "commonWords": [
@@ -42,5 +46,11 @@
     "your",
     "in",
     "a"
-  ]
+  ],
+  "properNouns": [
+    "HR",
+    "Ms.",
+    "Mr."
+  ],
+  "tensesExamWeight": 2
 }

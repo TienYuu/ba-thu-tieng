@@ -2,9 +2,10 @@
 
 App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), không cần máy chủ.
 
-- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 288 từ HSK 1 và 2, ngữ pháp cơ bản
-- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 249 từ cơ bản, giống, số nhiều và các cách
-- **Tiếng Anh:** 12 thì, ngữ pháp và từ vựng TOEIC, phrasal verb, idiom
+- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 288 từ HSK 1 và 2, ngữ pháp cơ bản, hội thoại và bài đọc
+- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 249 từ cơ bản, giống, số nhiều và các cách, hội thoại và bài đọc
+- **Tiếng Anh:** 12 thì, ngữ pháp và từ vựng TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
+- **Chung:** ôn ngắt quãng, ghép câu, sổ câu sai
 
 ## Cấu trúc
 

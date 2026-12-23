@@ -10,15 +10,17 @@ import { startCards, startQuiz, startWriting } from '../launch.js';
 import { currentHash } from '../navigation.js';
 import { tab } from '../ui-state.js';
 import { grammarPages } from './grammar.js';
+import { practicePages } from './practice.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['letters', 'writing', 'typing', 'tenses', 'words', 'grammar'];
+const SECTIONS = ['letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice'];
 
 export function createRussianScreen(language) {
   const { meta, letters, letterGroups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings } = language;
   const lang = meta.id;
   const words = vocabularyPage(language, 'words');
   const grammar = grammarPages(language);
+  const practice = practicePages(language);
   const section = () => tab('ru.section', SECTIONS[0]);
   const drawn = findItems({ lang, skill: 'draw' });
   const starterIds = starterWords.map(word => word.id);
@@ -47,6 +49,7 @@ export function createRussianScreen(language) {
     tenses: () => `<div>${tenses.map(tense => { const ids = findItems({ lang, group: tense.id, skill: 'choice' }); return row({ data: { go: `${lang}-${tense.id}` }, title: tense.name, detail: tense.summary, side: `${countSeen(ids)}/${ids.length}` }); }).join('')}</div>`,
 
     grammar: grammar.render,
+    practice: practice.render,
 
     words: () => words.render() + button(t('ru.typing.learnedWords'), { act: 'ru.typeWords' }, { style: 'outline' }),
   };
@@ -88,15 +91,16 @@ export function createRussianScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return grammar.route(param) ?? header({ lang, title: meta.name, subtitle: t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length, topics: language.topics.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
+      return grammar.route(param) ?? practice.route(param) ?? header({ lang, title: meta.name, subtitle: section() === 'practice' ? practice.subtitle() : t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length, topics: language.topics.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
         + page(pages[section()](), lang);
     },
-    detail: item => details[item.kind](item.data),
+    detail: item => details[item.kind]?.(item.data),
     writing,
     pad: { create: createInkPad, isAutomatic: false, options: { alphabet: letters.map(letter => letter.lower) } },
     actions: {
       ...words.actions,
       ...grammar.actions,
+      ...practice.actions,
       'ru.learnLetters': ({ value }) => { const ids = lettersIn(Number(value)).map(letter => letter.id); const waiting = unseen(ids); startCards(waiting.length ? waiting : ids, { lang, back: lang }); },
       'ru.quizLetters': () => startQuiz(sample(letters.map(letter => letter.id), CONFIG.batch.groupQuiz), { lang, back: lang, isTest: true }),
       'ru.write': () => { const waiting = unseen(drawn); startWriting((waiting.length ? waiting : shuffle(drawn)).slice(0, CONFIG.batch.writing), { back: lang }); },

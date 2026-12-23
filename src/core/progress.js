@@ -17,10 +17,14 @@ export const countMastered = ids => ids.filter(id => stage(id) === 'mastered').l
 /** Chỉ duyệt các mục đã học, ít hơn nhiều so với cả danh mục. */
 export function dueItems({ lang } = {}) {
   const now = today();
-  return Object.entries(store.state.cards).filter(([id, entry]) => entry.due <= now && (!lang || getItem(id).lang === lang)).map(([id]) => id);
+  return Object.entries(store.state.cards).filter(([id, entry]) => entry.due <= now && getItem(id).isReviewable !== false && (!lang || getItem(id).lang === lang)).map(([id]) => id);
 }
 export const isWeak = id => isSeen(id) && card(id).correct / card(id).seen < CONFIG.quiz.weakBelow;
 export const score = id => card(id);
+/** Các mục hay sai, mục sai nhiều nhất đứng đầu. */
+export const weakItems = ({ lang } = {}) => Object.keys(store.state.cards)
+  .filter(id => isWeak(id) && getItem(id).isReviewable !== false && (!lang || getItem(id).lang === lang))
+  .sort((a, b) => card(a).correct / card(a).seen - card(b).correct / card(b).seen || card(b).seen - card(a).seen);
 
 /** Phần trăm trả lời đúng của một nhóm mục, null khi chưa trả lời câu nào. */
 export function accuracy(ids) {

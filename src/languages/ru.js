@@ -2,12 +2,15 @@ import { t } from '../core/i18n.js';
 import { loadLanguageData } from '../core/loader.js';
 import { unseen } from '../core/progress.js';
 import { pick, pickIndex, shuffle, stripStress } from '../core/util.js';
+import { createDialogues } from './dialogues.js';
 import { askBlank, blankItems } from './grammar.js';
 import { grammarFor } from './practice.js';
+import { createReadings } from './readings.js';
+import { createSentences, sentencesFor } from './sentences.js';
 import { blankAfter, choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', confusable: 'confusable.json', keyboard: 'keyboard.json' };
+const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json', keyboard: 'keyboard.json' };
 
 export async function createRussian() {
   const data = await loadLanguageData('ru', FILES);
@@ -20,6 +23,9 @@ export async function createRussian() {
     kind: 'word', group: 'word', file: data.words, confusable: data.confusable, texts: 'ask.word',
     tokens: word => [stripStress(word.text)[0]], canDictate: true,
   });
+  const sentences = createSentences(words, { properNouns: data.meta.properNouns, addsBaseForm: true });
+  const dialogues = createDialogues(data.dialogues);
+  const readings = createReadings(data.readings, words.words);
 
   /** Từ để gõ: từ ví dụ của bảng chữ cái, rồi tới động từ nguyên thể. */
   const starterWords = [
@@ -39,6 +45,7 @@ export async function createRussian() {
     ...words.items,
     ...words.words.map(word => typedWord(word, word.id.replace('rw-', 'rtw-'), 'word')),
     ...blankItems(topics, () => 'grammar'),
+    ...sentences.items, ...dialogues.items, ...readings.items,
   ];
 
   const explainLetter = letter => [t('explain.letter', { ...letter, char: `${letter.upper} ${letter.lower}` }), letter.note].filter(Boolean).join(' ');
@@ -96,7 +103,7 @@ export async function createRussian() {
     return skill === 'type' ? { ...base, type: 'type', answer } : choice(answer, wrong, base);
   }
 
-  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair') };
+  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, reply: dialogues.question, reading: readings.question };
   const newItems = count => unseen([...lettersByGroup.map(letter => letter.id), ...words.items.map(item => item.id)]).slice(0, count);
 
   return {
@@ -108,10 +115,10 @@ export async function createRussian() {
       const ids = newItems(count);
       const isLetter = letters.some(letter => letter.id === ids[0]);
       const extra = grammarFor(topics, words.items);
-      return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : extra.length ? 'plan.withGrammar' : 'plan.ruWords', { count: ids.length, extra: extra.length }), ids, extra }];
+      return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : extra.length ? 'plan.withGrammar' : 'plan.ruWords', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] }];
     },
     vocabularies: { words },
-    topics, letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
+    dialogues, readings, topics, letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
     keyboard: data.keyboard.rows,
   };
 }

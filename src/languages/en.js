@@ -4,10 +4,12 @@ import { loadLanguageData } from '../core/loader.js';
 import { unseen } from '../core/progress.js';
 import { sample } from '../core/util.js';
 import { askBlank, blankItems } from './grammar.js';
+import { createReadings } from './readings.js';
+import { createSentences } from './sentences.js';
 import { choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', tenses: 'tenses.json', grammar: 'grammar.json', phrasalVerbs: 'phrasal-verbs.json', idioms: 'idioms.json', business: 'business.json', confusable: 'confusable.json' };
+const FILES = { meta: 'language.json', tenses: 'tenses.json', grammar: 'grammar.json', phrasalVerbs: 'phrasal-verbs.json', idioms: 'idioms.json', business: 'business.json', readings: 'readings.json', confusable: 'confusable.json' };
 
 export async function createEnglish() {
   const data = await loadLanguageData('en', FILES);
@@ -22,11 +24,14 @@ export async function createEnglish() {
   const idioms = vocabulary('idiom', data.idioms);
   const business = vocabulary('business', data.business, 'ask.word');
   const vocabularies = { business, phrasalVerbs, idioms };
+  const sentences = Object.values(vocabularies).map(entry => createSentences(entry, { properNouns: data.meta.properNouns }));
+  const readings = createReadings(data.readings);
 
   const items = [
     ...tenses.flatMap(tense => [{ id: tense.id, group: tense.group, kind: 'tenseUse', data: tense, skill: 'choice' }, ...blankItems([tense], () => tense.group)]),
     ...blankItems(topics, () => 'grammar'),
     ...Object.values(vocabularies).flatMap(vocabulary => vocabulary.items),
+    ...sentences.flatMap(entry => entry.items), ...readings.items,
   ];
 
   const askers = {
@@ -37,6 +42,8 @@ export async function createEnglish() {
     'phrasal-verb': phrasalVerbs.question,
     idiom: idioms.question,
     business: business.question,
+    sentence: sentences[0].question,
+    reading: readings.question,
   };
 
   /** Lần lượt lấy từ mỗi bộ theo CONFIG.plan.englishMix, bộ nào hết thì bỏ qua. */
@@ -64,7 +71,12 @@ export async function createEnglish() {
       const extra = grammarPractice(CONFIG.plan.grammarQuestions);
       return [{ key: 'en', name: data.meta.name, detail: t('plan.enDetail', { count: ids.length, extra: extra.length }), ids, extra }];
     },
-    vocabularies,
+    vocabularies, readings,
+    /** Các phần của đề Part 5. Các thì gộp thành một phần. */
+    get examSources() { return [
+      ...topics.map(topic => ({ id: topic.id, name: topic.name, weight: topic.examWeight, ids: topic.questions.map(question => question.id), page: `en-grammar-${topic.id}` })),
+      { id: 'tenses', name: t('en.sections.tenses'), weight: data.meta.tensesExamWeight, ids: tenses.flatMap(tense => tense.questions.map(question => question.id)), page: 'en' },
+    ]; },
     tenses, pairs, topics,
     tenseGroups: data.meta.groups.filter(group => tenses.some(tense => tense.group === group.id)),
   };

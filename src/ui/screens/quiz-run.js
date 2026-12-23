@@ -58,7 +58,16 @@ function typeBody(lang) {
   const keyboard = `<div class="keyboard" id="keyboard">${rows.map(row => `<div>${row}</div>`).join('')}<div>${key(t('typing.space'), ' ', true)}</div></div>`;
   return { body: input, panel: dock(button(t('typing.hint'), { act: 'hint' }, { style: 'outline' }) + button(t('typing.check'), { act: 'checkTyped' }, { style: 'lang' }), { lang, feedback: keyboard }) };
 }
-const bodies = { choice: optionsBody, draw: (_, lang) => drawBody(lang), type: (_, lang) => typeBody(lang) };
+function buildBody(session, lang) {
+  const { question, built, item } = session;
+  const tile = (i, className = '') => `<button class="tile ${className}" lang="${item.lang}"${dataset({ act: 'tile', value: i })}>${escape(question.tiles[i])}</button>`;
+  const rest = question.tiles.map((_, i) => (built.includes(i) ? `<span class="tile used" aria-hidden="true">${escape(question.tiles[i])}</span>` : tile(i))).join('');
+  return {
+    body: `<div class="tray" aria-label="${t('build.tray')}">${built.length ? built.map(i => tile(i, 'placed')).join('') : `<span class="dim">${t('build.empty')}</span>`}</div><div class="tiles">${rest}</div>`,
+    panel: dock(iconButton('clear', t('writing.clear'), { act: 'clearTiles' }, { disabled: !built.length }) + button(t('typing.check'), { act: 'checkBuilt' }, { style: 'lang', disabled: !built.length }), { lang }),
+  };
+}
+const bodies = { build: buildBody, choice: optionsBody, draw: (_, lang) => drawBody(lang), type: (_, lang) => typeBody(lang) };
 
 function questionView(session) {
   const { question, chosen, index, total, isRetry, back, item: { lang } } = session;
@@ -140,6 +149,17 @@ export const quizRunScreen = {
       input.value = answer.slice(0, match + 1);
       usedHint = true;
       input.focus({ preventScroll: true });
+    },
+    tile({ value }) { if (ui.quiz.pending !== undefined) return; ui.quiz.toggleTile(Number(value)); refresh(); },
+    clearTiles() { if (ui.quiz.pending !== undefined) return; ui.quiz.built = []; refresh(); },
+    checkBuilt() {
+      const { quiz } = ui;
+      if (quiz.pending !== undefined || !quiz.built.length) return;
+      const correct = quiz.builtText === quiz.question.answer;
+      buzz(correct);
+      guardTaps();
+      document.querySelector('.tray').classList.add(correct ? 'right' : 'wrong');
+      settleLater(correct, { text: correct ? '' : t('build.otherOrder'), canAppeal: !correct });
     },
     checkTyped() {
       if (ui.quiz.pending !== undefined) return;

@@ -1,7 +1,9 @@
 import { CONFIG } from '../../config.js';
+import { getItem, hasItem } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
-import { stage, unseen } from '../../core/progress.js';
-import { sample, searchable } from '../../core/util.js';
+import { isSeen, stage, unseen } from '../../core/progress.js';
+import { sample, searchable, shuffle } from '../../core/util.js';
+import { sentenceIdOf } from '../../languages/sentences.js';
 import { button, chipRow, link, listenButton, row, sayData, searchField } from '../components.js';
 import { escape, rich } from '../markup.js';
 import { startCards, startQuiz } from '../launch.js';
@@ -15,6 +17,7 @@ export function vocabularyPage(language, id) {
   const scope = `${lang}.vocabulary.${id}`;
   const text = name => t(`${scope}.${name}`);
   const current = () => words.filter(word => tab(key, '') === '' || word.topic === Number(tab(key)));
+  const sentenceIds = () => current().map(word => sentenceIdOf(word.id)).filter(hasItem);
   const stageName = { new: '', learning: t('common.learning'), mastered: t('common.mastered') };
 
   const rows = list => list.map(word => row({
@@ -34,11 +37,17 @@ export function vocabularyPage(language, id) {
       const waiting = unseen(current().map(word => word.id)).length;
       const count = Math.min(CONFIG.batch.vocabulary, waiting);
       return `${chipRow(key, [{ value: '', label: t('common.all') }, ...topics.map((name, value) => ({ value: String(value), label: name }))], tab(key, ''))}
-        ${button(count ? t(`${scope}.learn`, { count }) : t('common.allLearned'), { act: `${key}.learn` }, { style: 'lang', disabled: !count })}${button(t('common.quizPart'), { act: `${key}.quiz` }, { style: 'outline' })}
+        ${button(count ? t(`${scope}.learn`, { count }) : t('common.allLearned'), { act: `${key}.learn` }, { style: 'lang', disabled: !count })}${button(t('common.quizPart'), { act: `${key}.quiz` }, { style: 'outline' })}${sentenceIds().length ? button(t('vocabulary.build'), { act: `${key}.build` }, { style: 'outline' }) : ''}
         ${searchField(`${key}.search`, text('search'), text('placeholder'))}<div class="list" id="${key}.rows">${rows(current())}</div>`;
     },
     actions: {
       [`${key}.learn`]: () => startCards(unseen(current().map(word => word.id)).slice(0, CONFIG.batch.vocabulary), { lang, back: lang }),
+      /** Ưu tiên câu của các từ đã học, chưa đủ thì lấy thêm. */
+      [`${key}.build`]: () => {
+        const ids = shuffle(sentenceIds());
+        const known = ids.filter(id => isSeen(getItem(id).baseId));
+        startQuiz([...known, ...ids.filter(id => !known.includes(id))].slice(0, CONFIG.batch.sentences), { lang, back: lang, mode: 'build' });
+      },
       [`${key}.quiz`]: () => startQuiz(sample(current().map(word => word.id), CONFIG.batch.vocabularyQuiz), { lang, back: lang, isTest: true }),
     },
     inputs: {

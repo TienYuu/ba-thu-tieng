@@ -74,5 +74,5 @@ export function createVocabulary({ kind, group, file, confusable, tokens, texts,
   }
 
   const items = words.map(data => ({ id: data.id, group, kind, data, skill: 'choice', listenable: true }));
-  return { kind, topics: file.topics.map(topic => topic.name), words, items, question };
+  return { kind, group, explain, topics: file.topics.map(topic => topic.name), words, items, question };
 }

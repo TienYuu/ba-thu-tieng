@@ -3,7 +3,7 @@ import { shuffle, unique } from '../core/util.js';
 
 /**
  * Câu hỏi là dữ liệu thuần, giao diện quyết định cách vẽ:
- *   type: 'choice' | 'draw' | 'type'
+ *   type: 'choice' | 'draw' | 'type' | 'build' (tiles: các ô, answer: các ô đúng nối bằng dấu cách)
  *   prompt, text, hint, glyph: phần đề bài
  *   audio: chữ cần đọc, có nghĩa là câu nghe
  *   say: chữ đọc khi bấm Nghe sau khi trả lời

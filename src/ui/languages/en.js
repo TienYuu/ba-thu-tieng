@@ -5,11 +5,12 @@ import { accuracyText, bullets, button, facts, header, listenButton, page, row, 
 import { escape, rich } from '../markup.js';
 import { startQuiz } from '../launch.js';
 import { currentHash } from '../navigation.js';
-import { tab } from '../ui-state.js';
+import { tab, ui } from '../ui-state.js';
 import { grammarPages } from './grammar.js';
+import { readingPages } from './reading.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms'];
+const SECTIONS = ['tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms', 'practice'];
 
 export function createEnglishScreen(language) {
   const { meta, tenses, tenseGroups, pairs, vocabularies } = language;
@@ -18,6 +19,9 @@ export function createEnglishScreen(language) {
   const idioms = vocabularyPage(language, 'idioms');
   const business = vocabularyPage(language, 'business');
   const grammar = grammarPages(language);
+  const readings = readingPages(language);
+  /** Bài đọc của từng phần trong đề TOEIC. */
+  const readingParts = [...new Set(language.readings.list.map(reading => reading.part))];
   const section = () => tab('en.section', SECTIONS[0]);
   const questionIds = source => source.questions.map(question => question.id);
 
@@ -31,6 +35,11 @@ export function createEnglishScreen(language) {
     phrasalVerbs: { subtitle: () => t('en.vocabulary.phrasalVerbs.subtitle', { count: vocabularies.phrasalVerbs.words.length }), body: phrasalVerbs.render },
     idioms: { subtitle: () => t('en.vocabulary.idioms.subtitle', { count: vocabularies.idioms.words.length }), body: idioms.render },
     business: { subtitle: () => t('en.vocabulary.business.subtitle', { count: vocabularies.business.words.length }), body: business.render },
+    practice: {
+      subtitle: () => t('en.practice.subtitle'),
+      body: () => `<div class="note"><h2>${t('exam.title')}</h2><p>${t('exam.about', CONFIG.exam)}</p>${ui.exam && !ui.exam.finished ? button(t('exam.resume'), { act: 'resumeExam' }, { style: 'lang' }) : button(t('exam.start'), { act: 'startExam', value: lang }, { style: 'lang' })}</div>
+        ${readingParts.map(part => `<h2>${t('en.practice.part', { part })}</h2><p class="dim">${t(`en.practice.parts.part${part}`)}</p>${readings.render(reading => reading.part === part)}`).join('')}`,
+    },
     grammar: { subtitle: () => t('en.grammar.subtitle', { count: language.topics.length }), body: grammar.render },
   };
 
@@ -44,15 +53,16 @@ export function createEnglishScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return grammar.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
+      return grammar.route(param) ?? readings.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
         + page(pages[section()].body(), lang);
     },
-    detail: item => phraseDetail(item.data),
+    detail: item => (item.data.example?.marked && item.kind !== 'sentence' ? phraseDetail(item.data) : undefined),
     actions: {
       ...phrasalVerbs.actions,
       ...idioms.actions,
       ...business.actions,
       ...grammar.actions,
+      ...readings.actions,
       'en.diagnose': () => startQuiz(shuffle(tenses.flatMap(tense => sample(questionIds(tense), CONFIG.batch.questionsPerTense))), { lang, back: lang, isTest: true }),
       'en.quizTense': ({ value }) => { const tense = tenses.find(entry => entry.id === value); startQuiz(shuffle([tense.id, ...questionIds(tense)]), { lang, back: currentHash() }); },
     },

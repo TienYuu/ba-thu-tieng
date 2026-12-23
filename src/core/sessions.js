@@ -4,8 +4,8 @@ import { completeStep } from './plan.js';
 import { recordAnswer, recordTest } from './progress.js';
 import { chance } from './util.js';
 
-/** Các dạng quiz: trắc nghiệm, nghe, viết, trộn. */
-export const MODES = ['choice', 'listen', 'write', 'mixed'];
+/** Các dạng quiz: trắc nghiệm, nghe, viết, ghép câu, trộn. */
+export const MODES = ['choice', 'listen', 'write', 'build', 'mixed'];
 
 /** Một lượt quiz. Không biết gì về giao diện. */
 export class QuizSession {
@@ -19,7 +19,7 @@ export class QuizSession {
     session.#ask();
     return session;
   }
-  static restore(state) { return new QuizSession({ ...state, pending: undefined }); }
+  static restore(state) { return new QuizSession({ built: [], ...state, pending: undefined }); }
 
   get id() { return this.queue[this.index]; }
   get item() { return getItem(this.id); }
@@ -29,7 +29,8 @@ export class QuizSession {
     const listen = this.item.listenable && (this.mode === 'listen' || (this.mode === 'mixed' && chance(CONFIG.quiz.listenShare)));
     this.question = createQuestion(this.id, { listen });
     this.chosen = undefined; // lựa chọn trắc nghiệm đã bấm
-    this.pending = undefined; // kết quả viết hoặc gõ, chờ bấm Tiếp mới ghi
+    this.pending = undefined; // kết quả viết, gõ hoặc ghép câu, chờ bấm Tiếp mới ghi
+    this.built = []; // các ô đã xếp trong bài ghép câu, theo số thứ tự
   }
 
   choose(index) {
@@ -48,6 +49,13 @@ export class QuizSession {
     this.retries[id] = (this.retries[id] ?? 0) + 1;
     if (!this.isTest && this.retries[id] <= CONFIG.quiz.maxRetries) this.queue.push(id);
   }
+
+  /** Bấm một ô: đưa vào câu, bấm lần nữa thì bỏ ra. */
+  toggleTile(tile) {
+    if (this.pending !== undefined) return;
+    this.built = this.built.includes(tile) ? this.built.filter(entry => entry !== tile) : [...this.built, tile];
+  }
+  get builtText() { return this.built.map(tile => this.question.tiles[tile]).join(' '); }
 
   /** Sang câu sau. Câu viết và gõ được ghi kết quả ở đây. */
   advance() {

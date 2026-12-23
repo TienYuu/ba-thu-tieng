@@ -1,7 +1,7 @@
 import { CONFIG } from '../../config.js';
 import { allLanguages, findItems, getLanguage } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
-import { isSeen, isWeak } from '../../core/progress.js';
+import { isSeen, isWeak, weakItems } from '../../core/progress.js';
 import { MODES } from '../../core/sessions.js';
 import { ALL_LANGUAGES, store } from '../../core/store.js';
 import { sample, shuffle } from '../../core/util.js';
@@ -12,7 +12,7 @@ import { ui } from '../ui-state.js';
 
 const SOURCES = { all: () => true, seen: isSeen, weak: isWeak };
 /** Mỗi dạng quiz lấy những mục nào. */
-const FILTERS = { choice: { skill: 'choice' }, listen: { listenable: true }, write: { skill: ['draw', 'type'] }, mixed: {} };
+const FILTERS = { choice: { skill: 'choice' }, listen: { listenable: true }, write: { skill: ['draw', 'type'] }, build: { skill: 'build' }, mixed: { skill: ['choice', 'draw', 'type', 'build'] } };
 const languageName = id => (id === ALL_LANGUAGES ? t('quiz.allLanguages') : getLanguage(id).meta.name);
 
 const matching = (lang, { group, mode, source }) => findItems({ ...FILTERS[mode], lang, group: group ?? undefined }).filter(SOURCES[source]);
@@ -38,7 +38,8 @@ export const quizSetupScreen = {
     const setup = ui.quizSetup;
     const section = (title, options, key) => `<h3>${t(title)}</h3>${chips(options, setup[key], { act: 'setQuiz', key })}`;
     const groups = setup.lang === ALL_LANGUAGES ? [] : getLanguage(setup.lang).meta.groups;
-    return page(`<h1>${t('quiz.title')}</h1>
+    const weak = weakItems().length;
+    return page(`<h1>${t('quiz.title')}</h1>${weak ? button(t('mistakes.open', { count: weak }), { go: 'mistakes' }, { style: 'outline' }) : ''}
       ${section('quiz.language', [ALL_LANGUAGES, ...allLanguages().map(({ meta }) => meta.id)].map(id => ({ value: id, label: languageName(id) })), 'lang')}
       ${groups.length ? section('quiz.part', [{ value: null, label: t('common.all') }, ...groups.map(group => ({ value: group.id, label: group.name }))], 'group') : ''}
       ${section('quiz.mode', MODES.map(mode => ({ value: mode, label: t(`quiz.modes.${mode}`) })), 'mode')}

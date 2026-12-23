@@ -29,12 +29,18 @@ export const CONFIG = {
   },
 
   batch: {
-    radicals: 8, vocabulary: 8, writing: 5, typing: 8,
+    sentences: 8, radicals: 8, vocabulary: 8, writing: 5, typing: 8,
     groupQuiz: 12, vocabularyQuiz: 15, writingQuiz: 10, pinyinQuiz: 12,
     questionsPerTense: 2, questionsPerTopic: 2,
     /** Quiz viết ưu tiên chữ đã tập khi có từ bấy nhiêu chữ. */
     minPracticed: 5,
   },
+
+  /** Bài ghép câu chỉ dùng câu ví dụ có số ô trong khoảng này. */
+  sentences: { min: 3, max: 12 },
+  /** Đề TOEIC mini: Part 5 thật có 30 câu, nên làm trong khoảng 10 phút. */
+  exam: { questions: 30, minutes: 10, warnSeconds: 60 },
+  mistakes: { batch: 20 },
 
   plan: {
     defaultLevel: 'medium',
@@ -53,6 +59,8 @@ export const CONFIG = {
     /** Học được bấy nhiêu từ Trung hoặc Nga thì kế hoạch bắt đầu có câu ngữ pháp. */
     wordsBeforeGrammar: 20,
     grammarQuestions: 3,
+    /** Số câu ghép từ các từ vừa học trong ngày. */
+    buildSentences: 2,
   },
 
   backup: { minItems: 20, remindAfterDays: 7, snoozeDays: 2 },
