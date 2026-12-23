@@ -1,7 +1,7 @@
 {
   "id": "en",
   "name": "Tiếng Anh",
-  "tagline": "Các thì, ngữ pháp, cụm từ",
+  "tagline": "Các thì, ngữ pháp, từ TOEIC",
   "glyph": "Aa",
   "glyphScale": 0.7,
   "speech": "en-US",
@@ -19,6 +19,10 @@
     {
       "id": "tense-future",
       "name": "Thì tương lai"
+    },
+    {
+      "id": "business",
+      "name": "Từ vựng TOEIC"
     },
     {
       "id": "phrasal-verb",

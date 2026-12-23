@@ -1,7 +1,7 @@
 {
   "id": "zh",
   "name": "Tiếng Trung",
-  "tagline": "Pinyin, bộ thủ, từ vựng",
+  "tagline": "Pinyin, bộ thủ, từ vựng, ngữ pháp",
   "glyph": "水",
   "speech": "zh-CN",
   "color": "#d42a1c",
@@ -25,7 +25,11 @@
     },
     {
       "id": "word",
-      "name": "Từ vựng HSK 1"
+      "name": "Từ vựng HSK 1 và 2"
+    },
+    {
+      "id": "grammar",
+      "name": "Ngữ pháp"
     }
   ]
 }

@@ -19,7 +19,7 @@
     "parts": "Phần muốn học", "partsDetail": "Phần tắt đi sẽ không có mục mới. Mục đã học vẫn được nhắc ôn.",
     "done": "Xong", "review": "Ôn lại", "reviewDetail": "{count} mục đến hạn", "write": "Tập viết", "writeDetail": "{count} chữ",
     "listen": "Nghe", "listenDetail": "{count} câu từ mục đã học", "listenTooEarly": "Học vài mục mới trước, rồi quay lại phần nghe.",
-    "zhDetail": "{count} bộ thủ và từ mới", "ruLetters": "{count} chữ cái mới", "ruWords": "{count} từ mới", "enDetail": "{count} cụm, {extra} câu ngữ pháp"
+    "zhDetail": "{count} bộ thủ và từ mới", "ruLetters": "{count} chữ cái mới", "ruWords": "{count} từ mới", "withGrammar": "{count} mục, {extra} câu ngữ pháp", "enDetail": "{count} từ và cụm, {extra} câu ngữ pháp"
   },
   "backup": {
     "title": "Sao lưu", "reminder": "Đã {days} ngày chưa sao lưu.", "onlyHere": "Tiến độ chỉ nằm trên máy này.", "now": "Sao lưu ngay", "later": "Để sau",
@@ -62,7 +62,7 @@
     "radical": { "meaning": "Bộ này nghĩa là gì?", "char": "Chọn đúng bộ thủ", "byMeaning": "{meaning} (bộ {hanviet})", "pinyin": "Pinyin là gì?", "hanviet": "Âm Hán Việt là gì?", "draw": "Viết bộ {hanviet} ({pinyin})" },
     "pinyin": { "whichTone": "Đây là thanh mấy?", "hearTone": "Bạn nghe thấy thanh nào?", "hearSound": "Bạn nghe thấy âm nào?" },
     "letter": { "sound": "Chữ này đọc thế nào?", "char": "Chọn đúng chữ cái", "bySound": "Âm: {sound}", "missing": "Điền chữ còn thiếu: {meaning}", "draw": "Viết tay chữ thường này" },
-    "word": { "meaning": "Từ này nghĩa là gì?", "text": "Chọn từ đúng nghĩa", "pinyin": "Pinyin là gì?", "blank": "Từ nào hợp với chỗ trống?", "listenText": "Từ nào vừa được đọc?", "listenMeaning": "Từ vừa nghe nghĩa là gì?", "dictation": "Nghe rồi gõ lại", "type": "Gõ từ này bằng tiếng Nga" },
+    "word": { "meaning": "Từ này nghĩa là gì?", "text": "Chọn từ đúng nghĩa", "pinyin": "Pinyin là gì?", "blank": "Từ nào hợp với chỗ trống?", "listenText": "Từ nào vừa được đọc?", "listenMeaning": "Từ vừa nghe nghĩa là gì?", "listenSentence": "Câu vừa nghe nghĩa là gì?", "dictation": "Nghe rồi gõ lại", "type": "Gõ từ này bằng tiếng Nga" },
     "phrase": { "meaning": "Cụm này nghĩa là gì?", "text": "Chọn cụm đúng nghĩa", "blank": "Cụm nào hợp với chỗ trống?", "listenSentence": "Câu vừa nghe nghĩa là gì?" },
     "verb": "{infinitive} ({meaning}), {tense}", "tense": { "use": "Đây là cách dùng của thì nào?" }, "blank": "Chọn dạng đúng"
   },
@@ -73,19 +73,20 @@
     "verb": "{subject} **{answer}**: {reason}.", "conjugation": "động từ nhóm {number}", "past": "{reason}, đuôi -{ending}", "future": "быть chia theo ngôi, động từ chính giữ nguyên thể",
     "tense": "**{name}**: {form}. {example}", "blank": "**{answer}**. {explanation} ({source})"
   },
+  "grammar": { "subtitle": "{count} chủ điểm cơ bản", "mixed": "Quiz trộn {count} câu", "quiz": "Làm {count} câu" },
   "pinyin": { "title": "Pinyin", "subtitle": "Bốn thanh và các âm dễ nhầm", "tone": "Thanh {number}", "toneMeaning": "Thanh {tone}: {meaning}", "learn": "Học: {name}", "quiz": "Quiz nghe pinyin", "tapHint": "Chạm từng ô để nghe và so sánh." },
   "zh": {
-    "sections": { "radicals": "Bộ thủ", "writing": "Tập viết", "pinyin": "Pinyin", "words": "Từ vựng" },
+    "sections": { "radicals": "Bộ thủ", "writing": "Tập viết", "pinyin": "Pinyin", "words": "Từ vựng", "grammar": "Ngữ pháp" },
     "radicals": {
       "name": "Bộ thủ", "title": "{pinyin}, bộ {hanviet}", "subtitle": "Đã học {seen}/{total} bộ", "learn": "Học {count} bộ mới", "search": "Tìm bộ thủ", "placeholder": "Tìm: nước, thủy, shui, 水", "notFound": "Không tìm thấy bộ nào.",
       "traditional": "Phồn thể", "variants": "Dạng khác", "number": "Số thứ tự", "foundIn": "Có trong"
     },
     "writing": { "subtitle": "Đã tập viết {seen}/{total} bộ", "learn": "Tập viết {count} bộ mới", "again": "Tập viết lại {count} bộ", "quiz": "Quiz viết theo trí nhớ", "tapHint": "Chạm một ô để xem thứ tự nét và tập viết.", "title": "Bộ {hanviet}, {pinyin}: {meaning}", "exampleTitle": "{char} {meaning}, có bộ {hanviet}" },
-    "vocabulary": { "words": { "subtitle": "{count} từ HSK 1, có âm Hán Việt", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: 学, xue, học", "hanviet": "Hán Việt" } }
+    "vocabulary": { "words": { "subtitle": "{count} từ HSK 1 và 2, có âm Hán Việt", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: 学, xue, học", "hanviet": "Hán Việt" } }
   },
   "ru": {
-    "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ cơ bản" },
-    "sections": { "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng" },
+    "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ cơ bản", "grammar": "{topics} chủ điểm: giống, số nhiều và các cách" },
+    "sections": { "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp" },
     "letters": { "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
     "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Xem thứ tự nét, tô theo mẫu, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
     "typing": { "intro": "Gõ bằng bàn phím Nga có sẵn trong app, không cần cài thêm. Không phải gõ dấu trọng âm, е và ё đều được chấp nhận.", "learn": "Gõ {count} từ mới", "again": "Gõ lại {count} từ", "score": "Đúng {correct}/{seen}", "tense": "Tập gõ dạng đúng", "learnedWords": "Gõ lại từ đã học" },
@@ -93,10 +94,11 @@
     "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: дом, nhà" } }
   },
   "en": {
-    "sections": { "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp TOEIC" },
+    "sections": { "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ TOEIC" },
     "tenses": { "subtitle": "12 thì, câu hỏi theo kiểu TOEIC Part 5", "diagnose": "Kiểm tra xem quên thì nào", "pairs": "Các cặp dễ nhầm", "use": "Dùng khi", "negative": "Phủ định", "question": "Câu hỏi", "signals": "Dấu hiệu", "pitfall": "Dễ sai" },
-    "grammar": { "subtitle": "{count} chủ điểm hay gặp trong Part 5", "mixed": "Quiz trộn {count} câu", "quiz": "Làm {count} câu Part 5" },
+    "grammar": { "subtitle": "{count} chủ điểm hay gặp trong Part 5" },
     "vocabulary": {
+      "business": { "subtitle": "{count} từ hay gặp trong đề TOEIC", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: refund, hợp đồng" },
       "phrasalVerbs": { "subtitle": "{count} phrasal verb", "learn": "Học {count} cụm mới", "search": "Tìm cụm", "placeholder": "Tìm: take, off, hoãn" },
       "idioms": { "subtitle": "{count} idiom", "learn": "Học {count} cụm mới", "search": "Tìm cụm", "placeholder": "Tìm: ice, dễ, bí mật" }
     }

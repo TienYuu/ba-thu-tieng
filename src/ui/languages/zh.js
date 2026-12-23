@@ -9,9 +9,10 @@ import { dataset, escape } from '../markup.js';
 import { startCards, startQuiz, startWriting } from '../launch.js';
 import { currentHash } from '../navigation.js';
 import { tab } from '../ui-state.js';
+import { grammarPages } from './grammar.js';
 import { exampleHtml, vocabularyPage } from './vocabulary.js';
 
-const SECTIONS = ['radicals', 'writing', 'pinyin', 'words'];
+const SECTIONS = ['radicals', 'writing', 'pinyin', 'words', 'grammar'];
 /** Đường nét biểu diễn cao độ của bốn thanh. */
 const CONTOURS = { 1: 'M8 8H52', 2: 'M8 24L52 7', 3: 'M8 24Q24 46 34 36T52 16', 4: 'M8 7L52 38' };
 const contour = tone => `<svg viewBox="0 0 60 44" width="60" height="44" aria-hidden="true"><path d="M4 6H56M4 22H56M4 38H56" stroke="currentColor" opacity=".18"/><path d="${CONTOURS[tone]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -20,6 +21,7 @@ export function createChineseScreen(language) {
   const { meta, radicals, levels, pinyin, nextPinyinSet, radicalById } = language;
   const lang = meta.id;
   const words = vocabularyPage(language, 'words');
+  const grammar = grammarPages(language);
   const section = () => tab('zh.section', SECTIONS[0]);
   const level = () => tab('zh.level', levels[0].id);
   const isWriting = () => section() === 'writing';
@@ -64,6 +66,7 @@ export function createChineseScreen(language) {
     writing: { subtitle: () => t('zh.writing.subtitle', count('draw')), body: radicalsPage },
     pinyin: { subtitle: () => t('pinyin.subtitle'), body: pinyinPage },
     words: { subtitle: () => t('zh.vocabulary.words.subtitle', { count: language.vocabularies.words.words.length }), body: words.render },
+    grammar: { subtitle: () => t('grammar.subtitle', { count: language.topics.length }), body: grammar.render },
   };
 
   /* ----- Thẻ chi tiết ----- */
@@ -95,13 +98,14 @@ export function createChineseScreen(language) {
   };
 
   return {
-    render: () => header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('zh.section', SECTIONS.map(value => ({ value, label: t(`zh.sections.${value}`) })), section()) })
+    render: param => grammar.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('zh.section', SECTIONS.map(value => ({ value, label: t(`zh.sections.${value}`) })), section()) })
       + page(pages[section()].body(), lang),
     detail: item => details[item.kind](item.data),
     writing,
     pad: { create: createHanziPad, isAutomatic: true, options: {} },
     actions: {
       ...words.actions,
+      ...grammar.actions,
       'zh.learnRadicals': () => startCards(unseen(levelItems('choice')).slice(0, CONFIG.batch.radicals), { lang, back: lang }),
       'zh.quizRadicals': () => startQuiz(sample(levelItems('choice'), CONFIG.batch.groupQuiz), { lang, back: currentHash(), isTest: true }),
       'zh.write': () => { const waiting = unseen(levelItems('draw')); startWriting((waiting.length ? waiting : shuffle(levelItems('draw'))).slice(0, CONFIG.batch.writing), { back: lang }); },

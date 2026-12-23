@@ -2,15 +2,18 @@ import { t } from '../core/i18n.js';
 import { loadLanguageData } from '../core/loader.js';
 import { unseen } from '../core/progress.js';
 import { pick, pickIndex, shuffle, stripStress } from '../core/util.js';
+import { askBlank, blankItems } from './grammar.js';
+import { grammarFor } from './practice.js';
 import { blankAfter, choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', confusable: 'confusable.json', keyboard: 'keyboard.json' };
+const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', confusable: 'confusable.json', keyboard: 'keyboard.json' };
 
 export async function createRussian() {
   const data = await loadLanguageData('ru', FILES);
   const { letters } = data.letters;
   const { verbs } = data.verbs;
+  const { topics } = data.topics;
   const { pronouns, futureBe, pastEndings, pastSubjects, tenses } = data.grammar;
   const lettersByGroup = [...letters].sort((a, b) => a.group - b.group);
   const words = createVocabulary({
@@ -35,6 +38,7 @@ export async function createRussian() {
     ])),
     ...words.items,
     ...words.words.map(word => typedWord(word, word.id.replace('rw-', 'rtw-'), 'word')),
+    ...blankItems(topics, () => 'grammar'),
   ];
 
   const explainLetter = letter => [t('explain.letter', { ...letter, char: `${letter.upper} ${letter.lower}` }), letter.note].filter(Boolean).join(' ');
@@ -92,7 +96,7 @@ export async function createRussian() {
     return skill === 'type' ? { ...base, type: 'type', answer } : choice(answer, wrong, base);
   }
 
-  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question };
+  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair') };
   const newItems = count => unseen([...lettersByGroup.map(letter => letter.id), ...words.items.map(item => item.id)]).slice(0, count);
 
   return {
@@ -103,10 +107,11 @@ export async function createRussian() {
     planSteps(count) {
       const ids = newItems(count);
       const isLetter = letters.some(letter => letter.id === ids[0]);
-      return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : 'plan.ruWords', { count: ids.length }), ids }];
+      const extra = grammarFor(topics, words.items);
+      return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : extra.length ? 'plan.withGrammar' : 'plan.ruWords', { count: ids.length, extra: extra.length }), ids, extra }];
     },
     vocabularies: { words },
-    letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
+    topics, letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
     keyboard: data.keyboard.rows,
   };
 }

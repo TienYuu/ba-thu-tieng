@@ -1,7 +1,7 @@
 {
   "id": "ru",
   "name": "Tiếng Nga",
-  "tagline": "Chữ cái, từ vựng, các thì",
+  "tagline": "Chữ cái, từ vựng, ngữ pháp",
   "glyph": "Ж",
   "speech": "ru-RU",
   "color": "#1745cf",
@@ -26,6 +26,10 @@
     {
       "id": "word",
       "name": "Từ vựng"
+    },
+    {
+      "id": "grammar",
+      "name": "Ngữ pháp"
     }
   ]
 }

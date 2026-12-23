@@ -48,8 +48,10 @@ export const CONFIG = {
     pauseFactor: 3,
     minHeard: 4,
     radicalShare: 0.6,
-    /** Cứ bấy nhiêu cụm tiếng Anh thì có một idiom. */
-    idiomEvery: 3,
+    /** Thứ tự xen kẽ các bộ từ tiếng Anh. */
+    englishMix: ['business', 'phrasalVerbs', 'business', 'phrasalVerbs', 'idioms'],
+    /** Học được bấy nhiêu từ Trung hoặc Nga thì kế hoạch bắt đầu có câu ngữ pháp. */
+    wordsBeforeGrammar: 20,
     grammarQuestions: 3,
   },
 
