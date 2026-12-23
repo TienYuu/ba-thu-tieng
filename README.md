@@ -1,28 +1,60 @@
 # Ba thứ tiếng
 
-App tự học ba thứ tiếng, có kế hoạch mỗi ngày. Tiếng Trung: pinyin, 214 bộ thủ, tập viết, 150 từ HSK 1. Tiếng Nga: chữ cái, viết tay, gõ từ, các thì, 146 từ cơ bản. Tiếng Anh: 12 thì, ngữ pháp TOEIC, phrasal verb và idiom. Chạy offline sau lần mở đầu tiên.
+App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), không cần máy chủ.
+
+- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 150 từ HSK 1
+- **Tiếng Nga:** chữ cái, viết tay, gõ từ, ba thì, 146 từ cơ bản
+- **Tiếng Anh:** 12 thì, ngữ pháp TOEIC, phrasal verb, idiom
+
+## Cấu trúc
+
+```
+data/<ngôn ngữ>/   Nội dung bài học, chỉ là JSON
+i18n/vi.json       Mọi chữ hiện trên giao diện
+css/               tokens (màu, font), base, components, screens
+src/
+  config.js        Mọi con số chỉnh được: lịch ôn, mức học, ngưỡng chấm...
+  core/            Lõi: danh mục, tiến độ, kế hoạch, phiên học, lưu trữ. Không biết gì về giao diện
+  languages/       Biến dữ liệu của từng ngôn ngữ thành mục học và câu hỏi
+  writing/         Khung viết và cách chấm
+  ui/              Màn hình và điều khiển
+vendor/            Thư viện ngoài
+tools/, tests/     Tạo danh sách offline, kiểm tra tự động
+```
+
+Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. Phần bên phải không bao giờ gọi ngược lại `ui`, có kiểm tra tự động cho việc này.
+
+## Hay sửa gì thì vào đâu
+
+| Muốn | Sửa |
+|---|---|
+| Sửa nghĩa, thêm từ, thêm câu | `data/<ngôn ngữ>/*.json` |
+| Đổi chữ trên nút, tiêu đề, lời hỏi | `i18n/vi.json` |
+| Đổi lịch ôn, số mục mỗi ngày, độ khắt khe khi chấm chữ | `src/config.js` |
+| Đổi màu của một ngôn ngữ | `color` trong `data/<ngôn ngữ>/language.json` |
+| Thêm ngôn ngữ | Thư mục trong `data/`, một file trong `src/languages/`, một file trong `src/ui/languages/`, rồi thêm vào hai file `index.js` |
+
+**Không đổi `id` của mục đã có**, vì tiến độ của người học được ghi theo `id`. Mục mới thì đặt `id` mới.
+
+Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**đậm**` để in đậm.
+
+## Sau mỗi lần sửa
+
+```
+npm run build   # cập nhật danh sách file offline và mã phiên bản
+npm test        # 15 kiểm tra: nội dung, tiến độ, cấu trúc
+npm start       # mở thử ở http://localhost:8000
+```
+
+Cần Node.js 22 trở lên, không phải cài thêm thư viện nào. Quên chạy `build` thì điện thoại đã cài app sẽ không nhận bản mới.
 
 ## Đưa lên GitHub Pages
 
-1. Tạo một repo công khai trên GitHub.
-2. Chọn **Add file > Upload files**, kéo toàn bộ nội dung thư mục này vào (cả `fonts` và `licenses`), rồi bấm **Commit changes**.
-3. Vào **Settings > Pages**, chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, rồi **Save**.
-4. Đợi vài phút, mở địa chỉ hiện trong mục Pages bằng Chrome trên điện thoại.
-5. Chờ dòng "Đã lưu xong", rồi chọn **Cài lên màn hình chính**.
-
-## Cập nhật bản mới
-
-Tải các file mới lên đúng repo cũ để ghi đè. Mở app khi có mạng, chờ dòng "Đã tải bản mới", rồi đóng và mở lại. Tiến độ học được giữ nguyên.
-
-## Sửa nội dung
-
-- `radicals.js`: 214 bộ thủ
-- `content.js`: tiếng Nga và các thì tiếng Anh
-- `phrases.js`: phrasal verb và idiom
-- `vocab.js`: từ vựng Trung, Nga và các nhóm pinyin
-- `grammar.js`: ngữ pháp TOEIC
+**Settings > Pages > Deploy from a branch**, nhánh `main`, thư mục `/ (root)`. Mở địa chỉ bằng Chrome trên điện thoại, chờ dòng "Đã lưu xong", rồi chọn **Cài lên màn hình chính**.
 
 ## Nguồn dùng lại
+
+Giấy phép nằm trong `licenses/`.
 
 - Hanzi Writer (MIT), dữ liệu nét chữ từ Make Me a Hanzi (Arphic Public License)
 - Font Unbounded và Marck Script (SIL Open Font License)

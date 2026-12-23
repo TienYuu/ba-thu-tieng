@@ -1,0 +1,60 @@
+main { max-width: 640px; margin: auto; padding: 0 0 96px; min-height: 100%; }
+.pad { padding: 18px; }
+.stack { display: grid; gap: 14px; }
+.stack.small { gap: 8px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row > button { white-space: nowrap; }
+.row .btn { flex: 1; padding-inline: 8px; white-space: normal; }
+.between { justify-content: space-between; }
+.grow { flex: 1; }
+.dim { color: var(--dim); }
+.large { font-size: 22px; }
+.strong { font-size: 22px; font-weight: 700; }
+.hand { font-family: var(--hand); font-size: 1.5em; line-height: 1; }
+
+.btn { display: block; width: 100%; padding: 13px 18px; border-radius: 10px; font-weight: 700; text-align: center; background: var(--ink); color: var(--bg); }
+.btn.lang { background: var(--lang); color: var(--on-lang); }
+.btn.outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.btn.on-color { background: color-mix(in srgb, var(--on-lang) 18%, transparent); color: var(--on-lang); white-space: nowrap; }
+.btn:disabled { opacity: .45; }
+.link { padding: 0; font-weight: 700; text-decoration: underline; }
+
+.head { background: var(--lang); color: var(--on-lang); padding: 10px 18px 22px; }
+.head.tight { padding-bottom: 14px; }
+.head button { padding: 0; font-weight: 600; }
+
+nav { position: fixed; inset: auto 0 0; background: var(--bg); border-top: 1px solid var(--line); z-index: 5; }
+nav div { max-width: 640px; margin: auto; display: flex; }
+nav a { flex: 1; display: grid; place-items: center; min-height: 58px; color: var(--dim); text-decoration: none; font-weight: 600; font-size: 15px; }
+nav a[aria-current] { color: var(--ink); box-shadow: inset 0 4px var(--ink); }
+
+.bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, currentColor 25%, transparent); overflow: hidden; }
+.bar i { display: block; height: 100%; background: currentColor; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { padding: 8px 14px; border-radius: 22px; box-shadow: inset 0 0 0 2px var(--line); font-weight: 600; }
+.chips.large button { font-size: 24px; }
+.chips [aria-pressed=true] { background: var(--ink); color: var(--bg); box-shadow: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
+.cell { border-radius: 10px; background: var(--soft); padding: 8px 2px 6px; text-align: center; font-size: 13px; line-height: 1.25; border-bottom: 5px solid var(--line); }
+.cell b { display: block; font-size: 30px; line-height: 1.25; font-weight: 500; }
+.cell b.hand { font-size: 38px; line-height: 1.45; }
+.cell .reading { font-size: 17px; font-weight: 600; }
+.cell.learning { border-color: var(--lang); }
+.cell.mastered { background: var(--lang); color: var(--on-lang); border-color: var(--lang); }
+
+.item { display: flex; width: 100%; gap: 12px; align-items: center; justify-content: space-between; text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.item > span:last-child { flex: none; white-space: nowrap; font-size: 14px; color: var(--dim); }
+
+.card { background: var(--lang); color: var(--on-lang); border-radius: 18px; padding: 26px 20px; text-align: center; display: grid; gap: 8px; justify-items: center; }
+.card .btn { width: auto; }
+.card .title { font-size: 24px; }
+.card .word { font-size: 68px; line-height: 1.2; }
+.huge { font-size: 104px; line-height: 1.1; font-weight: 500; }
+.note { background: var(--soft); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
+
+dialog { border: 0; border-radius: 18px; padding: 0; width: min(92vw, 420px); background: var(--bg); color: var(--ink); }
+dialog::backdrop { background: #000a; }
+#toast { position: fixed; left: 50%; bottom: 74px; translate: -50% 0; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; z-index: 9; width: max-content; max-width: 90vw; pointer-events: none; }
+#toast:empty { display: none; }

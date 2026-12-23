@@ -1,0 +1,42 @@
+{
+  "id": "en",
+  "name": "Tiếng Anh",
+  "tagline": "Các thì, ngữ pháp, cụm từ",
+  "glyph": "Aa",
+  "glyphScale": 0.7,
+  "speech": "en-US",
+  "color": "#ffc420",
+  "onColor": "#1b1500",
+  "groups": [
+    {
+      "id": "tense-present",
+      "name": "Thì hiện tại"
+    },
+    {
+      "id": "tense-past",
+      "name": "Thì quá khứ"
+    },
+    {
+      "id": "tense-future",
+      "name": "Thì tương lai"
+    },
+    {
+      "id": "phrasal-verb",
+      "name": "Phrasal verb"
+    },
+    {
+      "id": "idiom",
+      "name": "Idiom"
+    },
+    {
+      "id": "grammar",
+      "name": "Ngữ pháp TOEIC"
+    }
+  ],
+  "commonWords": [
+    "the",
+    "your",
+    "in",
+    "a"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "note": "Thanh nhẹ không có dấu, đọc ngắn và nhẹ: ma trong 妈妈 māma. Hai thanh 3 đứng liền nhau thì chữ đầu đọc thành thanh 2: 你好 đọc là ní hǎo.",
+  "tones": [
+    {"number":1,"description":"Cao và đều, như thanh ngang nhưng cao hơn"},
+    {"number":2,"description":"Đi lên, như thanh sắc"},
+    {"number":3,"description":"Xuống thấp rồi lên nhẹ, gần thanh hỏi"},
+    {"number":4,"description":"Rơi nhanh từ cao xuống, dứt khoát"}
+  ],
+  "sets": [
+    {"name":"Bốn thanh với ma","compares":"tone","items":[{"id":"py0-0","char":"妈","pinyin":"mā","tone":1,"meaning":"mẹ"},{"id":"py0-1","char":"麻","pinyin":"má","tone":2,"meaning":"cây gai"},{"id":"py0-2","char":"马","pinyin":"mǎ","tone":3,"meaning":"con ngựa"},{"id":"py0-3","char":"骂","pinyin":"mà","tone":4,"meaning":"mắng"}]},
+    {"name":"Bốn thanh với ba","compares":"tone","items":[{"id":"py1-0","char":"八","pinyin":"bā","tone":1,"meaning":"tám"},{"id":"py1-1","char":"拔","pinyin":"bá","tone":2,"meaning":"nhổ"},{"id":"py1-2","char":"把","pinyin":"bǎ","tone":3,"meaning":"cầm nắm"},{"id":"py1-3","char":"爸","pinyin":"bà","tone":4,"meaning":"bố"}]},
+    {"name":"b và p","compares":"sound","note":"b giống p không bật hơi (gần âm b tiếng Việt nhưng không rung). p là âm đó kèm một luồng hơi mạnh.","items":[{"id":"py2-0","char":"爸","pinyin":"bà","tone":4,"meaning":"bố"},{"id":"py2-1","char":"怕","pinyin":"pà","tone":4,"meaning":"sợ"}]},
+    {"name":"Bốn thanh với tang","compares":"tone","items":[{"id":"py3-0","char":"汤","pinyin":"tāng","tone":1,"meaning":"canh"},{"id":"py3-1","char":"糖","pinyin":"táng","tone":2,"meaning":"đường ăn"},{"id":"py3-2","char":"躺","pinyin":"tǎng","tone":3,"meaning":"nằm"},{"id":"py3-3","char":"烫","pinyin":"tàng","tone":4,"meaning":"bỏng"}]},
+    {"name":"d và t","compares":"sound","note":"d giống t tiếng Việt. t giống th tiếng Việt.","items":[{"id":"py4-0","char":"大","pinyin":"dà","tone":4,"meaning":"to"},{"id":"py4-1","char":"踏","pinyin":"tà","tone":4,"meaning":"giẫm"}]},
+    {"name":"Bốn thanh với yi","compares":"tone","items":[{"id":"py5-0","char":"衣","pinyin":"yī","tone":1,"meaning":"áo"},{"id":"py5-1","char":"姨","pinyin":"yí","tone":2,"meaning":"dì"},{"id":"py5-2","char":"椅","pinyin":"yǐ","tone":3,"meaning":"ghế"},{"id":"py5-3","char":"易","pinyin":"yì","tone":4,"meaning":"dễ"}]},
+    {"name":"g và k","compares":"sound","note":"g giống c tiếng Việt. k là âm c bật hơi, không phải kh.","items":[{"id":"py6-0","char":"哥","pinyin":"gē","tone":1,"meaning":"anh trai"},{"id":"py6-1","char":"科","pinyin":"kē","tone":1,"meaning":"khoa"}]},
+    {"name":"Bốn thanh với mao","compares":"tone","items":[{"id":"py7-0","char":"猫","pinyin":"māo","tone":1,"meaning":"mèo"},{"id":"py7-1","char":"毛","pinyin":"máo","tone":2,"meaning":"lông"},{"id":"py7-2","char":"卯","pinyin":"mǎo","tone":3,"meaning":"chi Mão"},{"id":"py7-3","char":"帽","pinyin":"mào","tone":4,"meaning":"mũ"}]},
+    {"name":"zh, z, j","compares":"sound","note":"zh gần tr cong lưỡi, z gần ch nhưng đầu lưỡi chạm răng, j gần ch với lưỡi bẹt và miệng cười.","items":[{"id":"py8-0","char":"知","pinyin":"zhī","tone":1,"meaning":"biết"},{"id":"py8-1","char":"资","pinyin":"zī","tone":1,"meaning":"tư (vốn)"},{"id":"py8-2","char":"鸡","pinyin":"jī","tone":1,"meaning":"gà"}]},
+    {"name":"Bốn thanh với qing","compares":"tone","items":[{"id":"py9-0","char":"青","pinyin":"qīng","tone":1,"meaning":"xanh"},{"id":"py9-1","char":"情","pinyin":"qíng","tone":2,"meaning":"tình"},{"id":"py9-2","char":"请","pinyin":"qǐng","tone":3,"meaning":"mời"},{"id":"py9-3","char":"庆","pinyin":"qìng","tone":4,"meaning":"mừng"}]},
+    {"name":"ch, c, q","compares":"sound","note":"Là zh, z, j thêm bật hơi mạnh.","items":[{"id":"py10-0","char":"吃","pinyin":"chī","tone":1,"meaning":"ăn"},{"id":"py10-1","char":"疵","pinyin":"cī","tone":1,"meaning":"tì vết"},{"id":"py10-2","char":"七","pinyin":"qī","tone":1,"meaning":"bảy"}]},
+    {"name":"Bốn thanh với shi","compares":"tone","items":[{"id":"py11-0","char":"诗","pinyin":"shī","tone":1,"meaning":"thơ"},{"id":"py11-1","char":"十","pinyin":"shí","tone":2,"meaning":"mười"},{"id":"py11-2","char":"使","pinyin":"shǐ","tone":3,"meaning":"khiến"},{"id":"py11-3","char":"是","pinyin":"shì","tone":4,"meaning":"là"}]},
+    {"name":"sh, s, x","compares":"sound","note":"sh gần s cong lưỡi, s gần x tiếng Việt, x gần x nhưng lưỡi bẹt và miệng cười.","items":[{"id":"py12-0","char":"是","pinyin":"shì","tone":4,"meaning":"là"},{"id":"py12-1","char":"四","pinyin":"sì","tone":4,"meaning":"bốn"},{"id":"py12-2","char":"细","pinyin":"xì","tone":4,"meaning":"nhỏ mịn"}]},
+    {"name":"Bốn thanh với chuang","compares":"tone","items":[{"id":"py13-0","char":"窗","pinyin":"chuāng","tone":1,"meaning":"cửa sổ"},{"id":"py13-1","char":"床","pinyin":"chuáng","tone":2,"meaning":"giường"},{"id":"py13-2","char":"闯","pinyin":"chuǎng","tone":3,"meaning":"xông vào"},{"id":"py13-3","char":"创","pinyin":"chuàng","tone":4,"meaning":"sáng tạo"}]},
+    {"name":"n và l","compares":"sound","items":[{"id":"py14-0","char":"南","pinyin":"nán","tone":2,"meaning":"phía nam"},{"id":"py14-1","char":"蓝","pinyin":"lán","tone":2,"meaning":"xanh lam"}]},
+    {"name":"i, u, ü","compares":"sound","note":"ü đọc như uy: chu môi như u nhưng lưỡi ở vị trí i. Sau j, q, x, y thì ü viết thành u.","items":[{"id":"py15-0","char":"你","pinyin":"nǐ","tone":3,"meaning":"bạn"},{"id":"py15-1","char":"努","pinyin":"nǔ","tone":3,"meaning":"gắng"},{"id":"py15-2","char":"女","pinyin":"nǚ","tone":3,"meaning":"phụ nữ"}]},
+    {"name":"r và l","compares":"sound","note":"r gần r cong lưỡi miền Nam, không rung.","items":[{"id":"py16-0","char":"热","pinyin":"rè","tone":4,"meaning":"nóng"},{"id":"py16-1","char":"乐","pinyin":"lè","tone":4,"meaning":"vui"}]}
+  ]
+}

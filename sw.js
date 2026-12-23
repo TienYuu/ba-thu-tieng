@@ -1,12 +1,28 @@
-// Lưu toàn bộ app để chạy offline. Khi có mạng, bản mới được tải ngầm và dùng ở lần mở sau.
-const CACHE = 'ba-thu-tieng';
-const FILES = ['./', 'index.html', 'app.js', 'content.js', 'radicals.js', 'phrases.js', 'vocab.js', 'grammar.js', 'hanzi-writer.min.js', 'write.js', 'strokes.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'fonts/unbounded-latin-wght-normal.woff2', 'fonts/unbounded-vietnamese-wght-normal.woff2', 'fonts/unbounded-cyrillic-wght-normal.woff2', 'fonts/marck-script-cyrillic-400-normal.woff2'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
-  const fresh = fetch(e.request.url, { cache: 'no-cache' }).then(async r => { if (r.ok) await (await caches.open(CACHE)).put(e.request, r.clone()); return r; });
-  e.waitUntil(fresh.catch(() => {}));
-  e.respondWith(caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then(r => r || fresh));
+// Lưu toàn bộ app để chạy offline. precache.js do tools/build-precache.mjs tạo ra, gồm danh sách file và mã phiên bản.
+importScripts('precache.js');
+const { version, files } = self.PRECACHE;
+const PREFIX = 'ba-thu-tieng';
+const CACHE = `${PREFIX}-${version}`;
+
+self.addEventListener('install', event => {
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(files.map(file => new Request(file, { cache: 'reload' })))));
+});
+
+self.addEventListener('activate', event => {
+  const cleanUp = async () => {
+    const old = (await caches.keys()).filter(name => name.startsWith(PREFIX) && name !== CACHE);
+    await Promise.all(old.map(name => caches.delete(name)));
+    await self.clients.claim();
+  };
+  event.waitUntil(cleanUp());
+});
+
+// Mỗi phiên bản có bộ nhớ riêng, nên các file luôn khớp nhau.
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  event.respondWith(caches.open(CACHE)
+    .then(cache => cache.match(request, { ignoreSearch: true, ignoreVary: true }))
+    .then(saved => saved ?? fetch(request)));
 });

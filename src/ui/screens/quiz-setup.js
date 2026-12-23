@@ -1,0 +1,61 @@
+import { CONFIG } from '../../config.js';
+import { allLanguages, findItems, getLanguage } from '../../core/catalog.js';
+import { t } from '../../core/i18n.js';
+import { isSeen, isWeak } from '../../core/progress.js';
+import { MODES } from '../../core/sessions.js';
+import { ALL_LANGUAGES, store } from '../../core/store.js';
+import { sample, shuffle } from '../../core/util.js';
+import { button, chips, page } from '../components.js';
+import { startQuiz } from '../launch.js';
+import { refresh } from '../navigation.js';
+import { ui } from '../ui-state.js';
+
+const SOURCES = { all: () => true, seen: isSeen, weak: isWeak };
+/** Mỗi dạng quiz lấy những mục nào. */
+const FILTERS = { choice: { skill: 'choice' }, listen: { listenable: true }, write: { skill: ['draw', 'type'] }, mixed: {} };
+const languageName = id => (id === ALL_LANGUAGES ? t('quiz.allLanguages') : getLanguage(id).meta.name);
+
+const matching = (lang, { group, mode, source }) => findItems({ ...FILTERS[mode], lang, group: group ?? undefined }).filter(SOURCES[source]);
+
+/** Trộn đều các ngôn ngữ: lần lượt lấy mỗi bên một câu cho tới khi đủ. */
+function mixLanguages(setup) {
+  const pools = allLanguages().map(({ meta }) => shuffle(matching(meta.id, setup)));
+  const ids = [];
+  while (ids.length < setup.size && pools.some(pool => pool.length)) {
+    for (const pool of pools) if (pool.length && ids.length < setup.size) ids.push(pool.pop());
+  }
+  return shuffle(ids);
+}
+
+function recentResults() {
+  const recent = store.state.tests.slice(-CONFIG.quiz.recentResults).reverse();
+  if (!recent.length) return '';
+  return `<h2>${t('quiz.recent')}</h2><table>${recent.map(test => `<tr><td>${languageName(test.lang)}</td><td>${new Date(test.at).toLocaleDateString(CONFIG.dateLocale)}</td><td><b>${test.correct}/${test.total}</b></td></tr>`).join('')}</table>`;
+}
+
+export const quizSetupScreen = {
+  render() {
+    const setup = ui.quizSetup;
+    const section = (title, options, key) => `<h3>${t(title)}</h3>${chips(options, setup[key], { act: 'setQuiz', key })}`;
+    const groups = setup.lang === ALL_LANGUAGES ? [] : getLanguage(setup.lang).meta.groups;
+    return page(`<h1>${t('quiz.title')}</h1>
+      ${section('quiz.language', [ALL_LANGUAGES, ...allLanguages().map(({ meta }) => meta.id)].map(id => ({ value: id, label: languageName(id) })), 'lang')}
+      ${groups.length ? section('quiz.part', [{ value: null, label: t('common.all') }, ...groups.map(group => ({ value: group.id, label: group.name }))], 'group') : ''}
+      ${section('quiz.mode', MODES.map(mode => ({ value: mode, label: t(`quiz.modes.${mode}`) })), 'mode')}
+      ${section('quiz.source', Object.keys(SOURCES).map(source => ({ value: source, label: t(`quiz.sources.${source}`) })), 'source')}
+      ${section('quiz.size', CONFIG.quiz.sizes.map(size => ({ value: size, label: size })), 'size')}
+      ${button(t('quiz.start'), { act: 'beginQuiz' })}${recentResults()}`);
+  },
+  actions: {
+    setQuiz({ key, value }) {
+      ui.quizSetup[key] = value === '' ? null : key === 'size' ? Number(value) : value;
+      if (key === 'lang') ui.quizSetup.group = null;
+      refresh();
+    },
+    beginQuiz() {
+      const setup = ui.quizSetup;
+      const ids = setup.lang === ALL_LANGUAGES ? mixLanguages(setup) : sample(matching(setup.lang, setup), setup.size);
+      startQuiz(ids, { lang: setup.lang, back: 'quiz', isTest: true, mode: setup.mode });
+    },
+  },
+};

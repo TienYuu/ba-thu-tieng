@@ -1,0 +1,76 @@
+import { getItem, hasItem } from '../core/catalog.js';
+import { t } from '../core/i18n.js';
+import { button, page } from './components.js';
+import { createLanguageScreens, detailOf } from './languages/index.js';
+import { startWriting } from './launch.js';
+import { currentRoute, onNavigate, refresh } from './navigation.js';
+import { padActions } from './pad.js';
+import { say } from './say.js';
+import { cardsScreen } from './screens/cards.js';
+import { homeScreen } from './screens/home.js';
+import { planScreen } from './screens/plan.js';
+import { quizRunScreen } from './screens/quiz-run.js';
+import { quizSetupScreen } from './screens/quiz-setup.js';
+import { statsScreen } from './screens/stats.js';
+import { writingScreen } from './screens/writing.js';
+import { ui } from './ui-state.js';
+
+const NAVIGATION = ['home', 'quiz', 'stats'];
+const byId = id => document.getElementById(id);
+
+function showItem(id) {
+  const item = getItem(id);
+  const dialog = byId('dialog');
+  dialog.className = item.lang;
+  const write = `w${id}`;
+  dialog.innerHTML = page(`${detailOf(item)}${hasItem(write) ? button(t('writing.practice'), { act: 'writeItem', value: write }, { style: 'lang' }) : ''}${button(t('common.close'), { act: 'closeDialog' }, { style: 'outline' })}`);
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+/** Hành động dùng ở nhiều màn hình. */
+const sharedActions = {
+  tab: ({ key, value }) => { ui.tabs[key] = value; refresh(); },
+  showItem: ({ value }) => showItem(value),
+  writeItem: ({ value }) => startWriting([value], { back: getItem(value).lang }),
+  closeDialog: () => byId('dialog').close(),
+  ...padActions,
+};
+
+export function createApp() {
+  const languageScreens = createLanguageScreens();
+  const screens = { home: homeScreen, plan: planScreen, quiz: quizSetupScreen, run: quizRunScreen, cards: cardsScreen, write: writingScreen, stats: statsScreen, ...languageScreens };
+  const actions = Object.assign({}, sharedActions, ...Object.values(screens).map(screen => screen.actions));
+  const inputs = Object.assign({}, ...Object.values(screens).map(screen => screen.inputs ?? {}));
+  const active = () => screens[currentRoute().name] ?? homeScreen;
+
+  function render() {
+    const { name, param } = currentRoute();
+    const screen = active();
+    byId('app').innerHTML = screen.render(param);
+    const nav = byId('nav');
+    nav.hidden = Boolean(screen.hidesNavigation?.());
+    const section = NAVIGATION.includes(name) ? name : NAVIGATION[0];
+    nav.innerHTML = `<div>${NAVIGATION.map(id => `<a href="#${id}"${id === section ? ' aria-current="page"' : ''}>${t(`nav.${id}`)}</a>`).join('')}</div>`;
+    screen.mount?.();
+  }
+
+  document.addEventListener('click', event => {
+    if (event.target === byId('dialog')) return byId('dialog').close();
+    const target = event.target.closest('button');
+    if (!target) return;
+    const { act, go: hash, say: text, speech, slow, ...data } = target.dataset;
+    if (text) say(text, speech, { slow: Boolean(slow) });
+    else if (hash) location.hash === `#${hash}` ? render() : (location.hash = hash);
+    else if (act) actions[act](data);
+  });
+  document.addEventListener('input', event => inputs[event.target.id]?.(event.target.value));
+  document.addEventListener('keydown', event => active().onKey?.(event));
+  window.addEventListener('hashchange', () => {
+    if (byId('dialog').open) byId('dialog').close();
+    render();
+    scrollTo(0, 0);
+  });
+  onNavigate(render);
+  render();
+}

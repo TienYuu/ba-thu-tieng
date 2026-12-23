@@ -1,0 +1,24 @@
+{
+  "pronouns": ["я","ты","он","мы","вы","они́"],
+  "futureBe": ["бу́ду","бу́дешь","бу́дет","бу́дем","бу́дете","бу́дут"],
+  "pastEndings": [
+    {"subject":"он","ending":"л","reason":"giống đực"},
+    {"subject":"она́","ending":"ла","reason":"giống cái"},
+    {"subject":"оно́","ending":"ло","reason":"giống trung"},
+    {"subject":"они́","ending":"ли","reason":"số nhiều"}
+  ],
+  "pastSubjects": [
+    {"subject":"он","ending":"л","reason":"giống đực"},
+    {"subject":"она́","ending":"ла","reason":"giống cái"},
+    {"subject":"они́","ending":"ли","reason":"số nhiều"},
+    {"subject":"мы","ending":"ли","reason":"số nhiều"},
+    {"subject":"вы","ending":"ли","reason":"вы luôn dùng đuôi số nhiều"},
+    {"subject":"Анна","ending":"ла","reason":"giống cái"},
+    {"subject":"Ива́н","ending":"л","reason":"giống đực"}
+  ],
+  "tenses": [
+    {"id":"present","name":"Thì hiện tại","summary":"Đổi đuôi động từ theo 6 ngôi","points":["Tiếng Nga chỉ có một thì hiện tại. Я чита́ю vừa là \"tôi đọc\" vừa là \"tôi đang đọc\".","Nhóm 1 (thường là đuôi -ать): bỏ -ть rồi thêm -ю, -ешь, -ет, -ем, -ете, -ют.","Nhóm 2 (thường là đuôi -ить): bỏ -ить rồi thêm -ю, -ишь, -ит, -им, -ите, -ят. Sau ч, ш, щ, ж viết -у và -ат: я учу́, они́ у́чат.","Смотре́ть có đuôi -еть nhưng chia theo nhóm 2. Люби́ть thêm л ở ngôi я: люблю́.","Động từ \"là\" (быть) bỏ trống ở hiện tại: Я студе́нт = Tôi là sinh viên."]},
+    {"id":"past","name":"Thì quá khứ","summary":"Đổi đuôi theo giống và số, không theo ngôi","points":["Bỏ -ть của nguyên thể rồi thêm đuôi quá khứ.","Chủ ngữ giống đực: -л (он чита́л). Giống cái: -ла (она́ чита́ла). Giống trung: -ло (письмо́ лежа́ло).","Số nhiều mọi giống: -ли (они́ чита́ли). Вы luôn dùng -ли, kể cả khi nói lịch sự với một người.","Với я và ты, đuôi theo giới tính người đó: nam nói я чита́л, nữ nói я чита́ла."]},
+    {"id":"future","name":"Thì tương lai","summary":"бу́ду + nguyên thể","points":["Với động từ chưa hoàn thành: chia быть ở tương lai rồi thêm nguyên thể. Я бу́ду чита́ть = Tôi sẽ đọc.","я бу́ду, ты бу́дешь, он/она́ бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут.","Động từ hoàn thành không dùng бу́ду. Dạng chia của nó tự mang nghĩa tương lai: я прочита́ю = tôi sẽ đọc xong.","Nên học động từ theo cặp: чита́ть (quá trình) và прочита́ть (có kết quả)."]}
+  ]
+}

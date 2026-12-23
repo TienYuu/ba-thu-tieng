@@ -1,0 +1,31 @@
+{
+  "id": "ru",
+  "name": "Tiếng Nga",
+  "tagline": "Chữ cái, từ vựng, các thì",
+  "glyph": "Ж",
+  "speech": "ru-RU",
+  "color": "#1745cf",
+  "onColor": "#ffffff",
+  "groups": [
+    {
+      "id": "letter",
+      "name": "Bảng chữ cái"
+    },
+    {
+      "id": "present",
+      "name": "Thì hiện tại"
+    },
+    {
+      "id": "past",
+      "name": "Thì quá khứ"
+    },
+    {
+      "id": "future",
+      "name": "Thì tương lai"
+    },
+    {
+      "id": "word",
+      "name": "Từ vựng"
+    }
+  ]
+}

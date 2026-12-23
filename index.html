@@ -1,64 +1,26 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi">
+<head>
+<meta charset="utf-8">
 <title>Ba thứ tiếng</title>
 <meta name="claude:search" content="Phone app for learning three languages from Vietnamese: Chinese pinyin, 214 radicals with finger writing and HSK 1 words; the Russian alphabet, handwriting, typing, tenses and basic words; English tenses, TOEIC grammar, phrasal verbs and idioms. Has a daily plan, listening quizzes, spaced repetition, progress and backup. Bold red, blue and yellow bands with giant letters. Similar to Anki or Duolingo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#131316" media="(prefers-color-scheme:dark)">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
-<style>
-@font-face{font-family:Unb;src:url(fonts/unbounded-latin-wght-normal.woff2);font-weight:200 900;font-display:swap}
-@font-face{font-family:Unb;src:url(fonts/unbounded-vietnamese-wght-normal.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
-@font-face{font-family:Unb;src:url(fonts/unbounded-cyrillic-wght-normal.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0401,U+0410-044F,U+0451}
-@font-face{font-family:"Marck Script";src:url(fonts/marck-script-cyrillic-400-normal.woff2);font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131316);--ink:light-dark(#17171a,#f3f2ef);--dim:light-dark(#5c5c63,#a9a9b0);--line:light-dark(#dcdce0,#36363c);--soft:light-dark(#f2f2f4,#212126);--good:light-dark(#0b7a43,#4fd08b);--bad:light-dark(#b3192b,#ff8b8f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-.zh{--c:#d42a1c;--on:#fff}.ru{--c:#1745cf;--on:#fff}.en{--c:#ffc420;--on:#1b1500}.all{--c:#17171a;--on:#fff}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Roboto,"Noto Sans","Noto Sans SC",sans-serif;overflow-x:clip}
-h1,h2,h3,.d{font-family:Unb,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:28px}h2{font-size:19px}h3{font-size:16px}p{margin:0}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
-:focus-visible{outline:3px solid light-dark(#17171a,#fff);outline-offset:2px}
-main{max-width:640px;margin:auto;padding:0 0 96px;min-height:100%}
-.pad{padding:18px}.stack{display:grid;gap:14px}.dim{color:var(--dim)}.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
-.btn{display:block;width:100%;padding:13px 18px;border-radius:10px;font-weight:700;background:var(--ink);color:var(--bg);text-align:center}
-.btn.c{background:var(--c);color:var(--on)}.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn:disabled{opacity:.45}
-.head{background:var(--c);color:var(--on);padding:10px 18px 22px}.head button{padding:0;font-weight:600}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
-nav div{max-width:640px;margin:auto;display:flex}nav a{flex:1;display:grid;place-items:center;min-height:58px;color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--ink)}
-.band{display:block;position:relative;overflow:hidden;width:100%;text-align:left;background:var(--c);color:var(--on);padding:20px 18px;min-height:148px}
-.band b.g{position:absolute;right:-6px;top:50%;translate:0 -50%;font:800 168px/1 Unb,"Noto Sans SC",sans-serif;opacity:.24;pointer-events:none}
-.band.en b.g{font-size:118px}.band p{max-width:62%}.bar{height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
-.band .bar{width:62%;margin-top:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:8px 14px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
-.cell{border-radius:10px;background:var(--soft);padding:8px 2px 6px;text-align:center;font-size:13px;line-height:1.25;border-bottom:5px solid var(--line)}
-.cell b{display:block;font-size:30px;line-height:1.25;font-weight:500}.cell.l{border-color:var(--c)}.cell.m{background:var(--c);color:var(--on);border-color:var(--c)}
-.item{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
-.card{background:var(--c);color:var(--on);border-radius:18px;padding:26px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
-.big{font-size:112px;line-height:1.1;font-weight:500}.card .p{font-size:22px;font-weight:700}.card .btn{width:auto}
-.ask{background:var(--c);color:var(--on);padding:10px 18px 28px;min-height:38vh;display:grid;grid-template-rows:auto 1fr;gap:12px}.ask .m{place-self:center;text-align:center;display:grid;gap:8px}
-.ask .t{font-size:23px;line-height:1.4;font-weight:600}.ask .big{font-size:104px}.ask button{font-weight:600;padding:0 4px}
-.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}.opt{padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:17px;min-height:56px;box-shadow:inset 0 0 0 2px var(--line)}
-.opts.gl .opt{font-size:44px;font-weight:500;line-height:1.2}.opt.y{background:var(--good);color:var(--bg);box-shadow:none}.opt.n{background:var(--bad);color:var(--bg);box-shadow:none}
-table{border-collapse:collapse;width:100%}td,th{padding:9px 6px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-ul{margin:0;padding-left:20px;display:grid;gap:8px}input,textarea{width:100%;font-size:16px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
-dialog{border:0;border-radius:18px;padding:0;width:min(92vw,420px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
-.week{display:flex;gap:8px;align-items:end;height:130px}.week div{flex:1;display:grid;justify-items:center;font-size:13px;align-content:end;height:100%}.week i{display:block;width:100%;background:var(--ink);border-radius:5px 5px 0 0}
-#msg{position:fixed;left:50%;bottom:74px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;width:max-content;max-width:90vw;pointer-events:none}#msg:empty{display:none}
-[hidden]{display:none!important}.steps{display:grid}.steps button{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:left;padding:11px 0;border-bottom:1px solid var(--line)}.steps span{color:var(--dim);font-size:15px;text-align:right}.steps i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dim)}.steps .ok i{box-shadow:none;background:var(--good);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-1.700 17.300L5 12l2-2 3.300 3.300L17 6.600l2 2z'/%3E%3C/svg%3E") center/24px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-1.700 17.300L5 12l2-2 3.300 3.300L17 6.600l2 2z'/%3E%3C/svg%3E") center/24px}.steps b,.row>button,.item>span:last-child,th{white-space:nowrap}th{padding-right:12px}.item>span:last-child{flex:none}.row .btn{white-space:normal}.steps .ok b{color:var(--dim);font-weight:500}
-.note{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:12px}.lis{background:color-mix(in srgb,var(--on) 18%,transparent);color:var(--on);white-space:nowrap}.opts.han .opt{font-size:24px;font-weight:500}
-.tones{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tones div{display:grid;gap:2px;color:var(--ink)}.tones svg{color:var(--c)}.tones span{font-size:14px;color:var(--dim)}
-.hand{font-family:"Marck Script",cursive;font-size:1.5em;line-height:1}.cell b.hand{font-size:38px;line-height:1.45}.ask.low{min-height:0;padding-bottom:18px}.ask.low .big{font-size:64px}
-.paper{position:relative;margin:auto;max-width:100%;min-height:120px;background:#fffefb;color:#17171a;border-radius:12px;box-shadow:0 0 0 2px var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center;text-align:center}
-.paper .gl,.paper .hz,.paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.row .btn{padding-inline:8px;flex:1}
-#typed{font-size:26px;font-weight:600;text-align:center}#typed.y{border-color:var(--good)}#typed.n{border-color:var(--bad)}
-.kb{display:grid;gap:7px;margin-inline:-12px}.kb div{display:flex;gap:4px;justify-content:center}.kb button{flex:1 1 0;max-width:52px;min-height:48px;padding:0;border-radius:7px;background:var(--soft);box-shadow:inset 0 -2px var(--line);font-size:20px}.kb .wide{flex:2.4;max-width:220px;font-size:15px}
-.dot{font-size:14px;color:var(--dim);flex:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<main id="app"></main>
-<nav id="nav"><div><a href="#home">Hôm nay</a><a href="#quiz">Quiz</a><a href="#stats">Tiến độ</a></div></nav>
-<dialog id="dlg"></dialog><div id="msg" role="status"></div>
-<script src="radicals.js"></script><script src="content.js"></script><script src="phrases.js"></script><script src="vocab.js"></script><script src="grammar.js"></script><script src="hanzi-writer.min.js"></script><script src="write.js"></script><script src="app.js"></script>
-</body></html>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#131316" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<main id="app"><div class="pad stack" id="loading"><h1>Ba thứ tiếng</h1><p>Đang mở bài học</p></div></main>
+<nav id="nav"></nav>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<template id="load-error"><h1>Chưa mở được app</h1><p>Hãy kiểm tra kết nối mạng rồi tải lại trang. Tiến độ học của bạn vẫn còn nguyên.</p></template>
+<script src="vendor/hanzi-writer.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

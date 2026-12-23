@@ -1,0 +1,31 @@
+{
+  "id": "zh",
+  "name": "Tiếng Trung",
+  "tagline": "Pinyin, bộ thủ, từ vựng",
+  "glyph": "水",
+  "speech": "zh-CN",
+  "color": "#d42a1c",
+  "onColor": "#ffffff",
+  "groups": [
+    {
+      "id": "radical-common",
+      "name": "Bộ phổ biến nhất"
+    },
+    {
+      "id": "radical-frequent",
+      "name": "Bộ thường gặp"
+    },
+    {
+      "id": "radical-rare",
+      "name": "Bộ ít gặp"
+    },
+    {
+      "id": "pinyin",
+      "name": "Pinyin"
+    },
+    {
+      "id": "word",
+      "name": "Từ vựng HSK 1"
+    }
+  ]
+}

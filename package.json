@@ -1,0 +1,10 @@
+{
+  "name": "ba-thu-tieng",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-precache.mjs",
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}
