@@ -1,14 +1,14 @@
 // File này được tạo tự động, đừng sửa tay. Chạy: npm run build
 self.PRECACHE = {
-  "version": "a1edbd65d842",
+  "version": "154bf8915711",
   "files": [
     "./",
     "index.html",
     "manifest.webmanifest",
     "assets/fonts/marck-script-cyrillic-400-normal.woff2",
-    "assets/fonts/unbounded-cyrillic-wght-normal.woff2",
-    "assets/fonts/unbounded-latin-wght-normal.woff2",
-    "assets/fonts/unbounded-vietnamese-wght-normal.woff2",
+    "assets/fonts/unbounded-cyrillic-700.woff2",
+    "assets/fonts/unbounded-latin-700.woff2",
+    "assets/fonts/unbounded-vietnamese-700.woff2",
     "assets/icons/check.svg",
     "assets/icons/icon-192.png",
     "assets/icons/icon-512.png",
@@ -27,6 +27,7 @@ self.PRECACHE = {
     "data/ru/keyboard.json",
     "data/ru/language.json",
     "data/ru/letters.json",
+    "data/ru/strokes.json",
     "data/ru/verbs.json",
     "data/ru/words.json",
     "data/zh/confusable.json",
@@ -58,6 +59,8 @@ self.PRECACHE = {
     "src/main.js",
     "src/ui/app.js",
     "src/ui/components.js",
+    "src/ui/feedback.js",
+    "src/ui/icons.js",
     "src/ui/languages/en.js",
     "src/ui/languages/index.js",
     "src/ui/languages/ru.js",
@@ -82,6 +85,9 @@ self.PRECACHE = {
     "src/writing/hanzi-pad.js",
     "src/writing/ink-pad.js",
     "src/writing/ink-score.js",
+    "src/writing/letter-strokes.js",
+    "src/writing/pad-size.js",
+    "src/writing/stroke-order.js",
     "vendor/hanzi-writer.min.js"
   ]
 };

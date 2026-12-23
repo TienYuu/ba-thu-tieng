@@ -6,7 +6,10 @@
 const languages = new Map();
 const items = new Map();
 
+const cache = new Map();
+
 export function registerLanguage(language) {
+  cache.clear();
   languages.set(language.meta.id, language);
   for (const item of language.items) {
     if (items.has(item.id)) throw new Error(`Duplicate item: ${item.id}`);
@@ -22,7 +25,13 @@ export const hasItem = id => items.has(id);
 const asList = value => (value === undefined || Array.isArray(value) ? value : [value]);
 
 /** Lọc mục học, trả về danh sách id. Bỏ trống điều kiện nào thì không lọc theo điều kiện đó. */
-export function findItems({ lang, group, skill, listenable } = {}) {
+export function findItems(filter = {}) {
+  const key = JSON.stringify(filter);
+  if (!cache.has(key)) cache.set(key, Object.freeze(selectItems(filter)));
+  return cache.get(key);
+}
+
+function selectItems({ lang, group, skill, listenable }) {
   const groups = asList(group);
   const skills = asList(skill);
   return [...items.values()]

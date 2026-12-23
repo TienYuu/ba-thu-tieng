@@ -1,23 +1,30 @@
 import { CONFIG } from '../config.js';
-import { drawGlyph } from './glyph.js';
+import { paintGlyph, placeGlyph } from './glyph.js';
 
 /**
  * Chấm chữ viết tay theo hình: so nét viết với chữ mẫu trên một lưới ô vuông.
  * strokes: [[[x, y], ...], ...] với tọa độ từ 0 tới 1 trong khung viết.
  */
-const { grid: N, near, farCap, minPoints, trace, recall } = CONFIG.handwriting;
-const INK_WIDTH = 4;
-const GLYPH_STROKE = 5; // bề dày trung bình của nét chữ mẫu, tính bằng ô
-const SQUASH_WEIGHT = 4;
-const EDGE = 3;
+const { grid: N, minPoints, trace, recall } = CONFIG.handwriting;
+const near = CONFIG.handwriting.near * N;
+const farCap = CONFIG.handwriting.farCap * N;
+const INK_WIDTH = 0.042 * N;
+const GLYPH_STROKE = 0.052 * N; // bề dày trung bình của nét chữ mẫu
+const SQUASH_WEIGHT = 0.042 * N;
+const EDGE = 0.031 * N;
 const FAR = 1e3;
 const DIAGONAL = 1.41;
 const references = new Map();
 
+let shared = null;
 function rasterize(draw) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = N;
-  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!shared) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = N;
+    shared = canvas.getContext('2d', { willReadFrequently: true });
+  }
+  const context = shared;
+  context.clearRect(0, 0, N, N);
   const info = draw(context);
   const { data } = context.getImageData(0, 0, N, N);
   return { info, mask: Uint8Array.from({ length: N * N }, (_, i) => (data[i * 4 + 3] > 100 ? 1 : 0)) };
@@ -38,7 +45,11 @@ function distanceMap(mask) {
 
 function reference(character) {
   if (!references.has(character)) {
-    const { info, mask } = rasterize(context => drawGlyph(context, character, N, '#000'));
+    const { info, mask } = rasterize(context => {
+      const place = placeGlyph(context, character, N);
+      paintGlyph(context, character, place, '#000');
+      return place;
+    });
     references.set(character, { box: info, mask, distance: distanceMap(mask) });
   }
   return references.get(character);
@@ -97,6 +108,19 @@ export function scoreInk(strokes, character, { mode, alphabet }) {
   if (mode === 'trace') {
     return { ...result, correct: result.coverage >= trace.coverage && result.precision >= trace.precision && result.length < trace.length };
   }
-  const rival = Math.min(...alphabet.filter(other => other !== character).map(other => compare(strokes, other, true).distance));
-  return { ...result, correct: result.distance <= recall.distance && result.distance <= rival * recall.rivalRatio + recall.rivalMargin && result.length < recall.length };
+  if (result.distance > recall.distance * N || result.length >= recall.length) return { ...result, correct: false };
+  // Dừng ngay khi gặp một chữ khác giống hơn hẳn, không cần so hết bảng chữ cái.
+  const isRival = other => other !== character && result.distance > compare(strokes, other, true).distance * recall.rivalRatio + recall.rivalMargin * N;
+  return { ...result, correct: !alphabet.some(isRival) };
+}
+
+/** Chuẩn bị sẵn chữ mẫu lúc máy rảnh, để lần chấm đầu không bị khựng. */
+export function warmUp(alphabet) {
+  const queue = alphabet.filter(character => !references.has(character));
+  const idle = globalThis.requestIdleCallback ?? (run => setTimeout(() => run({ timeRemaining: () => 8 }), 60));
+  const work = deadline => {
+    while (queue.length && deadline.timeRemaining() > 4) reference(queue.pop());
+    if (queue.length) idle(work);
+  };
+  idle(work);
 }

@@ -8,6 +8,7 @@ export const ui = {
   quizSetup: { lang: ALL_LANGUAGES, group: null, mode: 'choice', source: 'all', size: CONFIG.quiz.sizes[0] },
   quiz: null, cards: null, writing: null,
 };
+/** Giá trị đang chọn của một nhóm thẻ. */
 export const tab = (key, fallback) => ui.tabs[key] ?? fallback;
 
 const plain = value => (value ? JSON.parse(JSON.stringify(value)) : null);

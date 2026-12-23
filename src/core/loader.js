@@ -1,12 +1,15 @@
 import { CONFIG } from '../config.js';
 
 const ROOT = new URL('../../', import.meta.url);
+export const urlOf = path => new URL(path, ROOT).href;
 
-export async function loadJson(path) {
-  const response = await fetch(new URL(path, ROOT));
+async function request(path) {
+  const response = await fetch(urlOf(path));
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response.json();
+  return response;
 }
+export const loadJson = async path => (await request(path)).json();
+export const loadText = async path => (await request(path)).text();
 
 /** Tải nhiều file của một ngôn ngữ cùng lúc: { words: 'words.json' } thành { words: nội dung }. */
 export async function loadLanguageData(language, files) {

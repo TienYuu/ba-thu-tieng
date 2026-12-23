@@ -4,7 +4,7 @@ import { t } from '../../core/i18n.js';
 import { countSeen, isSeen, unseen } from '../../core/progress.js';
 import { sample, searchable, shuffle, unique } from '../../core/util.js';
 import { createHanziPad } from '../../writing/hanzi-pad.js';
-import { button, cell, facts, header, listenButton, page, sayData, tabs } from '../components.js';
+import { button, cell, chipRow, facts, header, listenButton, page, sayData, searchField, sectionTabs } from '../components.js';
 import { dataset, escape } from '../markup.js';
 import { startCards, startQuiz, startWriting } from '../launch.js';
 import { currentHash } from '../navigation.js';
@@ -32,8 +32,12 @@ export function createChineseScreen(language) {
     return cell({ id, data: { act: isWriting() ? 'writeItem' : 'showItem', value: id }, main: radical.char, sub: escape(radical.hanviet), lang });
   }).join('') || `<p>${t('zh.radicals.notFound')}</p>`;
   const inLevel = () => radicals.filter(radical => radical.level === level());
-  const haystack = radical => searchable(` ${radical.hanviet} ${radical.pinyin} ${radical.meaning}`);
-  const search = query => radicals.filter(radical => [radical.char, radical.traditional, ...(radical.variants ?? [])].includes(query) || haystack(radical).includes(` ${searchable(query)}`));
+  let haystacks = null;
+  function search(query) {
+    haystacks ??= radicals.map(radical => searchable(` ${radical.hanviet} ${radical.pinyin} ${radical.meaning}`));
+    const needle = ` ${searchable(query)}`;
+    return radicals.filter((radical, i) => [radical.char, radical.traditional, ...(radical.variants ?? [])].includes(query) || haystacks[i].includes(needle));
+  }
 
   function radicalsPage() {
     const waiting = unseen(levelItems(isWriting() ? 'draw' : 'choice')).length;
@@ -41,8 +45,8 @@ export function createChineseScreen(language) {
     const buttons = isWriting()
       ? button(batch ? t('zh.writing.learn', { count: batch }) : t('zh.writing.again', { count: CONFIG.batch.writing }), { act: 'zh.write' }, { style: 'lang' }) + button(t('zh.writing.quiz'), { act: 'zh.writeQuiz' }, { style: 'outline' })
       : button(batch ? t('zh.radicals.learn', { count: batch }) : t('common.allLearned'), { act: 'zh.learnRadicals' }, { style: 'lang', disabled: !batch }) + button(t('common.quizPart'), { act: 'zh.quizRadicals' }, { style: 'outline' });
-    return `${tabs('zh.level', levels.map(({ id, name }) => ({ value: id, label: `${name} (${radicals.filter(radical => radical.level === id).length})` })), level())}${buttons}
-      <input id="zh.search" type="search" aria-label="${t('zh.radicals.search')}" placeholder="${t('zh.radicals.placeholder')}">
+    return `${chipRow('zh.level', levels.map(({ id, name }) => ({ value: id, label: `${name} (${radicals.filter(radical => radical.level === id).length})` })), level())}${buttons}
+      ${searchField('zh.search', t('zh.radicals.search'), t('zh.radicals.placeholder'))}
       <div class="grid" id="zh.cells">${radicalCells(inLevel())}</div><p class="dim">${isWriting() ? `${t('zh.writing.tapHint')} ` : ''}${t('common.legend')}</p>`;
   }
 
@@ -91,8 +95,8 @@ export function createChineseScreen(language) {
   };
 
   return {
-    render: () => header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home' })
-      + page(tabs('zh.section', SECTIONS.map(value => ({ value, label: t(`zh.sections.${value}`) })), section()) + pages[section()].body(), lang),
+    render: () => header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('zh.section', SECTIONS.map(value => ({ value, label: t(`zh.sections.${value}`) })), section()) })
+      + page(pages[section()].body(), lang),
     detail: item => details[item.kind](item.data),
     writing,
     pad: { create: createHanziPad, isAutomatic: true, options: {} },

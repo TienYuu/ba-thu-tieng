@@ -57,8 +57,13 @@ export const CONFIG = {
   stats: { days: 7 },
   speech: { rate: 0.85, slowRate: 0.55 },
   toast: { duration: 3500 },
+  /** Rung nhẹ khi trả lời, tính bằng mili giây. Chỉ có trên máy hỗ trợ. */
+  haptics: { right: 12, wrong: [24, 50, 24] },
+  /** Bỏ qua lần chạm ngay sau khi trả lời, để không bấm nhầm Tiếp. */
+  tapGuard: 280,
+  swipe: { distance: 60, slope: 0.6 },
 
-  pad: { maxSize: 300, ink: '#17171a', grid: '#e9c9c4' },
+  pad: { maxSize: 340, maxHeightShare: 0.46, maxPixelRatio: 2, ink: '#17171a', grid: '#e9c9c4' },
 
   hanzi: {
     padding: 16, strokeWidth: 12, outline: '#d8d3cb', speed: 1.1, delay: 220, leniency: 1.2,
@@ -68,11 +73,18 @@ export const CONFIG = {
   },
 
   handwriting: {
-    font: 'Marck Script', grid: 96, fill: 0.62, inkWidth: 0.03, ghost: '#c3cff3', overlayOpacity: 0.45,
-    near: 5, farCap: 20, minPoints: 4,
+    font: 'Marck Script', fill: 0.62, inkWidth: 0.03, ghost: '#c3cff3', overlayOpacity: 0.45, minPoints: 4,
+    /** Lưới để so hình, tính bằng ô. Các khoảng cách bên dưới tính theo phần của cạnh lưới. */
+    grid: 64,
+    near: 0.052, farCap: 0.21,
     trace: { coverage: 0.84, precision: 0.8, length: 2.6 },
-    recall: { distance: 4.2, rivalRatio: 1.2, rivalMargin: 0.25, length: 2.6 },
+    recall: { distance: 0.044, rivalRatio: 1.2, rivalMargin: 0.0026, length: 2.6 },
+    /** Nhận xét thứ tự nét: lệch quá mức này (phần của cỡ chữ) thì coi là viết khác thứ tự. */
+    order: { samples: 48, tolerance: 0.1 },
+    /** Hoạt hình thứ tự nét. speed: số lần cỡ chữ mỗi giây. */
+    demo: { speed: 1.15, pause: 320, reveal: 0.13, pen: 0.022 },
+    guide: { radius: 11, arrow: 7, arrowAt: 30, arrowEvery: 95 },
   },
 
-  paths: { data: 'data/', i18n: 'i18n/', serviceWorker: 'sw.js' },
+  paths: { data: 'data/', i18n: 'i18n/', serviceWorker: 'sw.js', hanziWriter: 'vendor/hanzi-writer.min.js' },
 };

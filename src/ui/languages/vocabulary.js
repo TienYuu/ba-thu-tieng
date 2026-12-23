@@ -2,7 +2,7 @@ import { CONFIG } from '../../config.js';
 import { t } from '../../core/i18n.js';
 import { stage, unseen } from '../../core/progress.js';
 import { sample, searchable } from '../../core/util.js';
-import { button, link, listenButton, row, sayData, tabs } from '../components.js';
+import { button, chipRow, link, listenButton, row, sayData, searchField } from '../components.js';
 import { escape, rich } from '../markup.js';
 import { startCards, startQuiz } from '../launch.js';
 import { tab } from '../ui-state.js';
@@ -21,16 +21,21 @@ export function vocabularyPage(language, id) {
     data: { act: 'showItem', value: word.id }, title: word.text, extra: word.pinyin, large: Boolean(word.pinyin), detail: word.meaning, side: stageName[stage(word.id)],
   })).join('') || `<p>${t('common.notFound')}</p>`;
 
-  const haystack = word => searchable([' ', word.text, word.pinyin, word.pinyin?.replace(/[ ']/g, ''), word.meaning].filter(Boolean).join(' '));
-  const matches = query => words.filter(word => word.text.includes(query) || haystack(word).includes(` ${searchable(query)}`));
+  /** Chữ để tìm của từng từ, chỉ tạo một lần khi người học bắt đầu tìm. */
+  let haystacks = null;
+  function matches(query) {
+    haystacks ??= words.map(word => searchable([' ', word.text, word.pinyin, word.pinyin?.replace(/[ ']/g, ''), word.meaning].filter(Boolean).join(' ')));
+    const needle = ` ${searchable(query)}`;
+    return words.filter((word, i) => word.text.includes(query) || haystacks[i].includes(needle));
+  }
 
   return {
     render() {
       const waiting = unseen(current().map(word => word.id)).length;
       const count = Math.min(CONFIG.batch.vocabulary, waiting);
-      return `${tabs(key, [{ value: '', label: t('common.all') }, ...topics.map((name, value) => ({ value: String(value), label: name }))], tab(key, ''))}
+      return `${chipRow(key, [{ value: '', label: t('common.all') }, ...topics.map((name, value) => ({ value: String(value), label: name }))], tab(key, ''))}
         ${button(count ? t(`${scope}.learn`, { count }) : t('common.allLearned'), { act: `${key}.learn` }, { style: 'lang', disabled: !count })}${button(t('common.quizPart'), { act: `${key}.quiz` }, { style: 'outline' })}
-        <input id="${key}.search" type="search" aria-label="${text('search')}" placeholder="${text('placeholder')}"><div id="${key}.rows">${rows(current())}</div>`;
+        ${searchField(`${key}.search`, text('search'), text('placeholder'))}<div class="list" id="${key}.rows">${rows(current())}</div>`;
     },
     actions: {
       [`${key}.learn`]: () => startCards(unseen(current().map(word => word.id)).slice(0, CONFIG.batch.vocabulary), { lang, back: lang }),

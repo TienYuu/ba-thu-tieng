@@ -1,14 +1,14 @@
 {
   "nav": { "home": "Hôm nay", "quiz": "Quiz", "stats": "Tiến độ" },
   "common": {
-    "back": "‹ Quay lại", "goBack": "Quay lại", "next": "Tiếp", "done": "Xong", "close": "Đóng", "all": "Tất cả",
+    "back": "Quay lại", "goBack": "Quay lại", "next": "Tiếp", "done": "Xong", "close": "Đóng", "all": "Tất cả",
     "listen": "Nghe", "listenTo": "Nghe {text}", "listenSentence": "Nghe câu",
     "example": "Ví dụ", "note": "Lưu ý", "learning": "Đang học", "mastered": "Nhớ lâu",
     "allLearned": "Đã học hết phần này", "quizPart": "Quiz phần này", "quizTense": "Quiz thì này", "notFound": "Không tìm thấy mục nào.",
     "notTried": "Chưa làm", "accuracy": "Đúng {value}%", "legend": "Nét màu dưới ô: đang học. Ô tô kín: đã nhớ lâu."
   },
   "home": {
-    "title": "Học hôm nay", "adjust": "Điều chỉnh", "start": "Bắt đầu: {name}", "continue": "Học tiếp: {name}",
+    "title": "Học hôm nay", "adjust": "Điều chỉnh", "start": "Bắt đầu", "continue": "Học tiếp", "streak": "Đã học {days} ngày liên tiếp",
     "allDone": "Xong kế hoạch hôm nay.", "more": "Học thêm một lượt", "nothingEnabled": "Bạn đã tắt hết các phần. Bấm Điều chỉnh để bật lại.",
     "paused": "Còn {count} mục đến hạn, nên hôm nay tạm dừng mục mới. Ôn xong bớt thì mục mới sẽ quay lại.",
     "learned": "Đã học {seen}/{total}", "written": "viết {count}", "due": "cần ôn {count}", "install": "Cài lên màn hình chính"
@@ -35,8 +35,8 @@
   "quiz": {
     "title": "Quiz", "language": "Ngôn ngữ", "allLanguages": "Cả ba", "part": "Phần", "mode": "Dạng câu", "modes": { "choice": "Trắc nghiệm", "listen": "Nghe", "write": "Viết", "mixed": "Trộn" },
     "source": "Lấy câu từ", "sources": { "all": "Mọi mục", "seen": "Mục đã học", "weak": "Mục hay sai" }, "size": "Số câu", "start": "Bắt đầu quiz", "recent": "Kết quả gần đây",
-    "empty": "Chưa có câu nào phù hợp.", "exit": "‹ Thoát", "finish": "‹ Xong", "right": "Đúng", "wrong": "Chưa đúng", "retrying": "Làm lại câu sai",
-    "replay": "Nghe lại", "slow": "Nghe chậm", "skip": "Không nghe được, bỏ qua câu này", "allCorrect": "Đúng hết.", "missed": "Sai {count} mục. Ngày mai các mục này sẽ quay lại.",
+    "empty": "Chưa có câu nào phù hợp.", "exit": "Thoát", "finish": "Xong", "right": "Đúng", "wrong": "Chưa đúng", "retrying": "Làm lại câu sai",
+    "slow": "Nghe chậm", "skip": "Không nghe được, bỏ qua câu này", "allCorrect": "Đúng hết.", "missed": "Sai {count} mục. Ngày mai các mục này sẽ quay lại.",
     "retry": "Làm lại câu sai", "review": "Xem lại", "nextStep": "Bước tiếp: {name}"
   },
   "typing": {
@@ -44,14 +44,14 @@
     "rightWithHint": "Đúng, có gợi ý", "hintUsed": "Bạn có dùng gợi ý nên mục này sẽ quay lại ngày mai."
   },
   "writing": {
-    "stages": { "watch": "Xem nét", "trace": "Tô theo", "recall": "Tự viết", "lower": "Chữ thường", "upper": "Chữ hoa" },
+    "stages": { "watch": "Xem nét", "trace": "Tô theo", "recall": "Tự viết", "lower": "Tô thường", "upper": "Tô hoa" },
     "position": "Chữ {index}/{total}", "practice": "Tập viết", "loading": "Đang mở khung viết", "padLabel": "Khung viết",
     "noData": "Chưa tải được dữ liệu nét chữ. Hãy mở app một lần khi có mạng.", "empty": "Bạn đã tập viết hết.", "finished": "Đã tập viết {count} chữ. App sẽ nhắc bạn ôn lại.",
-    "replay": "Xem lại", "traceNow": "Tô theo", "recallNow": "Tự viết", "again": "Viết lại", "nextStage": "Bước tiếp", "giveUp": "Không nhớ", "appeal": "Tính là đúng",
+    "replay": "Xem thứ tự nét", "traceNow": "Tô theo", "recallNow": "Tự viết", "again": "Viết lại", "nextStage": "Bước tiếp", "giveUp": "Không nhớ", "appeal": "Tính là đúng",
     "undo": "Hoàn tác", "clear": "Xóa hết", "judge": "Chấm", "nothingDrawn": "Hãy viết chữ vào khung trước.",
     "traced": "Đủ {strokes} nét", "tryRecall": "Giờ thử tự viết, không có mẫu.", "matches": "Khớp mẫu", "noMatch": "Chưa khớp mẫu", "traceTip": "Tô kín cả chữ và đừng ra ngoài nét mẫu.",
     "perfect": "Đúng thứ tự mọi nét.", "misses": "Lệch {misses} lần trên {strokes} nét.", "missesShort": "Lệch {misses} lần.", "comesBack": "Mục này sẽ quay lại ngày mai.", "watchAgain": "Xem lại thứ tự nét.",
-    "modelShown": "Nét màu là chữ mẫu.", "shapeWrong": "Nét màu là chữ mẫu. App chấm theo hình nên có lúc nhầm. Nếu bạn thấy đã đúng, bấm Tính là đúng.",
+    "shapeAndOrder": "Đúng hình và đúng thứ tự nét.", "orderDiffers": "Đúng hình, nhưng thứ tự hoặc chiều nét khác mẫu. Bấm nút phát ở góc khung để xem lại.", "shapeWrong": "Nét màu là chữ mẫu. App chấm theo hình nên có lúc nhầm. Nếu bạn thấy đã đúng, bấm Tính là đúng.",
     "otherForms": "Tập cả dạng khác và chữ chứa bộ này"
   },
   "stats": {
@@ -84,10 +84,10 @@
     "vocabulary": { "words": { "subtitle": "{count} từ HSK 1, có âm Hán Việt", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: 学, xue, học", "hanviet": "Hán Việt" } }
   },
   "ru": {
-    "subtitle": "Học chữ cái trước, rồi viết, rồi tới các thì",
+    "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ cơ bản" },
     "sections": { "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng" },
     "letters": { "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
-    "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Tô theo mẫu trước, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
+    "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Xem thứ tự nét, tô theo mẫu, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
     "typing": { "intro": "Gõ bằng bàn phím Nga có sẵn trong app, không cần cài thêm. Không phải gõ dấu trọng âm, е và ё đều được chấp nhận.", "learn": "Gõ {count} từ mới", "again": "Gõ lại {count} từ", "score": "Đúng {correct}/{seen}", "tense": "Tập gõ dạng đúng", "learnedWords": "Gõ lại từ đã học" },
     "tenses": { "verbs": "{count} động từ mẫu" },
     "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: дом, nhà" } }

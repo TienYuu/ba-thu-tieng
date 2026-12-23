@@ -4,27 +4,33 @@ import { allLanguages, findItems } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
 import { canInstall, install, isEmbedded } from '../../core/offline.js';
 import { dailyPlan, restartDay } from '../../core/plan.js';
-import { countSeen, dueItems } from '../../core/progress.js';
+import { countSeen, dueItems, streak } from '../../core/progress.js';
 import { exportState } from '../../core/store.js';
 import { percent } from '../../core/util.js';
-import { button, link, page, progressBar } from '../components.js';
+import { button, iconButton, page, progressBar } from '../components.js';
+import { icon } from '../icons.js';
 import { dataset, escape } from '../markup.js';
 import { startPlanStep } from '../launch.js';
 import { refresh } from '../navigation.js';
 import { toast } from '../toast.js';
 
-const stepRow = step => `<button class="${step.done ? 'done' : ''}"${dataset({ act: 'step', value: step.key })}><i aria-hidden="true"></i><b>${escape(step.name)}</b><span>${escape(step.detail)}</span></button>`;
+/** Bước kế tiếp là nút lớn duy nhất của màn hình, các bước khác vẫn bấm được nếu muốn đổi thứ tự. */
+function stepRow(step, isNext, isStarted) {
+  const state = step.done ? 'done' : isNext ? 'next' : '';
+  const detail = isNext ? `${t(isStarted ? 'home.continue' : 'home.start')} ${icon('forward')}` : escape(step.detail);
+  return `<button class="${state}"${dataset({ act: 'step', value: step.key })}><i aria-hidden="true"></i><span><b>${escape(step.name)}</b>${isNext ? `<small>${escape(step.detail)}</small>` : ''}</span><span>${detail}</span></button>`;
+}
 
 function planPanel() {
   const { steps, paused, dueCount } = dailyPlan();
   const next = steps.find(step => !step.done);
-  const started = steps.some(step => step.done);
-  const footer = next
-    ? button(t(started ? 'home.continue' : 'home.start', next), { act: 'step', value: next.key })
-    : steps.length ? `<p><b>${t('home.allDone')}</b></p>${button(t('home.more'), { act: 'restartDay' }, { style: 'outline' })}` : '';
-  return `<div class="row between"><h1 class="compact">${t('home.title')}</h1>${link(t('home.adjust'), { go: 'plan' })}</div>
+  const done = steps.filter(step => step.done).length;
+  const days = streak();
+  const finished = !next && steps.length ? `<p><b>${t('home.allDone')}</b></p>${button(t('home.more'), { act: 'restartDay' }, { style: 'outline' })}` : '';
+  return `<div class="row between"><h1>${t('home.title')}</h1><div class="row">${days ? `<span class="streak" aria-label="${t('home.streak', { days })}">${icon('streak')}${days}</span>` : ''}${iconButton('settings', t('home.adjust'), { go: 'plan' })}</div></div>
+    ${steps.length ? `<div class="row day">${progressBar(percent(done, steps.length))}<span>${done}/${steps.length}</span></div>` : ''}
     ${paused ? `<p>${t('home.paused', { count: dueCount })}</p>` : ''}
-    ${steps.length ? `<div class="steps">${steps.map(stepRow).join('')}</div>` : `<p>${t('home.nothingEnabled')}</p>`}${footer}`;
+    ${steps.length ? `<div class="steps">${steps.map(step => stepRow(step, step === next, done > 0)).join('')}</div>` : `<p>${t('home.nothingEnabled')}</p>`}${finished}`;
 }
 
 const backupReminder = () => `<div class="note"><p><b>${t('backup.reminder', { days: daysSinceBackup() })}</b> ${t('backup.onlyHere')}</p>

@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { findItems } from './catalog.js';
+import { getItem } from './catalog.js';
 import { saveState, store } from './store.js';
 import { percent, today } from './util.js';
 
@@ -14,7 +14,11 @@ export const totalSeen = () => Object.keys(store.state.cards).length;
 /** 'new' | 'learning' | 'mastered' */
 export const stage = id => (!card(id) ? 'new' : card(id).box >= masteredBox ? 'mastered' : 'learning');
 export const countMastered = ids => ids.filter(id => stage(id) === 'mastered').length;
-export const dueItems = filter => findItems(filter).filter(id => card(id)?.due <= today());
+/** Chỉ duyệt các mục đã học, ít hơn nhiều so với cả danh mục. */
+export function dueItems({ lang } = {}) {
+  const now = today();
+  return Object.entries(store.state.cards).filter(([id, entry]) => entry.due <= now && (!lang || getItem(id).lang === lang)).map(([id]) => id);
+}
 export const isWeak = id => isSeen(id) && card(id).correct / card(id).seen < CONFIG.quiz.weakBelow;
 export const score = id => card(id);
 

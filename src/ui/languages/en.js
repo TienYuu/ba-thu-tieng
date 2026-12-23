@@ -1,7 +1,7 @@
 import { CONFIG } from '../../config.js';
 import { t } from '../../core/i18n.js';
 import { sample, shuffle } from '../../core/util.js';
-import { accuracyText, bullets, button, facts, header, listenButton, page, row, tabs } from '../components.js';
+import { accuracyText, bullets, button, facts, header, listenButton, page, row, sectionTabs } from '../components.js';
 import { escape, rich } from '../markup.js';
 import { startQuiz } from '../launch.js';
 import { currentHash } from '../navigation.js';
@@ -51,8 +51,8 @@ export function createEnglishScreen(language) {
       if (tense) return tensePage(tense);
       const topic = topics.find(entry => TOPIC_PREFIX + entry.id === param);
       if (topic) return topicPage(topic);
-      return header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home' })
-        + page(tabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) + pages[section()].body(), lang);
+      return header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
+        + page(pages[section()].body(), lang);
     },
     detail: item => phraseDetail(item.data),
     actions: {

@@ -12,7 +12,7 @@ export const planScreen = {
       ${chips(CONFIG.plan.levels.map(({ id }) => ({ value: id, label: t(`plan.levels.${id}`) })), level().id, { act: 'setLevel' })}
       <p class="dim">${t('plan.levelDetail', level())}</p><h3>${t('plan.parts')}</h3>
       ${chips(parts, parts.map(part => part.value).filter(isEnabled), { act: 'togglePart' })}
-      <p class="dim">${t('plan.partsDetail')}</p>${button(t('common.done'), { go: 'home' })}`);
+      <p class="dim">${t('plan.partsDetail')}</p>${button(t('common.done'), { go: 'home' }, { style: 'solid' })}`);
   },
   actions: {
     setLevel: ({ value }) => { setLevel(value); refresh(); },

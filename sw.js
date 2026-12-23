@@ -1,4 +1,4 @@
-// Lưu toàn bộ app để chạy offline. precache.js do tools/build-precache.mjs tạo ra, gồm danh sách file và mã phiên bản.
+// Lưu toàn bộ app để chạy offline. precache.js do tools/build.mjs tạo ra, gồm danh sách file và mã phiên bản.
 importScripts('precache.js');
 const { version, files } = self.PRECACHE;
 const PREFIX = 'ba-thu-tieng';

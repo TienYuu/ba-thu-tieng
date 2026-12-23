@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { createPrecache } from '../tools/build-precache.mjs';
+import { createIndex, createPrecache } from '../tools/build.mjs';
 import { filesIn, ROOT } from '../tools/files.mjs';
 
 const read = file => readFileSync(join(ROOT, file), 'utf8');
@@ -38,5 +38,6 @@ test('dữ liệu và chữ giao diện không chứa HTML', () => {
 });
 
 test('danh sách chạy offline khớp với các file hiện có', () => {
+  assert.equal(read('index.html'), createIndex(), 'Hãy chạy: npm run build');
   assert.equal(read('precache.js'), createPrecache(), 'Hãy chạy: npm run build');
 });

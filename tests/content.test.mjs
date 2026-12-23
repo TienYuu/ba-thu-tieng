@@ -31,11 +31,40 @@ test('mọi câu hỏi đều hợp lệ', () => {
   }
 });
 
-test('chữ Hán cần viết đều có dữ liệu nét', () => {
-  const strokes = JSON.parse(readFileSync(new URL('../data/zh/strokes.json', import.meta.url), 'utf8'));
+test('chữ Hán cần viết đều có dữ liệu nét, mỗi chữ một dòng', () => {
+  const text = readFileSync(new URL('../data/zh/strokes.json', import.meta.url), 'utf8');
+  const strokes = JSON.parse(text);
   const known = new Set(strokes.map(entry => entry.c));
+  // Khung viết chỉ đọc đúng dòng của chữ cần dùng, nên cách trình bày file là một phần của dữ liệu.
+  for (const entry of strokes) assert.deepEqual(JSON.parse(text.split('\n').find(line => line.startsWith(`{"c":"${entry.c}"`)).replace(/,$/, '')), entry);
   for (const id of findItems({ lang: 'zh', skill: 'draw' })) {
     const { data } = getItem(id);
     for (const char of [data.char, ...data.writable]) assert.ok(known.has(char), char);
   }
+});
+
+test('chữ Nga cần viết đều có thứ tự nét', () => {
+  const { letters } = JSON.parse(readFileSync(new URL('../data/ru/strokes.json', import.meta.url), 'utf8'));
+  const known = new Map(letters.map(entry => [entry.char, entry.strokes]));
+  for (const id of findItems({ lang: 'ru', skill: 'draw' })) {
+    const { lower, upper, startsWords } = getItem(id).data;
+    for (const char of startsWords === false ? [lower] : [lower, upper]) {
+      const strokes = known.get(char);
+      assert.ok(strokes?.length, char);
+      for (const stroke of strokes) assert.ok(stroke.length >= 2 && stroke.flat().every(Number.isFinite), char);
+    }
+  }
+});
+
+test('nhận ra viết đúng và sai thứ tự nét', async () => {
+  const { followsOrder } = await import('../src/writing/stroke-order.js');
+  const { letters } = JSON.parse(readFileSync(new URL('../data/ru/strokes.json', import.meta.url), 'utf8'));
+  const missed = [];
+  for (const { char, strokes } of letters) {
+    assert.ok(followsOrder(strokes, strokes), char);
+    // cùng một hình nhưng viết ngược từ cuối về đầu
+    const backwards = [...strokes].reverse().map(stroke => [...stroke].reverse());
+    if (followsOrder(backwards, strokes)) missed.push(char);
+  }
+  assert.deepEqual(missed, []);
 });

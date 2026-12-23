@@ -4,7 +4,7 @@ import { t } from '../../core/i18n.js';
 import { countSeen, isSeen, score, unseen } from '../../core/progress.js';
 import { sample, shuffle } from '../../core/util.js';
 import { createInkPad } from '../../writing/ink-pad.js';
-import { bullets, button, cell, facts, header, link, listenButton, page, row, tabs } from '../components.js';
+import { bullets, button, cell, facts, header, link, listenButton, page, row, sectionTabs } from '../components.js';
 import { escape, rich } from '../markup.js';
 import { startCards, startQuiz, startWriting } from '../launch.js';
 import { currentHash } from '../navigation.js';
@@ -68,6 +68,7 @@ export function createRussianScreen(language) {
 
   const writing = {
     stages: ({ data }) => [
+      { mode: 'watch', upper: false, label: t('writing.stages.watch') },
       { mode: 'trace', upper: false, label: t('writing.stages.lower') },
       ...(data.startsWords === false ? [] : [{ mode: 'trace', upper: true, label: t('writing.stages.upper') }]),
       { mode: 'recall', upper: false, label: t('writing.stages.recall') },
@@ -83,8 +84,8 @@ export function createRussianScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return header({ lang, title: meta.name, subtitle: t('ru.subtitle'), back: 'home' })
-        + page(tabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) + pages[section()](), lang);
+      return header({ lang, title: meta.name, subtitle: t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
+        + page(pages[section()](), lang);
     },
     detail: item => details[item.kind](item.data),
     writing,

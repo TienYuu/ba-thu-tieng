@@ -1,6 +1,7 @@
 import { getItem, hasItem } from '../core/catalog.js';
 import { t } from '../core/i18n.js';
 import { button, page } from './components.js';
+import { icon } from './icons.js';
 import { createLanguageScreens, detailOf } from './languages/index.js';
 import { startWriting } from './launch.js';
 import { currentRoute, onNavigate, refresh } from './navigation.js';
@@ -30,12 +31,20 @@ function showItem(id) {
 
 /** Hành động dùng ở nhiều màn hình. */
 const sharedActions = {
-  tab: ({ key, value }) => { ui.tabs[key] = value; refresh(); },
+  tab: ({ key, value }) => { ui.tabs[key] = value; refresh(); scrollTo(0, 0); },
   showItem: ({ value }) => showItem(value),
   writeItem: ({ value }) => startWriting([value], { back: getItem(value).lang }),
   closeDialog: () => byId('dialog').close(),
   ...padActions,
 };
+
+/** Kéo lựa chọn đang bật vào giữa hàng cuộn ngang, vì hàng được vẽ lại mỗi lần chọn. */
+function showSelected() {
+  for (const scroller of document.querySelectorAll('.scroller')) {
+    const selected = scroller.querySelector('[aria-pressed=true]');
+    if (selected) scroller.scrollLeft = selected.offsetLeft - (scroller.clientWidth - selected.offsetWidth) / 2;
+  }
+}
 
 export function createApp() {
   const languageScreens = createLanguageScreens();
@@ -51,7 +60,8 @@ export function createApp() {
     const nav = byId('nav');
     nav.hidden = Boolean(screen.hidesNavigation?.());
     const section = NAVIGATION.includes(name) ? name : NAVIGATION[0];
-    nav.innerHTML = `<div>${NAVIGATION.map(id => `<a href="#${id}"${id === section ? ' aria-current="page"' : ''}>${t(`nav.${id}`)}</a>`).join('')}</div>`;
+    nav.innerHTML = `<div>${NAVIGATION.map(id => `<a href="#${id}"${id === section ? ' aria-current="page"' : ''}><i>${icon(id)}</i>${t(`nav.${id}`)}</a>`).join('')}</div>`;
+    showSelected();
     screen.mount?.();
   }
 

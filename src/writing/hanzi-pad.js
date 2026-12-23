@@ -1,16 +1,31 @@
 import { CONFIG } from '../config.js';
-import { loadLanguageData } from '../core/loader.js';
+import { loadText, urlOf } from '../core/loader.js';
+import { fitPad } from './pad-size.js';
 
 const { hanzi, pad } = CONFIG;
 const GRID_PATH = 'M0 0H100V100H0ZM50 0V100M0 50H100M0 0L100 100M100 0L0 100';
-let strokes = null;
+let resources = null;
 
-/** Dữ liệu nét khá nặng nên chỉ tải khi cần viết. Tải hỏng thì lần sau thử lại. */
-function loadStrokes() {
-  strokes ??= loadLanguageData('zh', { list: 'strokes.json' })
-    .then(({ list }) => new Map(list.map(entry => [entry.c, { strokes: entry.s, medians: entry.m, radStrokes: entry.r }])))
-    .catch(error => { strokes = null; throw error; });
-  return strokes;
+const loadScript = path => new Promise((resolve, reject) => {
+  const script = document.createElement('script');
+  Object.assign(script, { src: urlOf(path), onload: resolve, onerror: () => reject(new Error(path)) });
+  document.head.append(script);
+});
+
+/** Thư viện và dữ liệu nét khá nặng nên chỉ tải khi cần viết. Tải hỏng thì lần sau thử lại. */
+function loadResources() {
+  resources ??= Promise.all([loadText(`${CONFIG.paths.data}zh/strokes.json`), globalThis.HanziWriter ?? loadScript(CONFIG.paths.hanziWriter)])
+    .then(([text]) => text)
+    .catch(error => { resources = null; throw error; });
+  return resources;
+}
+
+/** File nét chữ có mỗi chữ một dòng. Chỉ đọc dòng cần dùng, vì đọc cả file làm máy yếu bị khựng. */
+function findCharacter(text, character) {
+  const start = text.indexOf(`{"c":"${character}"`);
+  const line = text.slice(start, text.indexOf('\n', start)).replace(/,$/, '');
+  const { s: strokes, m: medians, r: radStrokes } = JSON.parse(line);
+  return { strokes, medians, radStrokes };
 }
 
 /**
@@ -18,10 +33,10 @@ function loadStrokes() {
  * onDone nhận { correct, misses, strokes }.
  */
 export async function createHanziPad(box, { character, mode, accent, isPart = false, onDone }) {
-  const data = (await loadStrokes()).get(character);
+  const text = await loadResources();
   if (!box.isConnected) return null;
-  const size = Math.min(pad.maxSize, box.parentElement.clientWidth);
-  box.style.width = box.style.height = `${size}px`;
+  const data = findCharacter(text, character);
+  const size = fitPad(box);
   box.innerHTML = `<svg class="pad-grid" viewBox="0 0 100 100" aria-hidden="true"><path d="${GRID_PATH}" fill="none" stroke="${pad.grid}" stroke-width=".6" stroke-dasharray="3 2"/></svg><div class="pad-strokes"></div>`;
   const writer = globalThis.HanziWriter.create(box.querySelector('.pad-strokes'), character, {
     width: size, height: size, padding: hanzi.padding,

@@ -1,7 +1,7 @@
 // Cho các module chạy trong Node: đọc file thay cho fetch, bộ nhớ tạm thay cho localStorage.
 import { readFile } from 'node:fs/promises';
 
-globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(await readFile(url, 'utf8')) });
+globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(await readFile(new URL(url), 'utf8')) });
 const memory = new Map();
 globalThis.localStorage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, value) };
 

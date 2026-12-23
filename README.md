@@ -3,7 +3,7 @@
 App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), không cần máy chủ.
 
 - **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 150 từ HSK 1
-- **Tiếng Nga:** chữ cái, viết tay, gõ từ, ba thì, 146 từ cơ bản
+- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 146 từ cơ bản
 - **Tiếng Anh:** 12 thì, ngữ pháp TOEIC, phrasal verb, idiom
 
 ## Cấu trúc
@@ -41,8 +41,8 @@ Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**
 ## Sau mỗi lần sửa
 
 ```
-npm run build   # cập nhật danh sách file offline và mã phiên bản
-npm test        # 15 kiểm tra: nội dung, tiến độ, cấu trúc
+npm run build   # cập nhật danh sách file tải trước, file offline và mã phiên bản
+npm test        # 17 kiểm tra: nội dung, thứ tự nét, tiến độ, cấu trúc
 npm start       # mở thử ở http://localhost:8000
 ```
 
@@ -57,4 +57,5 @@ Cần Node.js 22 trở lên, không phải cài thêm thư viện nào. Quên ch
 Giấy phép nằm trong `licenses/`.
 
 - Hanzi Writer (MIT), dữ liệu nét chữ từ Make Me a Hanzi (Arphic Public License)
-- Font Unbounded và Marck Script (SIL Open Font License)
+- Font Unbounded (đã rút gọn còn một độ đậm) và Marck Script (SIL Open Font License)
+- Thứ tự nét chữ Nga trong `data/ru/strokes.json` tự dựng trên hình chữ của Marck Script, đối chiếu với mô tả của [BYU Script Tutorial](https://script.byu.edu/russian-handwriting/alphabet/letters)
