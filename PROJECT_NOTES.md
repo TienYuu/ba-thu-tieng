@@ -119,7 +119,7 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 ### 2026-12-24: Truyện vừa của Dostoevsky, Lỗ Tấn và 41 tác phẩm mới
 - **Thêm 41 tác phẩm, 55 bài đọc** (cột Kinh điển ở bảng Hiện trạng đếm số bài đọc). Truyện dài chia thành nhiều bài, tên có số phần: `孔乙己 (1)` tới `(4)`. Mã nối tiếp: Trung `c9` tới `c26`, Nga `c9` tới `c27`, Anh `c10` tới `c27`.
 - **Bài học chỉ có tác phẩm:** `hsk4-luxun`, `b2-dostoevsky`, `b2-chekhov-gogol`, `c1-novels`. Các tác phẩm khác nằm trong `<mức>-classics`.
-- **Bài học mới:** 24 từ mỗi thứ tiếng (`hsk4-5`, `hsk4-6`, `b2-5`, `b2-6`, `c1-8`, `c1-9`) và mỗi thứ tiếng một chủ điểm ngữ pháp (Trung `14`, Nga `14`, Anh `19`).
+- **Bài học mới:** 24 từ mỗi thứ tiếng (`hsk4-5`, `hsk4-6`, `b2-5`, `b2-6`, `c1-7`, `c1-8`) và mỗi thứ tiếng một chủ điểm ngữ pháp (Trung `14`, Nga `14`, Anh `19`).
 - **Nguồn:** cắt thẳng từ văn bản gốc, Lỗ Tấn từ Gutenberg 27166 (吶喊) và Wikisource (祝福), Nga từ Wikisource, Anh từ Gutenberg. Đổi 著 thành 着, 罢 thành 吧, thêm dấu ё theo từ điển. Đoạn trích có thể bỏ bớt đoạn giữa. 塞翁失马 và 愚公移山 là kể lại (`isRetold`).
 - **Lưu ý:** khóa trong `glossary` phải viết thường (`阿q`), vì `readings.js` tra bằng chữ thường. Tiếng Trung cắt từ bằng dấu `|`, mỗi mảnh phải có trong chú giải.
 - **Bản quyền:** chỉ nhận tác giả mất đã lâu và sách in trước 1931. Chưa đưa vào: Hemingway, Lão Xá, Robert Frost.
