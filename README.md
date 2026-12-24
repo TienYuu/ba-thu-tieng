@@ -46,7 +46,7 @@ Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**
 
 ```
 npm run build   # cập nhật danh sách file tải trước, file offline và mã phiên bản
-npm test        # 30 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
+npm test        # 31 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
 npm start       # mở thử ở http://localhost:8000
 ```
 

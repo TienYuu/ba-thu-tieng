@@ -61,7 +61,7 @@
   "ask": {
     "radical": { "meaning": "Bộ này nghĩa là gì?", "char": "Chọn đúng bộ thủ", "byMeaning": "{meaning} (bộ {hanviet})", "pinyin": "Pinyin là gì?", "hanviet": "Âm Hán Việt là gì?", "draw": "Viết bộ {hanviet} ({pinyin})" },
     "pinyin": { "whichTone": "Đây là thanh mấy?", "hearTone": "Bạn nghe thấy thanh nào?", "hearSound": "Bạn nghe thấy âm nào?" },
-    "letter": { "sound": "Chữ này đọc thế nào?", "char": "Chọn đúng chữ cái", "bySound": "Âm: {sound}", "missing": "Điền chữ còn thiếu: {meaning}", "draw": "Viết tay chữ thường này" },
+    "letter": { "sound": "Chữ này đọc thế nào?", "char": "Chọn đúng chữ cái", "bySound": "Âm: {sound}", "missing": "Điền chữ còn thiếu: {meaning}", "draw": "Viết tay chữ thường này", "listen": "Chữ nào vừa được đọc?" },
     "word": { "meaning": "Từ này nghĩa là gì?", "text": "Chọn từ đúng nghĩa", "pinyin": "Pinyin là gì?", "blank": "Từ nào hợp với chỗ trống?", "listenText": "Từ nào vừa được đọc?", "listenMeaning": "Từ vừa nghe nghĩa là gì?", "listenSentence": "Câu vừa nghe nghĩa là gì?", "dictation": "Nghe rồi gõ lại", "type": "Gõ từ này bằng tiếng Nga" },
     "phrase": { "meaning": "Cụm này nghĩa là gì?", "text": "Chọn cụm đúng nghĩa", "blank": "Cụm nào hợp với chỗ trống?", "listenSentence": "Câu vừa nghe nghĩa là gì?" },
     "verb": "{infinitive} ({meaning}), {tense}", "tense": { "use": "Đây là cách dùng của thì nào?" }, "blank": "Chọn từ đúng cho chỗ trống",

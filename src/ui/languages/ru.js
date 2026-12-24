@@ -4,7 +4,7 @@ import { t } from '../../core/i18n.js';
 import { countSeen, isSeen, score, unseen } from '../../core/progress.js';
 import { sample, shuffle } from '../../core/util.js';
 import { createInkPad } from '../../writing/ink-pad.js';
-import { bullets, button, cell, facts, header, link, listenButton, page, row, sectionTabs } from '../components.js';
+import { bullets, button, cell, facts, header, link, listenButton, page, row, sayData, sectionTabs } from '../components.js';
 import { escape, rich } from '../markup.js';
 import { startCards, startQuiz, startWriting } from '../launch.js';
 import { currentHash } from '../navigation.js';
@@ -71,8 +71,8 @@ export function createRussianScreen(language) {
   }
 
   const details = {
-    letter: letter => `<div class="card ${lang}"><div class="huge">${pair(letter)}</div><p class="strong">${escape(letter.sound)}</p><p>${t('ru.letters.about', letter)}</p>${listenButton(letter.example, lang)}</div>
-      ${facts([[t('common.example'), `<span class="large">${letter.example}</span><br>${escape(letter.meaning)}`], [t('common.note'), escape(letter.note)]])}`,
+    letter: letter => `<div class="card ${lang}"><div class="huge">${pair(letter)}</div><p class="strong">${escape(letter.sound)}</p><p>${t('ru.letters.about', letter)}</p>${listenButton(letter.name, lang)}</div>
+      ${facts([[t('common.example'), `<span class="large">${letter.example}</span><br>${escape(letter.meaning)}<br>${link(t('common.listenTo', { text: letter.example }), sayData(letter.example, lang))}`], [t('common.note'), escape(letter.note)]])}`,
     word: word => wordCard(word, lang) + facts([[t('common.example'), exampleHtml(word, lang)], [t('common.note'), escape(word.note)]]),
   };
 

@@ -114,6 +114,10 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 
 ## Nhật ký
 
+### 2026-12-24: Bảng chữ cái Nga đọc tên chữ
+- Nút Nghe ở thẻ chữ cái đọc `name` trong `data/ru/letters.json` (ví dụ "бэ"), không đọc từ ví dụ nữa. Từ ví dụ có nút nghe riêng ở dòng Ví dụ (`details.letter` trong `src/ui/languages/ru.js`).
+- `askLetter` trong `src/languages/ru.js`: câu hỏi về chữ cái đọc tên chữ, dạng nghe là nghe tên rồi chọn chữ. Riêng câu điền chữ còn thiếu vẫn đọc cả từ.
+
 ### 2026-12-24: Báo rõ khi máy không đọc được
 - Người dùng báo tiếng Nga không nghe được. App dùng giọng đọc của máy (Web Speech API) nên máy phải có giọng Nga. Trang web không tự cài giọng vào máy được.
 - `src/core/speech.js`: `speak` giờ là hàm bất đồng bộ, chờ tới khi máy thật sự đọc, quá `CONFIG.speech.startTimeout` mà im lặng thì trả về `'no-voice'`. Không gọi `cancel()` khi không có gì đang đọc.

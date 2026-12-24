@@ -59,17 +59,17 @@ export async function createRussian() {
     const word = stripStress(letter.example);
     const at = word.indexOf(letter.lower);
     const pool = shuffle(letters.filter(other => Boolean(other.vowel) === Boolean(letter.vowel)).map(other => other.lower));
-    return choice(letter.lower, pool, { ...base, layout: 'glyph', text: `${word.slice(0, at)}_${word.slice(at + 1)}`, prompt: t('ask.letter.missing', letter) });
+    return choice(letter.lower, pool, { ...base, say: letter.example, layout: 'glyph', text: `${word.slice(0, at)}_${word.slice(at + 1)}`, prompt: t('ask.letter.missing', letter) });
   }
 
   function askLetter({ data: letter, skill }, { listen }) {
-    const base = { say: letter.example, explanation: explainLetter(letter) };
+    const base = { say: letter.name, explanation: explainLetter(letter) };
     if (skill === 'draw') {
       const explanation = [t('explain.handwriting', { char: letter.lower }), letter.handwriting].filter(Boolean).join(' ');
       return { ...base, type: 'draw', character: letter.lower, glyph: letter.lower, prompt: t('ask.letter.draw'), explanation };
     }
     const others = field => distractors(letters, letter, field, other => other.group);
-    if (listen) return choice(stripStress(letter.example), others('example').map(stripStress), { ...base, layout: 'pair', audio: letter.example, prompt: t('ask.word.listenText') });
+    if (listen) return choice(pairOf(letter), distractorPairs(letter), { ...base, layout: 'glyph', audio: letter.name, prompt: t('ask.letter.listen') });
     return pick([
       () => choice(letter.sound, others('sound'), { ...base, glyph: pairOf(letter), prompt: t('ask.letter.sound') }),
       () => choice(pairOf(letter), distractorPairs(letter), { ...base, layout: 'glyph', text: t('ask.letter.bySound', letter), prompt: t('ask.letter.char') }),

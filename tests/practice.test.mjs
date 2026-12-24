@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
 import './setup.mjs';
 import { CONFIG } from '../src/config.js';
-import { findItems, getItem, getLanguage } from '../src/core/catalog.js';
+import { createQuestion, findItems, getItem, getLanguage } from '../src/core/catalog.js';
 import { ExamSession, selectExam } from '../src/core/exam.js';
 import { dueItems, isSeen, recordAnswer, weakItems } from '../src/core/progress.js';
 import { emptyState } from '../src/core/schema.js';
@@ -88,5 +88,15 @@ test('bài đọc: mọi từ Trung và Nga đều tra được nghĩa, chỗ tr
       const gaps = pieces.map(({ gap }) => gap).filter(Boolean);
       if (gaps.length) assert.deepEqual(gaps, reading.questions.map((_, i) => i + 1), reading.name);
     }
+  }
+});
+
+test('bảng chữ cái Nga đọc tên chữ, chỉ câu điền chữ thiếu đọc cả từ', () => {
+  for (const { data: letter, id } of getLanguage('ru').items.filter(item => item.kind === 'letter')) {
+    const heard = createQuestion(id, { listen: true });
+    assert.equal(heard.say, letter.name);
+    if (heard.type !== 'draw') assert.deepEqual([heard.audio, heard.answer], [letter.name, `${letter.upper} ${letter.lower}`]);
+    const asked = createQuestion(id);
+    assert.equal(asked.say, asked.text?.includes('_') ? letter.example : letter.name);
   }
 });
