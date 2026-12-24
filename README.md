@@ -6,7 +6,7 @@ App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), kh�
 - **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 396 từ từ A1 tới B2, các cách và thể động từ, hội thoại và bài đọc
 - **Tiếng Anh:** 12 thì, ngữ pháp và từ vựng TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
 - **Kinh điển:** 28 bài thơ, ngụ ngôn và đoạn văn nổi tiếng đã hết bản quyền, có bản dịch, chú giải từng từ và câu hỏi
-- **Chung:** lộ trình bài học theo mức độ (Trung tới HSK 3, Nga tới B1, Anh A2 tới C1), ôn ngắt quãng, ghép câu, sổ câu sai
+- **Chung:** lộ trình bài học theo mức độ (Trung tới HSK 4, Nga tới B2, Anh A2 tới C1), ôn ngắt quãng, ghép câu, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
 
