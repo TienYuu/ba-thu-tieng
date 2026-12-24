@@ -101,6 +101,14 @@
     ["traffic","rent"],
     ["neighbor","customer","colleague"],
     ["improve","exercise"],
-    ["medicine","appointment"]
+    ["medicine","appointment"],
+    ["narrative","plot","metaphor","irony"],
+    ["melancholy","solitude","longing"],
+    ["vivid","timeless","profound"],
+    ["foreshadow","portray"],
+    ["equality","justice","liberty","dignity"],
+    ["prejudice","controversy"],
+    ["assert","refute","concede"],
+    ["perspective","legacy"]
   ]
 }

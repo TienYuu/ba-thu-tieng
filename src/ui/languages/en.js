@@ -6,12 +6,13 @@ import { escape, rich } from '../markup.js';
 import { startQuiz } from '../launch.js';
 import { currentHash } from '../navigation.js';
 import { backOf, tab, ui } from '../ui-state.js';
+import { classicsPage } from './classics.js';
 import { grammarPages } from './grammar.js';
 import { pathPages } from './path.js';
-import { readingPages } from './reading.js';
+import { isPlain, readingPages } from './reading.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['path', 'tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms', 'practice'];
+const SECTIONS = ['path', 'tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms', 'practice', 'classics'];
 
 export function createEnglishScreen(language) {
   const { meta, tenses, tenseGroups, pairs, vocabularies } = language;
@@ -22,8 +23,9 @@ export function createEnglishScreen(language) {
   const grammar = grammarPages(language);
   const readings = readingPages(language);
   const path = pathPages(language, { readings });
+  const classics = classicsPage(language, readings);
   /** Bài đọc của từng phần trong đề TOEIC. */
-  const readingParts = [...new Set(language.readings.list.map(reading => reading.part))];
+  const readingParts = [...new Set(language.readings.list.filter(isPlain).map(reading => reading.part))];
   const section = () => tab('en.section', SECTIONS[0]);
   const questionIds = source => source.questions.map(question => question.id);
 
@@ -43,6 +45,7 @@ export function createEnglishScreen(language) {
       body: () => `<div class="note"><h2>${t('exam.title')}</h2><p>${t('exam.about', CONFIG.exam)}</p>${ui.exam && !ui.exam.finished ? button(t('exam.resume'), { act: 'resumeExam' }, { style: 'lang' }) : button(t('exam.start'), { act: 'startExam', value: lang }, { style: 'lang' })}</div>
         ${readingParts.map(part => `<h2>${t('en.practice.part', { part })}</h2><p class="dim">${t(`en.practice.parts.part${part}`)}</p>${readings.render(reading => reading.part === part)}`).join('')}`,
     },
+    classics: { subtitle: classics.subtitle, body: classics.render },
     grammar: { subtitle: () => t('en.grammar.subtitle', { count: language.topics.length }), body: grammar.render },
   };
 

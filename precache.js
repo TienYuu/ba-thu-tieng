@@ -1,6 +1,6 @@
 // File này được tạo tự động, đừng sửa tay. Chạy: npm run build
 self.PRECACHE = {
-  "version": "538aa7d5123a",
+  "version": "244e3a265d25",
   "files": [
     "./",
     "index.html",
@@ -17,6 +17,7 @@ self.PRECACHE = {
     "css/screens.css",
     "css/tokens.css",
     "data/en/business.json",
+    "data/en/classics.json",
     "data/en/confusable.json",
     "data/en/grammar.json",
     "data/en/idioms.json",
@@ -25,6 +26,7 @@ self.PRECACHE = {
     "data/en/phrasal-verbs.json",
     "data/en/readings.json",
     "data/en/tenses.json",
+    "data/ru/classics.json",
     "data/ru/confusable.json",
     "data/ru/dialogues.json",
     "data/ru/grammar.json",
@@ -37,6 +39,7 @@ self.PRECACHE = {
     "data/ru/topics.json",
     "data/ru/verbs.json",
     "data/ru/words.json",
+    "data/zh/classics.json",
     "data/zh/confusable.json",
     "data/zh/dialogues.json",
     "data/zh/grammar.json",
@@ -80,6 +83,7 @@ self.PRECACHE = {
     "src/ui/components.js",
     "src/ui/feedback.js",
     "src/ui/icons.js",
+    "src/ui/languages/classics.js",
     "src/ui/languages/dialogue.js",
     "src/ui/languages/en.js",
     "src/ui/languages/grammar.js",

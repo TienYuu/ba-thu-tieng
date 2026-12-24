@@ -34,7 +34,7 @@ export function pathPages(language, { dialogues, readings }) {
       lesson.cards.length && t('path.contents.items', { count: lesson.cards.length }),
       lesson.pages.length && t('path.contents.grammar'),
       lesson.dialogues.length && t('path.contents.dialogue'),
-      lesson.readings.length && t('path.contents.reading'),
+      lesson.readings.length && (lesson.cards.length ? t('path.contents.reading') : t('path.contents.works', { count: lesson.readings.length })),
     ].filter(Boolean).join(', ');
   }
   const lessonRow = (lesson, i) => row({
@@ -62,12 +62,11 @@ export function pathPages(language, { dialogues, readings }) {
     const next = path.lessons[path.lessons.indexOf(lesson) + 1];
     const part = (title, body) => `<h2>${title}</h2>${body}`;
     return header({ lang, title: lesson.name, subtitle: `${lesson.level.name}. ${progressText(lesson.ids)}`, back: lang, tabs: progressBar(percent(countSeen(lesson.ids), lesson.ids.length)) })
-      + page(`${button(waiting ? t('path.learn', { count: waiting }) : t('common.allLearned'), { act: `${lang}.learnLesson`, value: lesson.id }, { style: 'lang', disabled: !waiting })}
-        ${button(t('path.quiz'), { act: `${lang}.quizLesson`, value: lesson.id }, { style: 'outline' })}
+      + page(`${lesson.cards.length ? button(waiting ? t('path.learn', { count: waiting }) : t('common.allLearned'), { act: `${lang}.learnLesson`, value: lesson.id }, { style: 'lang', disabled: !waiting }) + button(t('path.quiz'), { act: `${lang}.quizLesson`, value: lesson.id }, { style: 'outline' }) : ''}
         ${lesson.pages.length ? part(t('path.grammar'), `<div>${lesson.pages.map(entry => row({ data: { go: entry.hash }, title: entry.name, detail: entry.detail, side: accuracyText(entry.ids) })).join('')}</div>`) : ''}
         ${lesson.dialogues.length ? part(t('path.dialogues'), dialogues.render(entry => lesson.dialogues.includes(entry))) : ''}
-        ${lesson.readings.length ? part(t('path.readings'), readings.render(entry => lesson.readings.some(({ id }) => id === entry.id))) : ''}
-        ${part(t('path.items'), `<div class="list">${lesson.cards.map(itemRow).join('')}</div>`)}
+        ${lesson.readings.length ? part(t(lesson.cards.length ? 'path.readings' : 'path.works'), readings.render(entry => lesson.readings.some(({ id }) => id === entry.id))) : ''}
+        ${lesson.cards.length ? part(t('path.items'), `<div class="list">${lesson.cards.map(itemRow).join('')}</div>`) : ''}
         ${next ? button(t('path.next', next), { go: hashOf(next) }, { style: 'outline' }) : ''}`, lang);
   }
   const find = id => path.lessons.find(lesson => lesson.id === id);

@@ -16,7 +16,8 @@
       {"id":"hsk1-5","name":"Việc hằng ngày","items":["hz-会","hz-能","hz-去","hz-来","hz-回","hz-看","hz-看见","hz-听","hz-说","hz-读","hz-写","hz-学习","hz-工作","hz-做","hz-买"],"grammar":["1"]},
       {"id":"hsk1-6","name":"Đi lại và sinh hoạt","items":["hz-开","hz-坐","hz-住","hz-叫","hz-认识","hz-睡觉","hz-打电话","hz-下雨"],"grammar":["3"],"readings":["1"]},
       {"id":"hsk1-7","name":"Tính từ đầu tiên","items":["hz-好","hz-大","hz-小","hz-冷","hz-热","hz-高兴","hz-漂亮","hz-很","hz-太","hz-都","hz-不"]},
-      {"id":"hsk1-8","name":"Bộ thủ thường gặp","groups":["radical-frequent"]}
+      {"id":"hsk1-8","name":"Bộ thủ thường gặp","groups":["radical-frequent"]},
+      {"id":"hsk1-classics","name":"Tác phẩm kinh điển","readings":["c0"]}
     ]},
     {"id":"hsk2","name":"HSK 2","summary":"Mua sắm, hỏi đường, kể việc đã làm","lessons":[
       {"id":"hsk2-1","name":"Người quanh mình","items":["hz-您","hz-它","hz-大家","hz-哥哥","hz-姐姐","hz-弟弟","hz-妹妹","hz-丈夫","hz-妻子","hz-孩子","hz-男人","hz-女人","hz-服务员"],"readings":["5"]},
@@ -27,7 +28,8 @@
       {"id":"hsk2-6","name":"Mua bán và di chuyển","items":["hz-等","hz-找","hz-给","hz-送","hz-让","hz-卖","hz-穿","hz-洗","hz-走","hz-进","hz-出","hz-到","hz-玩","hz-笑"],"dialogues":["1"]},
       {"id":"hsk2-7","name":"Sinh hoạt và thể thao","items":["hz-开始","hz-准备","hz-休息","hz-起床","hz-上班","hz-生病","hz-旅游","hz-运动","hz-跑步","hz-游泳","hz-唱歌","hz-跳舞","hz-踢足球","hz-欢迎"],"dialogues":["5"],"readings":["4"]},
       {"id":"hsk2-8","name":"Tính từ và màu sắc","items":["hz-高","hz-长","hz-新","hz-贵","hz-便宜","hz-快","hz-慢","hz-远","hz-近","hz-忙","hz-累","hz-对","hz-错","hz-好吃","hz-快乐","hz-白","hz-黑","hz-红"],"readings":["2"]},
-      {"id":"hsk2-9","name":"Phó từ và từ nối","items":["hz-也","hz-还","hz-再","hz-最","hz-真","hz-非常","hz-已经","hz-正在","hz-一起","hz-别","hz-可能","hz-从","hz-离","hz-因为","hz-所以","hz-但是","hz-为什么"],"grammar":["5"],"dialogues":["4"]}
+      {"id":"hsk2-9","name":"Phó từ và từ nối","items":["hz-也","hz-还","hz-再","hz-最","hz-真","hz-非常","hz-已经","hz-正在","hz-一起","hz-别","hz-可能","hz-从","hz-离","hz-因为","hz-所以","hz-但是","hz-为什么"],"grammar":["5"],"dialogues":["4"]},
+      {"id":"hsk2-classics","name":"Tác phẩm kinh điển","readings":["c1","c2"]}
     ]},
     {"id":"hsk3","name":"HSK 3","summary":"Kể chuyện, so sánh, nêu ý kiến","lessons":[
       {"id":"hsk3-1","name":"Ngoại hình và tính cách","items":["hz-个子","hz-头发","hz-脸","hz-耳朵","hz-鼻子","hz-嘴","hz-脚","hz-腿","hz-胖","hz-瘦","hz-矮","hz-年轻","hz-老","hz-可爱","hz-聪明"],"grammar":["6"],"readings":["6"]},
@@ -39,7 +41,15 @@
       {"id":"hsk3-7","name":"Cảm xúc và suy nghĩ","items":["hz-认为","hz-相信","hz-担心","hz-害怕","hz-着急","hz-生气","hz-难过","hz-满意","hz-舒服","hz-习惯","hz-关心","hz-努力","hz-注意","hz-明白","hz-认真"],"grammar":["9"],"readings":["9"]},
       {"id":"hsk3-8","name":"Thời gian và thiên nhiên","items":["hz-季节","hz-春天","hz-夏天","hz-秋天","hz-冬天","hz-太阳","hz-月亮","hz-刮风","hz-周末","hz-节日","hz-以前","hz-最近","hz-后来","hz-刚才"],"grammar":["11"],"dialogues":["8"],"readings":["8"]},
       {"id":"hsk3-9","name":"Phó từ và từ nối","items":["hz-如果","hz-或者","hz-而且","hz-为了","hz-除了","hz-经常","hz-总是","hz-一定","hz-一直","hz-终于","hz-突然","hz-其实","hz-特别","hz-更","hz-几乎"],"grammar":["10"]},
-      {"id":"hsk3-10","name":"Bộ thủ ít gặp","groups":["radical-rare"]}
+      {"id":"hsk3-10","name":"Bộ thủ ít gặp","groups":["radical-rare"]},
+      {"id":"hsk3-classics","name":"Tác phẩm kinh điển","readings":["c3","c4"]}
+    ]},
+    {"id":"hsk4","name":"HSK 4","summary":"Bàn luận, từ nối phức tạp, đọc văn học","lessons":[
+      {"id":"hsk4-1","name":"Tính cách và quan hệ","items":["hz-性格","hz-幽默","hz-诚实","hz-骄傲","hz-礼貌","hz-友谊","hz-尊重","hz-友好","hz-批评","hz-表扬","hz-道歉","hz-原谅","hz-误会","hz-鼓励"]},
+      {"id":"hsk4-2","name":"Công việc và mục tiêu","items":["hz-经验","hz-能力","hz-计划","hz-目的","hz-竞争","hz-压力","hz-成功","hz-失败","hz-坚持","hz-放弃","hz-积极","hz-工资","hz-招聘","hz-责任"],"grammar":["13"]},
+      {"id":"hsk4-3","name":"Xã hội và văn hóa","items":["hz-社会","hz-交通","hz-污染","hz-保护","hz-生活","hz-艺术","hz-小说","hz-作者","hz-阅读","hz-翻译","hz-丰富","hz-值得","hz-回忆","hz-浪漫"]},
+      {"id":"hsk4-4","name":"Từ nối và phó từ","items":["hz-尽管","hz-即使","hz-既然","hz-无论","hz-甚至","hz-否则","hz-因此","hz-于是","hz-竟然","hz-难道","hz-到底","hz-至少","hz-往往","hz-仍然"],"grammar":["12"]},
+      {"id":"hsk4-classics","name":"Tác phẩm kinh điển","readings":["c5","c6","c7","c8"]}
     ]}
   ]
 }

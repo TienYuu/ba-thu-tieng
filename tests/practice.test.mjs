@@ -83,7 +83,7 @@ test('bài đọc: mọi từ Trung và Nga đều tra được nghĩa, chỗ tr
     const { list, lookUp } = getLanguage(lang).readings;
     for (const reading of list) {
       const pieces = reading.paragraphs.flatMap(paragraph => paragraph.pieces);
-      for (const { form } of pieces) if (form) assert.ok(lookUp(form).text && lookUp(form).meaning, form);
+      for (const { form } of pieces) if (form) assert.ok(lookUp(form, reading).text && lookUp(form, reading).meaning, form);
       if (lang !== 'en') assert.deepEqual(pieces.filter(({ text, form }) => !form && /\p{L}/u.test(text)), [], reading.name);
       const gaps = pieces.map(({ gap }) => gap).filter(Boolean);
       if (gaps.length) assert.deepEqual(gaps, reading.questions.map((_, i) => i + 1), reading.name);

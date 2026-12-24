@@ -11,10 +11,11 @@ import { currentHash } from '../navigation.js';
 import { backOf, tab } from '../ui-state.js';
 import { grammarPages } from './grammar.js';
 import { pathPages } from './path.js';
+import { classicsPage } from './classics.js';
 import { practicePages } from './practice.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['path', 'letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice'];
+const SECTIONS = ['path', 'letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice', 'classics'];
 
 export function createRussianScreen(language) {
   const { meta, letters, letterGroups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings } = language;
@@ -23,6 +24,7 @@ export function createRussianScreen(language) {
   const grammar = grammarPages(language);
   const practice = practicePages(language);
   const path = pathPages(language, practice);
+  const classics = classicsPage(language, practice.readings);
   const section = () => tab('ru.section', SECTIONS[0]);
   const drawn = findItems({ lang, skill: 'draw' });
   const starterIds = starterWords.map(word => word.id);
@@ -53,6 +55,7 @@ export function createRussianScreen(language) {
 
     grammar: grammar.render,
     practice: practice.render,
+    classics: classics.render,
 
     words: () => words.render() + button(t('ru.typing.learnedWords'), { act: 'ru.typeWords' }, { style: 'outline' }),
   };
@@ -94,7 +97,7 @@ export function createRussianScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return path.route(param) ?? grammar.route(param) ?? practice.route(param) ?? header({ lang, title: meta.name, subtitle: section() === 'practice' ? practice.subtitle() : section() === 'path' ? path.subtitle() : t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length, topics: language.topics.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
+      return path.route(param) ?? grammar.route(param) ?? practice.route(param) ?? header({ lang, title: meta.name, subtitle: section() === 'practice' ? practice.subtitle() : section() === 'classics' ? classics.subtitle() : section() === 'path' ? path.subtitle() : t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length, topics: language.topics.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
         + page(pages[section()](), lang);
     },
     detail: item => details[item.kind]?.(item.data),

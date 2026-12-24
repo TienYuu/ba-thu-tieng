@@ -12,7 +12,7 @@ import { choice, distractors, fixedChoice } from './shared.js';
 import { grammarFor } from './practice.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', radicals: 'radicals.json', pinyin: 'pinyin.json', words: 'words.json', grammar: 'grammar.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', radicals: 'radicals.json', pinyin: 'pinyin.json', words: 'words.json', grammar: 'grammar.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', levels: 'levels.json' };
 
 export async function createChinese() {
   const data = await loadLanguageData('zh', FILES);
@@ -27,7 +27,7 @@ export async function createChinese() {
   });
   const sentences = createSentences(words);
   const dialogues = createDialogues(data.dialogues);
-  const readings = createReadings(data.readings, words.words);
+  const readings = createReadings(data.readings, data.classics, words.words);
 
   const items = [
     ...radicals.map(radical => ({ id: radical.id, group: radical.level, kind: 'radical', data: radical, skill: 'choice' })),

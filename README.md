@@ -2,9 +2,10 @@
 
 App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), không cần máy chủ.
 
-- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 427 từ HSK 1 đến 3, ngữ pháp, hội thoại và bài đọc
-- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 348 từ từ A1 tới B1, các cách và thể động từ, hội thoại và bài đọc
+- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 483 từ HSK 1 đến 4, ngữ pháp, hội thoại và bài đọc
+- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 396 từ từ A1 tới B2, các cách và thể động từ, hội thoại và bài đọc
 - **Tiếng Anh:** 12 thì, ngữ pháp và từ vựng TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
+- **Kinh điển:** 28 bài thơ, ngụ ngôn và đoạn văn nổi tiếng đã hết bản quyền, có bản dịch, chú giải từng từ và câu hỏi
 - **Chung:** lộ trình bài học theo mức độ (Trung tới HSK 3, Nga tới B1, Anh A2 tới C1), ôn ngắt quãng, ghép câu, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
@@ -46,7 +47,7 @@ Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**
 
 ```
 npm run build   # cập nhật danh sách file tải trước, file offline và mã phiên bản
-npm test        # 31 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
+npm test        # 33 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
 npm start       # mở thử ở http://localhost:8000
 ```
 

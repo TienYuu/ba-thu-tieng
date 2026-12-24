@@ -9,11 +9,11 @@
 
 ## Hiện trạng nội dung
 
-| | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Khác |
-|---|---|---|---|---|---|---|
-| Trung `zh` | Nhập môn (6), HSK 1 (8), HSK 2 (9), HSK 3 (10) | 427 | 12 chủ điểm, 72 câu | 9 | 10 | 214 bộ thủ, 54 âm pinyin, 414 câu ghép |
-| Nga `ru` | Nhập môn (6), A1 (7), A2 (8), B1 (7) | 348 | 12 chủ điểm, 72 câu | 9 | 10 | 33 chữ cái, 3 thì, 284 câu ghép |
-| Anh `en` | A2 (7), B1 (8), B2 (7), C1 (4) | 162 từ, 107 phrasal verb, 76 idiom | 17 chủ điểm, 198 câu | không có | 13 | 12 thì, đề Part 5, 329 câu ghép |
+| | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Kinh điển | Khác |
+|---|---|---|---|---|---|---|---|
+| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (5) | 483 | 14 chủ điểm, 84 câu | 9 | 10 | 9 | 214 bộ thủ, 54 âm pinyin, 470 câu ghép |
+| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (5) | 396 | 14 chủ điểm, 84 câu | 9 | 10 | 9 | 33 chữ cái, 3 thì, 332 câu ghép |
+| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (7) | 186 từ, 107 phrasal verb, 76 idiom | 19 chủ điểm, 210 câu | không có | 13 | 10 | 12 thì, đề Part 5, 353 câu ghép |
 
 ## Muốn làm gì thì mở file nào
 
@@ -23,6 +23,7 @@
 | Thêm từ | `data/zh/words.json`, `data/ru/words.json`, `data/en/{business,phrasal-verbs,idioms}.json` | rồi thêm `id` vào một bài trong `levels.json` |
 | Thêm ngữ pháp | `data/zh/grammar.json`, `data/ru/topics.json`, `data/en/grammar.json` | như trên. `data/ru/grammar.json` là bảng chia động từ, không phải chủ điểm |
 | Thêm hội thoại, bài đọc | `data/<mã>/dialogues.json`, `readings.json` | bài đọc Trung và Nga phải có đủ từ trong `glossary` |
+| Thêm tác phẩm kinh điển | `data/<mã>/classics.json` | thêm `id` vào bài `<mức>-classics` trong `levels.json`; trang danh sách ở `src/ui/languages/classics.js` |
 | Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
 | Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
 | Lịch ôn, số mục mỗi ngày, cỡ quiz | `src/config.js` | `CONFIG` |
@@ -60,7 +61,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 - `app.js`: `createApp`, định tuyến và bắt sự kiện bấm (`data-act`, `data-go`, `data-say`).
 - `components.js`: mảnh giao diện (`button`, `row`, `chipRow`, `header`, `page`...). `launch.js`: `startQuiz`, `startCards`, `startWriting`.
 - `ui-state.js`: trạng thái không lưu. `enterLesson`, `leaveLesson`, `backOf(lang)` giúp nút quay lại trở về đúng bài học.
-- `languages/{zh,ru,en}.js`: trang từng ngôn ngữ, mảng `SECTIONS` là thứ tự tab. Trang dùng chung: `path`, `vocabulary`, `grammar`, `practice`, `dialogue`, `reading`.
+- `languages/{zh,ru,en}.js`: trang từng ngôn ngữ, mảng `SECTIONS` là thứ tự tab. Trang dùng chung: `path`, `vocabulary`, `grammar`, `practice`, `dialogue`, `reading`, `classics`.
 - `screens/`: `home`, `plan`, `quiz-setup`, `quiz-run`, `cards`, `writing`, `exam`, `mistakes`, `stats`.
 
 ### `src/writing/`: khung viết
@@ -94,6 +95,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | Câu ngữ pháp | `sentence` có `___`, `answer, distractors` (3), `explanation, translation?, pinyin?` | `zg`, `rg`, `eg` + `<chủ điểm>-<số>` |
 | Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd` |
 | Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
+| Tác phẩm kinh điển | như bài đọc, thêm `author, year, about, isRetold?` và `glossary` riêng; `\n` trong `text` là xuống dòng thơ | bài `c0`, `c1`...; câu hỏi `zc`, `rc`, `ec` + `<số>-<số>` |
 
 Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết tay.
 
@@ -113,6 +115,13 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-24: Tác phẩm kinh điển, HSK 4, tiếng Nga B2, thêm tiếng Anh C1
+- **Kinh điển:** 28 tác phẩm ở `data/{zh,ru,en}/classics.json`, có tab riêng (`classics` trong `SECTIONS`) và nằm trong bài cuối của mỗi mức, mã bài `<mức>-classics`. Bài này không có thẻ từ nên trang bài học ẩn nút Học và Quiz.
+- **Nguồn:** chỉ lấy tác phẩm đã hết bản quyền, nguyên văn theo Wikisource (Trung, Nga) và Project Gutenberg (Anh). Diễn văn Gettysburg theo bản Bliss. Ba truyện 守株待兔, 画蛇添足, Репка là kể lại (`isRetold`). Chữ Trung theo chính tả hiện nay (罢 thành 吧, 狠 thành 很). Không dùng bản dịch của người khác, bản dịch tự soạn.
+- **Code:** `createReadings(file, classics, words)` gộp bài đọc và tác phẩm (`isClassic`), `lookUp(form, reading)` tra trong chú giải của chính bài đó. `isPlain` trong `src/ui/languages/reading.js` lọc bài đọc thường.
+- **Bài học mới:** 56 từ HSK 4 (chủ điểm ngữ pháp `12`, `13`), 48 từ Nga B2 (`12`, `13`), 24 từ Anh C1 (`17`, `18`).
+- **Test mới:** `tests/classics.test.mjs`: đủ tác giả, bản dịch, và từ nào cũng tra được nghĩa.
 
 ### 2026-12-24: App tự chuyển sang bản mới
 - Trước đây bản mới chỉ hiện sau khi đóng rồi mở lại app, và app mở sẵn thì không hỏi bản mới. Giờ `checkForUpdate` trong `src/core/offline.js` hỏi mỗi lần người học quay lại app; tải xong thì `src/main.js` tự tải lại trang nếu `isIdle()` (trong `src/ui/ui-state.js`), còn đang làm bài thì chỉ nhắn.

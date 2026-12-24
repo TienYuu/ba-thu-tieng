@@ -17,7 +17,7 @@ test('mỗi mục học thuộc đúng một mức, mỗi thẻ thuộc đúng m
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], meta.id);
     assert.deepEqual(findItems({ lang: meta.id }).filter(id => !getItem(id).level), [], meta.id);
     assert.equal(new Set(path.lessons.map(lesson => lesson.id)).size, path.lessons.length);
-    for (const lesson of path.lessons) assert.ok(lesson.cards.length && lesson.name, lesson.id);
+    for (const lesson of path.lessons) assert.ok((lesson.cards.length || lesson.readings.length) && lesson.name, lesson.id);
   }
 });
 

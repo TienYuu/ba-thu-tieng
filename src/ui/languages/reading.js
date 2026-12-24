@@ -7,6 +7,9 @@ import { dataset, escape, rich } from '../markup.js';
 import { refresh } from '../navigation.js';
 import { backOf, ui } from '../ui-state.js';
 
+/** Bài đọc thường, không phải tác phẩm kinh điển. */
+export const isPlain = reading => !reading.isClassic;
+
 const PREFIX = 'reading-';
 const CLOSING_MARKS = /^[.,:;!?\u2026\u3001\u3002\uff0c\uff01\uff1a\uff1f]+/;
 const HELP = ['none', 'pinyin', 'translation'];
@@ -56,16 +59,19 @@ export function readingPages(language) {
     const isDone = state.chosen.every(choice => choice !== null);
     const correct = state.questions.filter((question, i) => question.options[state.chosen[i]] === question.answer).length;
     return header({ lang, title: reading.name, subtitle: reading.summary, back: backOf(lang) })
-      + page(`<p class="dim">${t('reading.tapHint')}</p>${helps}${reading.paragraphs.map(paragraph => paragraphHtml(paragraph, state)).join('')}
+      + page(`${reading.isClassic ? aboutHtml(reading) : ''}<p class="dim">${t('reading.tapHint')}</p>${helps}${reading.paragraphs.map(paragraph => paragraphHtml(paragraph, state)).join('')}
         <h2>${t('reading.questions')}</h2>${state.questions.map((question, i) => questionHtml(question, i, state.chosen[i])).join('')}
         ${isDone ? `<div class="note"><h3>${t('reading.finished', { correct, total: state.questions.length })}</h3></div>${button(t('reading.again'), { act: `${lang}.restartReading` }, { style: 'outline' })}` : ''}
         ${button(t('common.goBack'), { go: backOf(lang) }, { style: 'outline' })}<div id="gloss" role="status"></div>`, lang);
   }
 
+  const originOf = work => t('classics.origin', { author: work.author, year: work.year }) + (work.isRetold ? `. ${t('classics.retold')}` : '');
+  const aboutHtml = work => `<div class="note"><div><h3>${escape(originOf(work))}</h3><p>${escape(work.about)}</p></div></div>`;
+
   function readingRow(reading) {
     const ids = wordIdsIn(reading);
     const known = ids.length ? `. ${t('reading.known', { seen: countSeen(ids), total: ids.length })}` : '';
-    return row({ data: { go: `${lang}-${PREFIX}${reading.id}` }, title: reading.name, detail: reading.summary + known, side: accuracy(questionIds(reading)) === null ? t('reading.unread') : accuracyText(questionIds(reading)) });
+    return row({ data: { go: `${lang}-${PREFIX}${reading.id}` }, title: reading.name, detail: (reading.isClassic ? `${reading.author}. ` : '') + reading.summary + known, side: accuracy(questionIds(reading)) === null ? t('reading.unread') : accuracyText(questionIds(reading)) });
   }
 
   return {
@@ -76,7 +82,7 @@ export function readingPages(language) {
     },
     actions: {
       [`${lang}.gloss`]({ value }) {
-        const { text, pinyin, meaning } = lookUp(value);
+        const { text, pinyin, meaning } = lookUp(value, current);
         document.getElementById('gloss').innerHTML = `<div class="gloss-bar">${listenIcon(text, lang)}<p><b lang="${lang}">${escape(text)}</b>${pinyin ? ` ${escape(pinyin)}` : ''}<br>${escape(meaning)}</p>${iconButton('close', t('common.close'), { act: `${lang}.closeGloss` })}</div>`;
       },
       [`${lang}.closeGloss`]: () => { document.getElementById('gloss').innerHTML = ''; },

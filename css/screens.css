@@ -108,7 +108,7 @@ main:has(> .lesson) { padding-bottom: 0; }
 
 /* Bài đọc */
 .passage { display: grid; grid-template-columns: 1fr auto; gap: 4px 6px; align-items: start; }
-.passage p { font-size: 18px; line-height: 1.75; }
+.passage p { font-size: 18px; line-height: 1.75; white-space: pre-line; }
 .passage p:lang(zh) { font-size: 22px; line-height: 1.7; }
 .passage .help { grid-column: 1 / -1; font-size: 16px; line-height: 1.45; color: var(--dim); }
 .passage button:not(.icon-btn) { display: inline; min-height: 0; padding: 0; font: inherit; color: inherit; text-align: left; }

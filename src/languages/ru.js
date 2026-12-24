@@ -11,7 +11,7 @@ import { createSentences, sentencesFor } from './sentences.js';
 import { blankAfter, choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json', keyboard: 'keyboard.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', keyboard: 'keyboard.json', levels: 'levels.json' };
 
 export async function createRussian() {
   const data = await loadLanguageData('ru', FILES);
@@ -26,7 +26,7 @@ export async function createRussian() {
   });
   const sentences = createSentences(words, { properNouns: data.meta.properNouns, addsBaseForm: true });
   const dialogues = createDialogues(data.dialogues);
-  const readings = createReadings(data.readings, words.words);
+  const readings = createReadings(data.readings, data.classics, words.words);
 
   /** Từ để gõ: từ ví dụ của bảng chữ cái, rồi tới động từ nguyên thể. */
   const starterWords = [

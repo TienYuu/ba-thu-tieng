@@ -10,7 +10,7 @@ import { createSentences } from './sentences.js';
 import { choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', tenses: 'tenses.json', grammar: 'grammar.json', phrasalVerbs: 'phrasal-verbs.json', idioms: 'idioms.json', business: 'business.json', readings: 'readings.json', confusable: 'confusable.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', tenses: 'tenses.json', grammar: 'grammar.json', phrasalVerbs: 'phrasal-verbs.json', idioms: 'idioms.json', business: 'business.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', levels: 'levels.json' };
 
 export async function createEnglish() {
   const data = await loadLanguageData('en', FILES);
@@ -26,7 +26,7 @@ export async function createEnglish() {
   const business = vocabulary('business', data.business, 'ask.word');
   const vocabularies = { business, phrasalVerbs, idioms };
   const sentences = Object.values(vocabularies).map(entry => createSentences(entry, { properNouns: data.meta.properNouns }));
-  const readings = createReadings(data.readings);
+  const readings = createReadings(data.readings, data.classics);
 
   const items = [
     ...tenses.flatMap(tense => [{ id: tense.id, group: tense.group, kind: 'tenseUse', data: tense, skill: 'choice' }, ...blankItems([tense], () => tense.group)]),
