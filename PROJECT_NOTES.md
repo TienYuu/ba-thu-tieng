@@ -115,7 +115,7 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 ## Nhật ký
 
 ### 2026-12-24: Bảng chữ cái Nga đọc tên chữ
-- Nút Nghe ở thẻ chữ cái đọc `name` trong `data/ru/letters.json` (ví dụ "бэ"), không đọc từ ví dụ nữa. Từ ví dụ có nút nghe riêng ở dòng Ví dụ (`details.letter` trong `src/ui/languages/ru.js`).
+- Nút Nghe ở thẻ chữ cái đọc `name` trong `data/ru/letters.json` (ví dụ "бэ"), không đọc từ ví dụ nữa. Từ ví dụ có nút **Nghe ví dụ** riêng (`details.letter` trong `src/ui/languages/ru.js`).
 - `askLetter` trong `src/languages/ru.js`: câu hỏi về chữ cái đọc tên chữ, dạng nghe là nghe tên rồi chọn chữ. Riêng câu điền chữ còn thiếu vẫn đọc cả từ.
 
 ### 2026-12-24: Báo rõ khi máy không đọc được

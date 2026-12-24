@@ -1,6 +1,6 @@
 // File này được tạo tự động, đừng sửa tay. Chạy: npm run build
 self.PRECACHE = {
-  "version": "7677d7c34b29",
+  "version": "1fafc1e95934",
   "files": [
     "./",
     "index.html",

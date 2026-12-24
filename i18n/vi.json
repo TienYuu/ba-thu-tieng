@@ -2,7 +2,7 @@
   "nav": { "home": "Hôm nay", "quiz": "Quiz", "stats": "Tiến độ" },
   "common": {
     "back": "Quay lại", "goBack": "Quay lại", "next": "Tiếp", "done": "Xong", "close": "Đóng", "all": "Tất cả",
-    "listen": "Nghe", "listenTo": "Nghe {text}", "listenSentence": "Nghe câu",
+    "listen": "Nghe", "listenTo": "Nghe {text}", "listenSentence": "Nghe câu", "listenExample": "Nghe ví dụ",
     "example": "Ví dụ", "note": "Lưu ý", "learning": "Đang học", "mastered": "Nhớ lâu",
     "allLearned": "Đã học hết phần này", "quizPart": "Quiz phần này", "quizTense": "Quiz thì này", "notFound": "Không tìm thấy mục nào.",
     "notTried": "Chưa làm", "accuracy": "Đúng {value}%", "legend": "Nét màu dưới ô: đang học. Ô tô kín: đã nhớ lâu."

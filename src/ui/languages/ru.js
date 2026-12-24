@@ -72,7 +72,7 @@ export function createRussianScreen(language) {
 
   const details = {
     letter: letter => `<div class="card ${lang}"><div class="huge">${pair(letter)}</div><p class="strong">${escape(letter.sound)}</p><p>${t('ru.letters.about', letter)}</p>${listenButton(letter.name, lang)}</div>
-      ${facts([[t('common.example'), `<span class="large">${letter.example}</span><br>${escape(letter.meaning)}<br>${link(t('common.listenTo', { text: letter.example }), sayData(letter.example, lang))}`], [t('common.note'), escape(letter.note)]])}`,
+      ${facts([[t('common.example'), `<span class="large">${letter.example}</span><br>${escape(letter.meaning)}<br>${link(t('common.listenExample'), sayData(letter.example, lang))}`], [t('common.note'), escape(letter.note)]])}`,
     word: word => wordCard(word, lang) + facts([[t('common.example'), exampleHtml(word, lang)], [t('common.note'), escape(word.note)]]),
   };
 
