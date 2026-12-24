@@ -117,7 +117,7 @@
   "ru": {
     "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ, từ A1 tới B1", "grammar": "{topics} chủ điểm: các cách, thể động từ, so sánh" },
     "sections": { "path": "Lộ trình", "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành" },
-    "letters": { "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
+    "letters": { "listen": "Nghe chữ cái", "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
     "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Xem thứ tự nét, tô theo mẫu, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
     "typing": { "intro": "Gõ bằng bàn phím Nga có sẵn trong app, không cần cài thêm. Không phải gõ dấu trọng âm, е và ё đều được chấp nhận.", "learn": "Gõ {count} từ mới", "again": "Gõ lại {count} từ", "score": "Đúng {correct}/{seen}", "tense": "Tập gõ dạng đúng", "learnedWords": "Gõ lại từ đã học" },
     "tenses": { "verbs": "{count} động từ mẫu" },

@@ -32,7 +32,7 @@ export const dock = (actions, { feedback = '', tone = '', lang = '' } = {}) => `
 
 /** Nút đọc thành tiếng. lang là mã ngôn ngữ trong danh mục, ví dụ "zh". */
 export const sayData = (text, lang, slow) => ({ say: text, speech: getLanguage(lang).meta.speech, slow });
-export const listenButton = (text, lang) => button(t('common.listen'), sayData(text, lang), { style: 'on-color', symbol: 'speaker' });
+export const listenButton = (text, lang, label = t('common.listen')) => button(label, sayData(text, lang), { style: 'on-color', symbol: 'speaker' });
 export const listenIcon = (text, lang, className = '') => iconButton('speaker', t('common.listen'), sayData(text, lang), { className });
 
 export const cell = ({ id, data, main, sub, lang, className = '', label }) => `<button class="cell ${stage(id)}"${label ? ` aria-label="${escape(label)}"` : ''}${dataset(data)}><b class="${className}"${lang ? ` lang="${lang}"` : ''}>${escape(main)}</b>${sub}</button>`;
