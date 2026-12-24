@@ -11,9 +11,9 @@
 
 | | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Kinh điển | Khác |
 |---|---|---|---|---|---|---|---|
-| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (5) | 483 | 14 chủ điểm, 84 câu | 9 | 10 | 9 | 214 bộ thủ, 54 âm pinyin, 470 câu ghép |
-| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (5) | 396 | 14 chủ điểm, 84 câu | 9 | 10 | 9 | 33 chữ cái, 3 thì, 332 câu ghép |
-| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (7) | 186 từ, 107 phrasal verb, 76 idiom | 19 chủ điểm, 210 câu | không có | 13 | 10 | 12 thì, đề Part 5, 353 câu ghép |
+| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (8) | 507 | 15 chủ điểm, 90 câu | 9 | 10 | 27 | 214 bộ thủ, 54 âm pinyin, 494 câu ghép |
+| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (9) | 420 | 15 chủ điểm, 90 câu | 9 | 10 | 28 | 33 chữ cái, 3 thì, 356 câu ghép |
+| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (10) | 210 từ, 107 phrasal verb, 76 idiom | 20 chủ điểm, 216 câu | không có | 13 | 28 | 12 thì, đề Part 5, 377 câu ghép |
 
 ## Muốn làm gì thì mở file nào
 
@@ -115,6 +115,14 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-24: Truyện vừa của Dostoevsky, Lỗ Tấn và 41 tác phẩm mới
+- **Thêm 41 tác phẩm, 55 bài đọc** (cột Kinh điển ở bảng Hiện trạng đếm số bài đọc). Truyện dài chia thành nhiều bài, tên có số phần: `孔乙己 (1)` tới `(4)`. Mã nối tiếp: Trung `c9` tới `c26`, Nga `c9` tới `c27`, Anh `c10` tới `c27`.
+- **Bài học chỉ có tác phẩm:** `hsk4-luxun`, `b2-dostoevsky`, `b2-chekhov-gogol`, `c1-novels`. Các tác phẩm khác nằm trong `<mức>-classics`.
+- **Bài học mới:** 24 từ mỗi thứ tiếng (`hsk4-5`, `hsk4-6`, `b2-5`, `b2-6`, `c1-8`, `c1-9`) và mỗi thứ tiếng một chủ điểm ngữ pháp (Trung `14`, Nga `14`, Anh `19`).
+- **Nguồn:** cắt thẳng từ văn bản gốc, Lỗ Tấn từ Gutenberg 27166 (吶喊) và Wikisource (祝福), Nga từ Wikisource, Anh từ Gutenberg. Đổi 著 thành 着, 罢 thành 吧, thêm dấu ё theo từ điển. Đoạn trích có thể bỏ bớt đoạn giữa. 塞翁失马 và 愚公移山 là kể lại (`isRetold`).
+- **Lưu ý:** khóa trong `glossary` phải viết thường (`阿q`), vì `readings.js` tra bằng chữ thường. Tiếng Trung cắt từ bằng dấu `|`, mỗi mảnh phải có trong chú giải.
+- **Bản quyền:** chỉ nhận tác giả mất đã lâu và sách in trước 1931. Chưa đưa vào: Hemingway, Lão Xá, Robert Frost.
 
 ### 2026-12-24: Tác phẩm kinh điển, HSK 4, tiếng Nga B2, thêm tiếng Anh C1
 - **Kinh điển:** 28 tác phẩm ở `data/{zh,ru,en}/classics.json`, có tab riêng (`classics` trong `SECTIONS`) và nằm trong bài cuối của mỗi mức, mã bài `<mức>-classics`. Bài này không có thẻ từ nên trang bài học ẩn nút Học và Quiz.
