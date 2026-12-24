@@ -5,6 +5,7 @@ import { accuracyText, bullets, button, header, page, row } from '../components.
 import { rich } from '../markup.js';
 import { startQuiz } from '../launch.js';
 import { currentHash } from '../navigation.js';
+import { backOf } from '../ui-state.js';
 
 const PREFIX = 'grammar-';
 
@@ -15,7 +16,7 @@ export function grammarPages(language) {
   const questionIds = topic => topic.questions.map(question => question.id);
   const options = back => ({ lang, back, isTest: true });
 
-  const topicPage = topic => header({ lang, title: topic.name, subtitle: topic.summary, back: lang })
+  const topicPage = topic => header({ lang, title: topic.name, subtitle: topic.summary, back: backOf(lang) })
     + page(bullets(topic.points.map(rich)) + button(t('grammar.quiz', { count: topic.questions.length }), { act: `${lang}.quizTopic`, value: topic.id }, { style: 'lang' }), lang);
 
   return {

@@ -5,7 +5,7 @@ import { accuracyText, button, header, iconButton, listenIcon, page, row, segmen
 import { buzz } from '../feedback.js';
 import { dataset, escape, rich } from '../markup.js';
 import { refresh } from '../navigation.js';
-import { ui } from '../ui-state.js';
+import { backOf, ui } from '../ui-state.js';
 
 const PREFIX = 'reading-';
 const CLOSING_MARKS = /^[.,:;!?\u2026\u3001\u3002\uff0c\uff01\uff1a\uff1f]+/;
@@ -55,11 +55,11 @@ export function readingPages(language) {
     const helps = available.length > 1 ? segments(available.map(help => ({ value: help, label: t(`reading.help.${help}`) })), state.help, { act: `${lang}.setHelp` }) : '';
     const isDone = state.chosen.every(choice => choice !== null);
     const correct = state.questions.filter((question, i) => question.options[state.chosen[i]] === question.answer).length;
-    return header({ lang, title: reading.name, subtitle: reading.summary, back: lang })
+    return header({ lang, title: reading.name, subtitle: reading.summary, back: backOf(lang) })
       + page(`<p class="dim">${t('reading.tapHint')}</p>${helps}${reading.paragraphs.map(paragraph => paragraphHtml(paragraph, state)).join('')}
         <h2>${t('reading.questions')}</h2>${state.questions.map((question, i) => questionHtml(question, i, state.chosen[i])).join('')}
         ${isDone ? `<div class="note"><h3>${t('reading.finished', { correct, total: state.questions.length })}</h3></div>${button(t('reading.again'), { act: `${lang}.restartReading` }, { style: 'outline' })}` : ''}
-        ${button(t('common.goBack'), { go: lang }, { style: 'outline' })}<div id="gloss" role="status"></div>`, lang);
+        ${button(t('common.goBack'), { go: backOf(lang) }, { style: 'outline' })}<div id="gloss" role="status"></div>`, lang);
   }
 
   function readingRow(reading) {

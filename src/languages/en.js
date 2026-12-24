@@ -4,12 +4,13 @@ import { loadLanguageData } from '../core/loader.js';
 import { unseen } from '../core/progress.js';
 import { sample } from '../core/util.js';
 import { askBlank, blankItems } from './grammar.js';
+import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences } from './sentences.js';
 import { choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', tenses: 'tenses.json', grammar: 'grammar.json', phrasalVerbs: 'phrasal-verbs.json', idioms: 'idioms.json', business: 'business.json', readings: 'readings.json', confusable: 'confusable.json' };
+const FILES = { meta: 'language.json', tenses: 'tenses.json', grammar: 'grammar.json', phrasalVerbs: 'phrasal-verbs.json', idioms: 'idioms.json', business: 'business.json', readings: 'readings.json', confusable: 'confusable.json', levels: 'levels.json' };
 
 export async function createEnglish() {
   const data = await loadLanguageData('en', FILES);
@@ -33,6 +34,9 @@ export async function createEnglish() {
     ...Object.values(vocabularies).flatMap(vocabulary => vocabulary.items),
     ...sentences.flatMap(entry => entry.items), ...readings.items,
   ];
+  const tenseItems = tense => [tense.id, ...tense.questions.map(question => question.id)];
+  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, readings });
+  const wordIds = Object.values(vocabularies).flatMap(vocabulary => vocabulary.items.map(item => item.id));
 
   const askers = {
     tenseUse: ({ data: tense }) => choice(tense.name, distractors(tenses, tense, 'name', other => other.group), {
@@ -46,25 +50,28 @@ export async function createEnglish() {
     reading: readings.question,
   };
 
-  /** Lần lượt lấy từ mỗi bộ theo CONFIG.plan.englishMix, bộ nào hết thì bỏ qua. */
+  /** Học hết mức này mới sang mức sau. Trong một mức, lần lượt lấy từ mỗi bộ theo CONFIG.plan.englishMix, bộ nào hết thì bỏ qua. */
   function newItems(count) {
-    const waiting = Object.fromEntries(Object.entries(vocabularies).map(([name, { items: own }]) => [name, unseen(own.map(item => item.id))]));
     const out = [];
-    for (let turn = 0; out.length < count && Object.values(waiting).some(ids => ids.length); turn++) {
-      const ids = waiting[CONFIG.plan.englishMix[turn % CONFIG.plan.englishMix.length]];
-      if (ids.length) out.push(ids.shift());
+    for (const level of path.sequence()) {
+      const waiting = Object.fromEntries(Object.entries(vocabularies).map(([name, { items: own }]) => [name, unseen(path.inOrder(own.map(item => item.id).filter(id => path.levelOf(id) === level.id)))]));
+      for (let turn = 0; out.length < count && Object.values(waiting).some(ids => ids.length); turn++) {
+        const ids = waiting[CONFIG.plan.englishMix[turn % CONFIG.plan.englishMix.length]];
+        if (ids.length) out.push(ids.shift());
+      }
     }
     return out;
   }
   function grammarPractice(count) {
-    const all = items.filter(item => item.kind === 'blank').map(item => item.id);
+    const all = path.withinReach(items.filter(item => item.kind === 'blank').map(item => item.id), wordIds);
     const fresh = unseen(all);
     return sample(fresh.length ? fresh : all, count);
   }
 
   return {
     meta: data.meta,
-    items,
+    items: path.tag(items),
+    path,
     question: (item, options) => askers[item.kind](item, options),
     planSteps(count) {
       const ids = newItems(count);

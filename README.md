@@ -2,10 +2,12 @@
 
 App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), không cần máy chủ.
 
-- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 288 từ HSK 1 và 2, ngữ pháp cơ bản, hội thoại và bài đọc
-- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 249 từ cơ bản, giống, số nhiều và các cách, hội thoại và bài đọc
+- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 427 từ HSK 1 đến 3, ngữ pháp, hội thoại và bài đọc
+- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 348 từ từ A1 tới B1, các cách và thể động từ, hội thoại và bài đọc
 - **Tiếng Anh:** 12 thì, ngữ pháp và từ vựng TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
-- **Chung:** ôn ngắt quãng, ghép câu, sổ câu sai
+- **Chung:** lộ trình bài học theo mức độ (Trung tới HSK 3, Nga tới B1, Anh A2 tới C1), ôn ngắt quãng, ghép câu, sổ câu sai
+
+Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
 
 ## Cấu trúc
 
@@ -30,6 +32,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | Muốn | Sửa |
 |---|---|
 | Sửa nghĩa, thêm từ, thêm câu | `data/<ngôn ngữ>/*.json` |
+| Xếp bài học vào mức độ | `data/<ngôn ngữ>/levels.json` |
 | Đổi chữ trên nút, tiêu đề, lời hỏi | `i18n/vi.json` |
 | Đổi lịch ôn, số mục mỗi ngày, độ khắt khe khi chấm chữ | `src/config.js` |
 | Đổi màu của một ngôn ngữ | `color` trong `data/<ngôn ngữ>/language.json` |
@@ -43,7 +46,7 @@ Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**
 
 ```
 npm run build   # cập nhật danh sách file tải trước, file offline và mã phiên bản
-npm test        # 17 kiểm tra: nội dung, thứ tự nét, tiến độ, cấu trúc
+npm test        # 28 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
 npm start       # mở thử ở http://localhost:8000
 ```
 

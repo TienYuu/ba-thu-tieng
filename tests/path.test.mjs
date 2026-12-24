@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import test, { beforeEach } from 'node:test';
+import './setup.mjs';
+import { CONFIG } from '../src/config.js';
+import { allLanguages, findItems, getItem, getLanguage } from '../src/core/catalog.js';
+import { dailyPlan, setStartLevel } from '../src/core/plan.js';
+import { recordAnswer } from '../src/core/progress.js';
+import { exportState, importState } from '../src/core/store.js';
+
+beforeEach(() => importState('{"c":{}}'));
+const planIds = key => dailyPlan().steps.find(step => step.key === key).start().ids;
+const levelsOf = ids => [...new Set(ids.map(id => getItem(id).level))];
+
+test('mỗi mục học thuộc đúng một mức, mỗi thẻ thuộc đúng một bài', () => {
+  for (const { meta, path } of allLanguages()) {
+    const ids = path.lessons.flatMap(lesson => lesson.ids);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], meta.id);
+    assert.deepEqual(findItems({ lang: meta.id }).filter(id => !getItem(id).level), [], meta.id);
+    assert.equal(new Set(path.lessons.map(lesson => lesson.id)).size, path.lessons.length);
+    for (const lesson of path.lessons) assert.ok(lesson.cards.length && lesson.name, lesson.id);
+  }
+});
+
+test('lọc theo mức: các mức cộng lại đủ mọi mục', () => {
+  for (const { meta, path } of allLanguages()) {
+    const total = path.levels.reduce((sum, level) => sum + findItems({ lang: meta.id, level: level.id }).length, 0);
+    assert.equal(total, findItems({ lang: meta.id }).length);
+  }
+});
+
+test('kế hoạch lấy mục mới từ mức bắt đầu, đổi mức thì đổi theo và được sao lưu', () => {
+  assert.deepEqual(levelsOf(planIds('ru')), ['a0']);
+  assert.deepEqual(levelsOf(planIds('en')), ['b1']);
+  setStartLevel('ru', 'a2');
+  setStartLevel('en', 'c1');
+  importState(exportState());
+  assert.deepEqual(levelsOf(planIds('ru')), ['a2']);
+  assert.deepEqual(levelsOf(planIds('en')), ['c1']);
+  setStartLevel('en', 'khong-co');
+  assert.equal(getLanguage('en').path.start().id, 'b1');
+});
+
+test('học hết mức này thì sang mức sau, học hết mức cao nhất thì quay về mức thấp', () => {
+  const { path } = getLanguage('en');
+  const learn = id => path.levels.find(level => level.id === id).ids.forEach(item => recordAnswer(item, true, true));
+  for (const [level, next] of [['b1', 'b2'], ['b2', 'c1'], ['c1', 'a2']]) {
+    learn(level);
+    assert.equal(path.currentLesson().level.id, next);
+    assert.deepEqual(levelsOf(planIds('en')), [next]);
+  }
+  learn('a2');
+  assert.equal(path.currentLesson(), undefined);
+});
+
+test('ngữ pháp trong kế hoạch không vượt mức của từ đang học', () => {
+  const words = getLanguage('zh').path.inOrder(findItems({ lang: 'zh', group: 'word', skill: 'choice' }));
+  words.slice(0, CONFIG.plan.wordsBeforeGrammar).forEach(id => recordAnswer(id, true, true));
+  findItems({ lang: 'zh', group: 'grammar', level: 'start' }).forEach(id => recordAnswer(id, true, true));
+  const { extra } = dailyPlan().steps.find(step => step.key === 'zh').start();
+  assert.deepEqual(extra.filter(id => getItem(id).kind === 'blank'), []);
+});

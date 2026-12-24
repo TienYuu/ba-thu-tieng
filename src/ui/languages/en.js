@@ -5,12 +5,13 @@ import { accuracyText, bullets, button, facts, header, listenButton, page, row, 
 import { escape, rich } from '../markup.js';
 import { startQuiz } from '../launch.js';
 import { currentHash } from '../navigation.js';
-import { tab, ui } from '../ui-state.js';
+import { backOf, tab, ui } from '../ui-state.js';
 import { grammarPages } from './grammar.js';
+import { pathPages } from './path.js';
 import { readingPages } from './reading.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms', 'practice'];
+const SECTIONS = ['path', 'tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms', 'practice'];
 
 export function createEnglishScreen(language) {
   const { meta, tenses, tenseGroups, pairs, vocabularies } = language;
@@ -20,12 +21,14 @@ export function createEnglishScreen(language) {
   const business = vocabularyPage(language, 'business');
   const grammar = grammarPages(language);
   const readings = readingPages(language);
+  const path = pathPages(language, { readings });
   /** Bài đọc của từng phần trong đề TOEIC. */
   const readingParts = [...new Set(language.readings.list.map(reading => reading.part))];
   const section = () => tab('en.section', SECTIONS[0]);
   const questionIds = source => source.questions.map(question => question.id);
 
   const pages = {
+    path: { subtitle: path.subtitle, body: path.render },
     tenses: {
       subtitle: () => t('en.tenses.subtitle'),
       body: () => `${button(t('en.tenses.diagnose'), { act: 'en.diagnose' }, { style: 'lang' })}
@@ -43,7 +46,7 @@ export function createEnglishScreen(language) {
     grammar: { subtitle: () => t('en.grammar.subtitle', { count: language.topics.length }), body: grammar.render },
   };
 
-  const tensePage = tense => header({ lang, title: tense.name, subtitle: tense.vietnamese, back: lang })
+  const tensePage = tense => header({ lang, title: tense.name, subtitle: tense.vietnamese, back: backOf(lang) })
     + page(`<div class="card ${lang}"><p class="display title">${escape(tense.forms.affirmative)}</p><p>${escape(tense.example)}</p>${listenButton(tense.example, lang)}</div>
       ${facts([['use', tense.use], ['negative', tense.forms.negative], ['question', tense.forms.question], ['signals', tense.signals], ['pitfall', tense.pitfall]].map(([key, value]) => [t(`en.tenses.${key}`), escape(value)]))}
       ${button(t('common.quizTense'), { act: 'en.quizTense', value: tense.id }, { style: 'lang' })}`, lang);
@@ -53,7 +56,7 @@ export function createEnglishScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return grammar.route(param) ?? readings.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
+      return path.route(param) ?? grammar.route(param) ?? readings.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
         + page(pages[section()].body(), lang);
     },
     detail: item => (item.data.example?.marked && item.kind !== 'sentence' ? phraseDetail(item.data) : undefined),
@@ -63,6 +66,7 @@ export function createEnglishScreen(language) {
       ...business.actions,
       ...grammar.actions,
       ...readings.actions,
+      ...path.actions,
       'en.diagnose': () => startQuiz(shuffle(tenses.flatMap(tense => sample(questionIds(tense), CONFIG.batch.questionsPerTense))), { lang, back: lang, isTest: true }),
       'en.quizTense': ({ value }) => { const tense = tenses.find(entry => entry.id === value); startQuiz(shuffle([tense.id, ...questionIds(tense)]), { lang, back: currentHash() }); },
     },

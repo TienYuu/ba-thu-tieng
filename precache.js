@@ -1,6 +1,6 @@
 // File này được tạo tự động, đừng sửa tay. Chạy: npm run build
 self.PRECACHE = {
-  "version": "1fbcef2d8dc9",
+  "version": "c4f0466ae02a",
   "files": [
     "./",
     "index.html",
@@ -21,6 +21,7 @@ self.PRECACHE = {
     "data/en/grammar.json",
     "data/en/idioms.json",
     "data/en/language.json",
+    "data/en/levels.json",
     "data/en/phrasal-verbs.json",
     "data/en/readings.json",
     "data/en/tenses.json",
@@ -30,6 +31,7 @@ self.PRECACHE = {
     "data/ru/keyboard.json",
     "data/ru/language.json",
     "data/ru/letters.json",
+    "data/ru/levels.json",
     "data/ru/readings.json",
     "data/ru/strokes.json",
     "data/ru/topics.json",
@@ -39,6 +41,7 @@ self.PRECACHE = {
     "data/zh/dialogues.json",
     "data/zh/grammar.json",
     "data/zh/language.json",
+    "data/zh/levels.json",
     "data/zh/pinyin.json",
     "data/zh/radicals.json",
     "data/zh/readings.json",
@@ -64,6 +67,7 @@ self.PRECACHE = {
     "src/languages/en.js",
     "src/languages/grammar.js",
     "src/languages/index.js",
+    "src/languages/path.js",
     "src/languages/practice.js",
     "src/languages/readings.js",
     "src/languages/ru.js",
@@ -80,6 +84,7 @@ self.PRECACHE = {
     "src/ui/languages/en.js",
     "src/ui/languages/grammar.js",
     "src/ui/languages/index.js",
+    "src/ui/languages/path.js",
     "src/ui/languages/practice.js",
     "src/ui/languages/reading.js",
     "src/ui/languages/ru.js",

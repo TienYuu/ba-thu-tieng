@@ -8,12 +8,13 @@ import { bullets, button, cell, facts, header, link, listenButton, page, row, se
 import { escape, rich } from '../markup.js';
 import { startCards, startQuiz, startWriting } from '../launch.js';
 import { currentHash } from '../navigation.js';
-import { tab } from '../ui-state.js';
+import { backOf, tab } from '../ui-state.js';
 import { grammarPages } from './grammar.js';
+import { pathPages } from './path.js';
 import { practicePages } from './practice.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice'];
+const SECTIONS = ['path', 'letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice'];
 
 export function createRussianScreen(language) {
   const { meta, letters, letterGroups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings } = language;
@@ -21,6 +22,7 @@ export function createRussianScreen(language) {
   const words = vocabularyPage(language, 'words');
   const grammar = grammarPages(language);
   const practice = practicePages(language);
+  const path = pathPages(language, practice);
   const section = () => tab('ru.section', SECTIONS[0]);
   const drawn = findItems({ lang, skill: 'draw' });
   const starterIds = starterWords.map(word => word.id);
@@ -30,6 +32,7 @@ export function createRussianScreen(language) {
   const shortSound = letter => letter.sound.split(/[,(]/)[0];
 
   const pages = {
+    path: path.render,
     letters: () => letterGroups.map((name, group) => {
       const waiting = unseen(lettersIn(group).map(letter => letter.id)).length;
       return `<div class="row between"><h3>${escape(name)}</h3>${link(waiting ? t('ru.letters.learn', { count: waiting }) : t('ru.letters.review'), { act: 'ru.learnLetters', value: group })}</div>
@@ -62,7 +65,7 @@ export function createRussianScreen(language) {
   };
   function tensePage(tense) {
     const table = verb => `<table>${conjugation[tense.id](verb).map(([subject, form]) => `<tr><td>${subject}</td><td>${form}</td></tr>`).join('')}</table>`;
-    return header({ lang, title: tense.name, subtitle: tense.summary, back: lang }) + page(`${bullets(tense.points.map(rich))}
+    return header({ lang, title: tense.name, subtitle: tense.summary, back: backOf(lang) }) + page(`${bullets(tense.points.map(rich))}
       ${button(t('common.quizTense'), { act: 'ru.quizTense', value: tense.id }, { style: 'lang' })}${button(t('ru.typing.tense'), { act: 'ru.typeTense', value: tense.id }, { style: 'outline' })}
       <h2>${t('ru.tenses.verbs', { count: verbs.length })}</h2>${verbs.map((verb, i) => `<details${i ? '' : ' open'}><summary>${verb.infinitive}, ${escape(verb.meaning)}</summary>${table(verb)}</details>`).join('')}`, lang);
   }
@@ -91,7 +94,7 @@ export function createRussianScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return grammar.route(param) ?? practice.route(param) ?? header({ lang, title: meta.name, subtitle: section() === 'practice' ? practice.subtitle() : t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length, topics: language.topics.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
+      return path.route(param) ?? grammar.route(param) ?? practice.route(param) ?? header({ lang, title: meta.name, subtitle: section() === 'practice' ? practice.subtitle() : section() === 'path' ? path.subtitle() : t(`ru.subtitles.${section()}`, { letters: letters.length, words: language.vocabularies.words.words.length, topics: language.topics.length }), back: 'home', tabs: sectionTabs('ru.section', SECTIONS.map(value => ({ value, label: t(`ru.sections.${value}`) })), section()) })
         + page(pages[section()](), lang);
     },
     detail: item => details[item.kind]?.(item.data),
@@ -101,6 +104,7 @@ export function createRussianScreen(language) {
       ...words.actions,
       ...grammar.actions,
       ...practice.actions,
+      ...path.actions,
       'ru.learnLetters': ({ value }) => { const ids = lettersIn(Number(value)).map(letter => letter.id); const waiting = unseen(ids); startCards(waiting.length ? waiting : ids, { lang, back: lang }); },
       'ru.quizLetters': () => startQuiz(sample(letters.map(letter => letter.id), CONFIG.batch.groupQuiz), { lang, back: lang, isTest: true }),
       'ru.write': () => { const waiting = unseen(drawn); startWriting((waiting.length ? waiting : shuffle(drawn)).slice(0, CONFIG.batch.writing), { back: lang }); },

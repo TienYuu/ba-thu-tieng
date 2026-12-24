@@ -9,7 +9,7 @@ const maxBox = CONFIG.srs.intervals.length - 1;
 
 export const emptyState = today => ({
   cards: {}, log: {}, tests: [],
-  settings: { level: CONFIG.plan.defaultLevel, disabled: [] },
+  settings: { level: CONFIG.plan.defaultLevel, disabled: [], startLevels: {} },
   day: { date: 0, done: [] },
   backup: { last: 0, snoozedUntil: 0 },
   startedOn: today,
@@ -19,7 +19,8 @@ export const serialize = state => ({
   c: Object.fromEntries(Object.entries(state.cards).map(([id, card]) => [id, [card.box, card.due, card.seen, card.correct]])),
   log: Object.fromEntries(Object.entries(state.log).map(([day, entry]) => [day, [entry.answered, entry.correct]])),
   tests: state.tests.map(test => ({ l: test.lang, d: test.at, n: test.total, ok: test.correct })),
-  set: { lv: levelIds.indexOf(state.settings.level), off: state.settings.disabled },
+  // sl chỉ có khi người học đã chọn mức bắt đầu, để bản sao lưu của các bản trước ghi lại không đổi.
+  set: { lv: levelIds.indexOf(state.settings.level), off: state.settings.disabled, ...(Object.keys(state.settings.startLevels).length && { sl: state.settings.startLevels }) },
   day: { d: state.day.date, done: state.day.done },
   bk: state.backup.last, bkz: state.backup.snoozedUntil, t0: state.startedOn,
 });
@@ -44,6 +45,7 @@ export function deserialize(raw, { today, isItem, isLanguage }) {
   }
   state.settings.level = levelIds[raw?.set?.lv] ?? CONFIG.plan.defaultLevel;
   state.settings.disabled = strings(raw?.set?.off);
+  state.settings.startLevels = Object.fromEntries(Object.entries(raw?.set?.sl ?? {}).filter(([lang, id]) => isLanguage(lang) && strings([id]).length));
   state.day = { date: number(raw?.day?.d), done: strings(raw?.day?.done) };
   state.backup = { last: number(raw?.bk), snoozedUntil: number(raw?.bkz) };
   state.startedOn = number(raw?.t0) || Math.min(today, ...Object.keys(state.log).map(Number));

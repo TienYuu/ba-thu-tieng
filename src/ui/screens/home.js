@@ -36,14 +36,15 @@ function planPanel() {
 const backupReminder = () => `<div class="note"><p><b>${t('backup.reminder', { days: daysSinceBackup() })}</b> ${t('backup.onlyHere')}</p>
   <div class="row">${button(t('backup.now'), { act: isEmbedded ? 'copyBackup' : 'downloadBackup' })}${button(t('backup.later'), { act: 'snoozeBackup' }, { style: 'outline' })}</div></div>`;
 
-function languageBand({ meta }) {
+function languageBand({ meta, path }) {
+  const lesson = path.currentLesson();
   const ids = findItems({ lang: meta.id, skill: 'choice' });
   const seen = countSeen(ids);
   const written = countSeen(findItems({ lang: meta.id, skill: ['draw', 'type'] }));
   const due = dueItems({ lang: meta.id }).length;
   const status = [t('home.learned', { seen, total: ids.length }), written && t('home.written', { count: written }), due && t('home.due', { count: due })].filter(Boolean).join(', ');
   return `<button class="band ${meta.id}" data-go="${meta.id}"><b class="glyph" style="--scale:${meta.glyphScale ?? 1}" aria-hidden="true">${meta.glyph}</b>
-    <h2>${meta.name}</h2><p>${meta.tagline}</p>${progressBar(percent(seen, ids.length))}<p>${status}</p></button>`;
+    <h2>${meta.name}</h2><p>${lesson ? t('home.lesson', { level: lesson.level.name, name: lesson.name }) : meta.tagline}</p>${progressBar(percent(seen, ids.length))}<p>${status}</p></button>`;
 }
 
 export const homeScreen = {

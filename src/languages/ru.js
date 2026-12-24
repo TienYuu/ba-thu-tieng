@@ -5,12 +5,13 @@ import { pick, pickIndex, shuffle, stripStress } from '../core/util.js';
 import { createDialogues } from './dialogues.js';
 import { askBlank, blankItems } from './grammar.js';
 import { grammarFor } from './practice.js';
+import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences, sentencesFor } from './sentences.js';
 import { blankAfter, choice, distractors } from './shared.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json', keyboard: 'keyboard.json' };
+const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json', keyboard: 'keyboard.json', levels: 'levels.json' };
 
 export async function createRussian() {
   const data = await loadLanguageData('ru', FILES);
@@ -29,24 +30,26 @@ export async function createRussian() {
 
   /** Từ để gõ: từ ví dụ của bảng chữ cái, rồi tới động từ nguyên thể. */
   const starterWords = [
-    ...letters.map(letter => ({ id: `rt${letter.upper}`, text: letter.example, meaning: letter.meaning })),
-    ...verbs.map(verb => ({ id: `rt-v${verb.id}`, text: verb.infinitive, meaning: verb.meaning })),
+    ...letters.map(letter => ({ id: `rt${letter.upper}`, baseId: letter.id, text: letter.example, meaning: letter.meaning })),
+    ...verbs.map(verb => ({ id: `rt-v${verb.id}`, baseId: `rv-present-${verb.id}`, text: verb.infinitive, meaning: verb.meaning })),
   ];
-  const typedWord = (word, id, group) => ({ id, group, kind: 'typedWord', data: word, skill: 'type' });
+  const typedWord = (word, id, baseId, group) => ({ id, baseId, group, kind: 'typedWord', data: word, skill: 'type' });
 
   const items = [
     ...letters.map(letter => ({ id: letter.id, group: 'letter', kind: 'letter', data: letter, skill: 'choice', listenable: true })),
     ...letters.map(letter => ({ id: `w${letter.id}`, baseId: letter.id, group: 'letter', kind: 'letter', data: letter, skill: 'draw' })),
-    ...starterWords.map(word => typedWord(word, word.id, 'letter')),
+    ...starterWords.map(word => typedWord(word, word.id, word.baseId, 'letter')),
     ...tenses.flatMap(tense => verbs.flatMap(verb => [
       { id: `rv-${tense.id}-${verb.id}`, group: tense.id, kind: 'verb', data: { verb, tense }, skill: 'choice' },
-      { id: `rf-${tense.id}-${verb.id}`, group: tense.id, kind: 'verb', data: { verb, tense }, skill: 'type' },
+      { id: `rf-${tense.id}-${verb.id}`, baseId: `rv-${tense.id}-${verb.id}`, group: tense.id, kind: 'verb', data: { verb, tense }, skill: 'type' },
     ])),
     ...words.items,
-    ...words.words.map(word => typedWord(word, word.id.replace('rw-', 'rtw-'), 'word')),
+    ...words.words.map(word => typedWord(word, word.id.replace('rw-', 'rtw-'), word.id, 'word')),
     ...blankItems(topics, () => 'grammar'),
     ...sentences.items, ...dialogues.items, ...readings.items,
   ];
+  const tenseItems = tense => items.filter(item => item.group === tense.id && item.skill === 'choice').map(item => item.id);
+  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, dialogues, readings });
 
   const explainLetter = letter => [t('explain.letter', { ...letter, char: `${letter.upper} ${letter.lower}` }), letter.note].filter(Boolean).join(' ');
   const pairOf = letter => `${letter.upper} ${letter.lower}`;
@@ -104,17 +107,18 @@ export async function createRussian() {
   }
 
   const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, reply: dialogues.question, reading: readings.question };
-  const newItems = count => unseen([...lettersByGroup.map(letter => letter.id), ...words.items.map(item => item.id)]).slice(0, count);
+  const newItems = count => unseen(path.inOrder([...lettersByGroup.map(letter => letter.id), ...words.items.map(item => item.id)])).slice(0, count);
 
   return {
     meta: data.meta,
-    items,
+    items: path.tag(items),
+    path,
     question: (item, options) => askers[item.kind](item, options),
     writingOrder: lettersByGroup.map(letter => `w${letter.id}`),
     planSteps(count) {
       const ids = newItems(count);
       const isLetter = letters.some(letter => letter.id === ids[0]);
-      const extra = grammarFor(topics, words.items);
+      const extra = grammarFor(path, topics, words.items);
       return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : extra.length ? 'plan.withGrammar' : 'plan.ruWords', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] }];
     },
     vocabularies: { words },

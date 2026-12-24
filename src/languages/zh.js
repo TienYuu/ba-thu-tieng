@@ -5,13 +5,14 @@ import { unseen } from '../core/progress.js';
 import { chance, pick } from '../core/util.js';
 import { createDialogues } from './dialogues.js';
 import { askBlank, blankItems } from './grammar.js';
+import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences, sentencesFor } from './sentences.js';
 import { choice, distractors, fixedChoice } from './shared.js';
 import { grammarFor } from './practice.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', radicals: 'radicals.json', pinyin: 'pinyin.json', words: 'words.json', grammar: 'grammar.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json' };
+const FILES = { meta: 'language.json', radicals: 'radicals.json', pinyin: 'pinyin.json', words: 'words.json', grammar: 'grammar.json', dialogues: 'dialogues.json', readings: 'readings.json', confusable: 'confusable.json', levels: 'levels.json' };
 
 export async function createChinese() {
   const data = await loadLanguageData('zh', FILES);
@@ -36,6 +37,7 @@ export async function createChinese() {
     ...blankItems(topics, () => 'grammar'),
     ...sentences.items, ...dialogues.items, ...readings.items,
   ];
+  const path = createPath(data.levels, { meta: data.meta, items, topics, dialogues, readings });
 
   const explainRadical = radical => t('explain.radical', radical)
     + (radical.examples ? ` ${t('explain.examples', { list: radical.examples.map(example => `${example.char} ${example.meaning}`).join(', ') })}` : '');
@@ -68,20 +70,21 @@ export async function createChinese() {
   /** Trộn bộ thủ và từ vựng theo tỷ lệ, thiếu bên nào thì bù bên kia. */
   function newItems(count) {
     const newRadicals = unseen(radicalsByLevel.map(radical => radical.id));
-    const newWords = unseen(words.items.map(item => item.id));
+    const newWords = unseen(path.inOrder(words.items.map(item => item.id)));
     const fromRadicals = newRadicals.slice(0, Math.max(Math.ceil(count * CONFIG.plan.radicalShare), count - newWords.length));
     return [...fromRadicals, ...newWords.slice(0, count - fromRadicals.length)];
   }
 
   return {
     meta: data.meta,
-    items,
+    items: path.tag(items),
+    path,
     question: (item, options) => askers[item.kind](item, options),
     writingOrder: radicalsByLevel.map(radical => `w${radical.id}`),
     planSteps(count) {
       const set = nextPinyinSet();
       const ids = newItems(count);
-      const extra = grammarFor(topics, words.items);
+      const extra = grammarFor(path, topics, words.items);
       return [
         { key: 'py', name: t('pinyin.title'), detail: set?.name, ids: set ? set.items.map(item => item.id) : [] },
         { key: 'zh', name: data.meta.name, detail: t(extra.length ? 'plan.withGrammar' : 'plan.zhDetail', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] },

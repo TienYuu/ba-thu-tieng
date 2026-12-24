@@ -7,6 +7,7 @@ export function practicePages(language) {
   const dialogues = dialoguePages(language);
   const readings = readingPages(language);
   return {
+    dialogues, readings,
     subtitle: () => t('practice.subtitle', { dialogues: language.dialogues.list.length, readings: language.readings.list.length }),
     render: () => `<h2>${t('practice.dialogues')}</h2>${dialogues.render()}<h2>${t('practice.readings')}</h2>${readings.render()}`,
     // Cả hai đều phải biết địa chỉ hiện tại, nên không dừng ở cái đầu tiên.

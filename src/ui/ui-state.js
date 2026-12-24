@@ -6,13 +6,19 @@ import { ALL_LANGUAGES } from '../core/store.js';
 /** Trạng thái chỉ của giao diện: thẻ đang mở, lựa chọn quiz, bài đang làm. Không ghi vào bộ nhớ. */
 export const ui = {
   tabs: {},
-  quizSetup: { lang: ALL_LANGUAGES, group: null, mode: 'choice', source: 'all', size: CONFIG.quiz.sizes[0] },
+  quizSetup: { lang: ALL_LANGUAGES, level: null, group: null, mode: 'choice', source: 'all', size: CONFIG.quiz.sizes[0] },
   quiz: null, cards: null, writing: null, exam: null,
   /** Hội thoại và bài đọc đang làm, theo khóa ngôn ngữ và mã bài. */
   lessons: {},
 };
 /** Giá trị đang chọn của một nhóm thẻ. */
 export const tab = (key, fallback) => ui.tabs[key] ?? fallback;
+
+/** Bài học đang mở của từng ngôn ngữ, để nút quay lại ở trang ngữ pháp, hội thoại, bài đọc trở về đúng bài. */
+const lessonKey = lang => `${lang}.lesson`;
+export const enterLesson = (lang, hash) => { ui.tabs[lessonKey(lang)] = hash; };
+export const leaveLesson = lang => { delete ui.tabs[lessonKey(lang)]; };
+export const backOf = lang => ui.tabs[lessonKey(lang)] ?? lang;
 
 const plain = value => (value ? JSON.parse(JSON.stringify(value)) : null);
 export const snapshot = () => plain(ui);

@@ -1,0 +1,45 @@
+{
+  "levels": [
+    {"id":"start","name":"Nhập môn","summary":"Phát âm, bộ thủ, chào hỏi","lessons":[
+      {"id":"start-1","name":"Pinyin","groups":["pinyin"]},
+      {"id":"start-2","name":"Bộ thủ phổ biến nhất","groups":["radical-common"]},
+      {"id":"start-3","name":"Chào hỏi và xưng hô","items":["hz-我","hz-你","hz-他","hz-她","hz-我们","hz-人","hz-请","hz-谢谢","hz-不客气","hz-对不起","hz-没关系","hz-再见","hz-喂"],"dialogues":["0"]},
+      {"id":"start-4","name":"Gia đình và nghề nghiệp","items":["hz-爸爸","hz-妈妈","hz-儿子","hz-女儿","hz-朋友","hz-老师","hz-学生","hz-同学","hz-医生","hz-先生","hz-小姐","hz-名字"],"readings":["0"]},
+      {"id":"start-5","name":"Số đếm và lượng từ","items":["hz-一","hz-二","hz-三","hz-四","hz-五","hz-六","hz-七","hz-八","hz-九","hz-十","hz-个","hz-本","hz-块","hz-些","hz-岁","hz-多","hz-少","hz-一点儿"]},
+      {"id":"start-6","name":"Câu hỏi đầu tiên","items":["hz-是","hz-有","hz-没有","hz-在","hz-什么","hz-谁","hz-哪","hz-哪儿","hz-几","hz-多少","hz-怎么","hz-怎么样","hz-吗","hz-呢","hz-这","hz-那","hz-的","hz-了","hz-和"],"grammar":["0"]}
+    ]},
+    {"id":"hsk1","name":"HSK 1","summary":"Câu ngắn về cuộc sống hằng ngày","lessons":[
+      {"id":"hsk1-1","name":"Thời gian","items":["hz-今天","hz-明天","hz-昨天","hz-现在","hz-上午","hz-中午","hz-下午","hz-年","hz-月","hz-星期","hz-号","hz-点","hz-分钟","hz-时候"]},
+      {"id":"hsk1-2","name":"Nơi chốn","items":["hz-家","hz-学校","hz-医院","hz-商店","hz-饭店","hz-中国","hz-北京","hz-上","hz-下","hz-前面","hz-后面","hz-里"]},
+      {"id":"hsk1-3","name":"Ăn uống","items":["hz-水","hz-茶","hz-米饭","hz-菜","hz-水果","hz-苹果","hz-杯子","hz-爱","hz-喜欢","hz-想","hz-吃","hz-喝"],"dialogues":["3"]},
+      {"id":"hsk1-4","name":"Đồ vật quanh mình","items":["hz-桌子","hz-椅子","hz-书","hz-字","hz-电脑","hz-电视","hz-电影","hz-衣服","hz-钱","hz-东西","hz-飞机","hz-出租车","hz-猫","hz-狗","hz-天气","hz-汉语"],"grammar":["2"]},
+      {"id":"hsk1-5","name":"Việc hằng ngày","items":["hz-会","hz-能","hz-去","hz-来","hz-回","hz-看","hz-看见","hz-听","hz-说","hz-读","hz-写","hz-学习","hz-工作","hz-做","hz-买"],"grammar":["1"]},
+      {"id":"hsk1-6","name":"Đi lại và sinh hoạt","items":["hz-开","hz-坐","hz-住","hz-叫","hz-认识","hz-睡觉","hz-打电话","hz-下雨"],"grammar":["3"],"readings":["1"]},
+      {"id":"hsk1-7","name":"Tính từ đầu tiên","items":["hz-好","hz-大","hz-小","hz-冷","hz-热","hz-高兴","hz-漂亮","hz-很","hz-太","hz-都","hz-不"]},
+      {"id":"hsk1-8","name":"Bộ thủ thường gặp","groups":["radical-frequent"]}
+    ]},
+    {"id":"hsk2","name":"HSK 2","summary":"Mua sắm, hỏi đường, kể việc đã làm","lessons":[
+      {"id":"hsk2-1","name":"Người quanh mình","items":["hz-您","hz-它","hz-大家","hz-哥哥","hz-姐姐","hz-弟弟","hz-妹妹","hz-丈夫","hz-妻子","hz-孩子","hz-男人","hz-女人","hz-服务员"],"readings":["5"]},
+      {"id":"hsk2-2","name":"Đồ dùng và món ăn","items":["hz-手机","hz-手表","hz-报纸","hz-票","hz-门","hz-药","hz-咖啡","hz-牛奶","hz-鸡蛋","hz-面条","hz-西瓜","hz-鱼","hz-羊肉","hz-颜色","hz-眼睛","hz-身体","hz-自行车","hz-公共汽车","hz-船"]},
+      {"id":"hsk2-3","name":"Nơi chốn và học hành","items":["hz-房间","hz-公司","hz-机场","hz-火车站","hz-教室","hz-路","hz-旁边","hz-左边","hz-右边","hz-外","hz-课","hz-题","hz-考试","hz-问题","hz-意思","hz-事情"],"dialogues":["2"],"readings":["3"]},
+      {"id":"hsk2-4","name":"Thời gian và số lượng","items":["hz-早上","hz-晚上","hz-小时","hz-时间","hz-去年","hz-生日","hz-两","hz-百","hz-千","hz-第一","hz-次","hz-件","hz-张","hz-公斤","hz-每"],"grammar":["4"]},
+      {"id":"hsk2-5","name":"Suy nghĩ và trao đổi","items":["hz-要","hz-可以","hz-知道","hz-懂","hz-觉得","hz-希望","hz-问","hz-回答","hz-告诉","hz-说话","hz-介绍","hz-帮助"]},
+      {"id":"hsk2-6","name":"Mua bán và di chuyển","items":["hz-等","hz-找","hz-给","hz-送","hz-让","hz-卖","hz-穿","hz-洗","hz-走","hz-进","hz-出","hz-到","hz-玩","hz-笑"],"dialogues":["1"]},
+      {"id":"hsk2-7","name":"Sinh hoạt và thể thao","items":["hz-开始","hz-准备","hz-休息","hz-起床","hz-上班","hz-生病","hz-旅游","hz-运动","hz-跑步","hz-游泳","hz-唱歌","hz-跳舞","hz-踢足球","hz-欢迎"],"dialogues":["5"],"readings":["4"]},
+      {"id":"hsk2-8","name":"Tính từ và màu sắc","items":["hz-高","hz-长","hz-新","hz-贵","hz-便宜","hz-快","hz-慢","hz-远","hz-近","hz-忙","hz-累","hz-对","hz-错","hz-好吃","hz-快乐","hz-白","hz-黑","hz-红"],"readings":["2"]},
+      {"id":"hsk2-9","name":"Phó từ và từ nối","items":["hz-也","hz-还","hz-再","hz-最","hz-真","hz-非常","hz-已经","hz-正在","hz-一起","hz-别","hz-可能","hz-从","hz-离","hz-因为","hz-所以","hz-但是","hz-为什么"],"grammar":["5"],"dialogues":["4"]}
+    ]},
+    {"id":"hsk3","name":"HSK 3","summary":"Kể chuyện, so sánh, nêu ý kiến","lessons":[
+      {"id":"hsk3-1","name":"Ngoại hình và tính cách","items":["hz-个子","hz-头发","hz-脸","hz-耳朵","hz-鼻子","hz-嘴","hz-脚","hz-腿","hz-胖","hz-瘦","hz-矮","hz-年轻","hz-老","hz-可爱","hz-聪明"],"grammar":["6"],"readings":["6"]},
+      {"id":"hsk3-2","name":"Gia đình và công việc","items":["hz-爷爷","hz-奶奶","hz-叔叔","hz-阿姨","hz-客人","hz-邻居","hz-同事","hz-经理","hz-校长","hz-司机","hz-办公室","hz-会议","hz-请假","hz-结婚","hz-见面"],"dialogues":["7"]},
+      {"id":"hsk3-3","name":"Nhà cửa và quần áo","items":["hz-冰箱","hz-空调","hz-灯","hz-电梯","hz-碗","hz-筷子","hz-盘子","hz-瓶子","hz-伞","hz-帽子","hz-裤子","hz-裙子","hz-衬衫","hz-皮鞋","hz-礼物"],"grammar":["8"]},
+      {"id":"hsk3-4","name":"Ăn uống và sức khỏe","items":["hz-面包","hz-蛋糕","hz-香蕉","hz-饮料","hz-啤酒","hz-菜单","hz-饿","hz-渴","hz-饱","hz-甜","hz-新鲜","hz-感冒","hz-发烧","hz-疼","hz-健康","hz-锻炼"]},
+      {"id":"hsk3-5","name":"Thành phố và đi lại","items":["hz-城市","hz-街道","hz-附近","hz-超市","hz-银行","hz-图书馆","hz-公园","hz-地铁","hz-地图","hz-护照","hz-行李箱","hz-国家","hz-地方","hz-骑","hz-换","hz-迟到"],"dialogues":["6"],"readings":["7"]},
+      {"id":"hsk3-6","name":"Động từ hằng ngày","items":["hz-帮忙","hz-打扫","hz-洗澡","hz-刷牙","hz-检查","hz-复习","hz-练习","hz-参加","hz-决定","hz-选择","hz-忘记","hz-记得","hz-借","hz-还是","hz-放","hz-拿","hz-带","hz-搬"],"grammar":["7"]},
+      {"id":"hsk3-7","name":"Cảm xúc và suy nghĩ","items":["hz-认为","hz-相信","hz-担心","hz-害怕","hz-着急","hz-生气","hz-难过","hz-满意","hz-舒服","hz-习惯","hz-关心","hz-努力","hz-注意","hz-明白","hz-认真"],"grammar":["9"],"readings":["9"]},
+      {"id":"hsk3-8","name":"Thời gian và thiên nhiên","items":["hz-季节","hz-春天","hz-夏天","hz-秋天","hz-冬天","hz-太阳","hz-月亮","hz-刮风","hz-周末","hz-节日","hz-以前","hz-最近","hz-后来","hz-刚才"],"grammar":["11"],"dialogues":["8"],"readings":["8"]},
+      {"id":"hsk3-9","name":"Phó từ và từ nối","items":["hz-如果","hz-或者","hz-而且","hz-为了","hz-除了","hz-经常","hz-总是","hz-一定","hz-一直","hz-终于","hz-突然","hz-其实","hz-特别","hz-更","hz-几乎"],"grammar":["10"]},
+      {"id":"hsk3-10","name":"Bộ thủ ít gặp","groups":["radical-rare"]}
+    ]}
+  ]
+}

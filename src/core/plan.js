@@ -26,6 +26,12 @@ export function setLevel(id) {
   store.state.settings.level = id;
   saveState();
 }
+/** Mức bắt đầu người học đã chọn cho một ngôn ngữ, undefined nếu chưa chọn. */
+export const startLevel = lang => store.state.settings.startLevels[lang];
+export function setStartLevel(lang, id) {
+  store.state.settings.startLevels[lang] = id;
+  saveState();
+}
 export function togglePart(part) {
   const { settings } = store.state;
   settings.disabled = isEnabled(part) ? [...settings.disabled, part] : settings.disabled.filter(entry => entry !== part);

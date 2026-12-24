@@ -1,6 +1,6 @@
 /**
  * Danh mục mọi mục học. Mỗi ngôn ngữ tự đăng ký các mục của mình, phần còn lại của app chỉ biết tới:
- *   { id, lang, group, skill: 'choice' | 'draw' | 'type' | 'build' | 'read', kind, data, baseId?, listenable?, isReviewable? }
+ *   { id, lang, group, skill: 'choice' | 'draw' | 'type' | 'build' | 'read', kind, data, baseId?, level?, listenable?, isReviewable? }
  * id được ghi vào tiến độ của người học, nên không được đổi.
  */
 const languages = new Map();
@@ -31,13 +31,14 @@ export function findItems(filter = {}) {
   return cache.get(key);
 }
 
-function selectItems({ lang, group, skill, listenable }) {
+function selectItems({ lang, group, skill, level, listenable }) {
   const groups = asList(group);
   const skills = asList(skill);
   return [...items.values()]
     .filter(item => (!lang || item.lang === lang)
       && (!groups || groups.includes(item.group))
       && (!skills || skills.includes(item.skill))
+      && (!level || item.level === level)
       && (listenable === undefined || Boolean(item.listenable) === listenable))
     .map(item => item.id);
 }

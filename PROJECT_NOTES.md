@@ -1,0 +1,134 @@
+# Ghi chú dự án: Ba thứ tiếng
+
+Đọc file này trước khi sửa, thay cho việc đọc lại toàn bộ mã nguồn. Mỗi lần làm xong, cập nhật mục **Hiện trạng** và thêm một mục vào đầu **Nhật ký**.
+
+- **Trang đang chạy:** https://tienyuu.github.io/ba-thu-tieng/ (GitHub Pages, nhánh `main`, thư mục gốc). Đẩy lên `main` là cập nhật app của người dùng.
+- **Repo:** https://github.com/TienYuu/ba-thu-tieng
+- **Loại app:** PWA thuần HTML, CSS, JS (ES modules), không framework, không máy chủ, không thư viện npm. Chạy offline bằng service worker.
+- **Lệnh:** `npm run build` (bắt buộc sau mọi lần sửa), `npm test`, `npm start` (http://localhost:8000). Cần Node 22 trở lên.
+
+## Hiện trạng nội dung
+
+| | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Khác |
+|---|---|---|---|---|---|---|
+| Trung `zh` | Nhập môn (6), HSK 1 (8), HSK 2 (9), HSK 3 (10) | 427 | 12 chủ điểm, 72 câu | 9 | 10 | 214 bộ thủ, 54 âm pinyin, 414 câu ghép |
+| Nga `ru` | Nhập môn (6), A1 (7), A2 (8), B1 (7) | 348 | 12 chủ điểm, 72 câu | 9 | 10 | 33 chữ cái, 3 thì, 284 câu ghép |
+| Anh `en` | A2 (7), B1 (8), B2 (7), C1 (4) | 162 từ, 107 phrasal verb, 76 idiom | 17 chủ điểm, 198 câu | không có | 13 | 12 thì, đề Part 5, 329 câu ghép |
+
+## Muốn làm gì thì mở file nào
+
+| Việc | File | Hàm hoặc chỗ cần xem |
+|---|---|---|
+| Đổi bài học thuộc mức nào, tên mức, thứ tự bài | `data/<mã>/levels.json` | không phải sửa code |
+| Thêm từ | `data/zh/words.json`, `data/ru/words.json`, `data/en/{business,phrasal-verbs,idioms}.json` | rồi thêm `id` vào một bài trong `levels.json` |
+| Thêm ngữ pháp | `data/zh/grammar.json`, `data/ru/topics.json`, `data/en/grammar.json` | như trên. `data/ru/grammar.json` là bảng chia động từ, không phải chủ điểm |
+| Thêm hội thoại, bài đọc | `data/<mã>/dialogues.json`, `readings.json` | bài đọc Trung và Nga phải có đủ từ trong `glossary` |
+| Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
+| Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
+| Lịch ôn, số mục mỗi ngày, cỡ quiz | `src/config.js` | `CONFIG` |
+| Cách tính lộ trình | `src/languages/path.js` | `createPath` |
+| Màn hình lộ trình và trang bài học | `src/ui/languages/path.js` | `pathPages` |
+| Kế hoạch mỗi ngày | `src/core/plan.js` | `dailyPlan`, `planSteps` trong từng ngôn ngữ |
+| Màn hình chính, quiz, tiến độ | `src/ui/screens/{home,quiz-setup,quiz-run,stats}.js` | |
+
+## Bản đồ mã nguồn
+
+Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. Không gọi ngược, có test kiểm tra.
+
+### `src/core/`: lõi, không biết gì về giao diện
+| File | Hàm chính |
+|---|---|
+| `catalog.js` | `registerLanguage`, `getLanguage`, `allLanguages`, `getItem`, `hasItem`, `findItems({ lang, group, skill, level, listenable })` trả về danh sách id, `createQuestion(id, { listen })` |
+| `plan.js` | `dailyPlan`, `nextStep`, `completeStep`, `restartDay`, `setLevel` (mức nhẹ, vừa, nhiều), `startLevel(lang)`, `setStartLevel(lang, id)` (mức độ bắt đầu), `togglePart` |
+| `progress.js` | `recordAnswer(id, đúng, lầnĐầu)`, `isSeen`, `unseen`, `countSeen`, `stage`, `dueItems`, `weakItems`, `accuracy`, `streak` |
+| `sessions.js` | `QuizSession`, `CardSession`, `WritingSession` |
+| `exam.js` | `selectExam`, `ExamSession` (đề có giờ) |
+| `store.js`, `schema.js` | `store.state`, `saveState`, `exportState`, `importState`; `serialize`, `deserialize` đổi sang dạng rút gọn để lưu |
+| `backup.js`, `offline.js`, `i18n.js`, `loader.js`, `speech.js`, `util.js` | sao lưu, cài app, `t()`, tải JSON, giọng đọc, hàm nhỏ |
+
+### `src/languages/`: biến dữ liệu thành mục học và câu hỏi
+| File | Hàm chính |
+|---|---|
+| `zh.js`, `ru.js`, `en.js` | `createChinese`, `createRussian`, `createEnglish`: tải dữ liệu, tạo `items`, `question()`, `planSteps(count)`, `path` |
+| `path.js` | `createPath(file, content)`, xem mục Lộ trình |
+| `vocabulary.js`, `sentences.js`, `grammar.js`, `dialogues.js`, `readings.js` | `createVocabulary`, `createSentences`, `blankItems` và `askBlank`, `createDialogues`, `createReadings`: dùng chung cho mọi ngôn ngữ |
+| `practice.js` | `grammarFor(path, topics, wordItems)`: câu ngữ pháp kèm trong kế hoạch |
+| `describe.js` | `describe(item)` trả về `{ title, detail }`, `sectionOf` |
+| `shared.js` | `choice`, `distractors`, `parseExample`, và mô tả dạng dữ liệu của câu hỏi |
+
+### `src/ui/`: màn hình
+- `app.js`: `createApp`, định tuyến và bắt sự kiện bấm (`data-act`, `data-go`, `data-say`).
+- `components.js`: mảnh giao diện (`button`, `row`, `chipRow`, `header`, `page`...). `launch.js`: `startQuiz`, `startCards`, `startWriting`.
+- `ui-state.js`: trạng thái không lưu. `enterLesson`, `leaveLesson`, `backOf(lang)` giúp nút quay lại trở về đúng bài học.
+- `languages/{zh,ru,en}.js`: trang từng ngôn ngữ, mảng `SECTIONS` là thứ tự tab. Trang dùng chung: `path`, `vocabulary`, `grammar`, `practice`, `dialogue`, `reading`.
+- `screens/`: `home`, `plan`, `quiz-setup`, `quiz-run`, `cards`, `writing`, `exam`, `mistakes`, `stats`.
+
+### `src/writing/`: khung viết
+`hanzi-pad.js` (chữ Hán, dùng Hanzi Writer), `ink-pad.js` và `ink-score.js` (chữ Nga, chấm theo hình), `stroke-order.js` (thứ tự nét).
+
+### Địa chỉ trong app
+`#home`, `#plan`, `#quiz`, `#stats`, `#mistakes`, `#zh`, `#ru`, `#en`, `#<mã>-lesson-<id bài>`, `#<mã>-grammar-<id>`, `#<mã>-dialogue-<id>`, `#<mã>-reading-<id>`, `#en-eu0`, `#ru-present`.
+
+## Lộ trình
+
+`data/<mã>/levels.json`:
+
+```
+{ "levels": [ { "id", "name", "summary", "isDefault"?, "lessons": [
+    { "id", "name", "items"?: [id mục], "groups"?: [id nhóm], "tenses"?, "grammar"?, "dialogues"?, "readings"?: [id] } ] } ] }
+```
+
+- `items` là thẻ học của bài. `groups` lấy mọi mục trắc nghiệm của một nhóm (pinyin, từng nhóm bộ thủ).
+- Mỗi mục chỉ nằm ở **một** bài, và mọi mục đều phải có mức. Bài viết, gõ, ghép câu tự theo mức của mục gốc qua `baseId`. `tests/path.test.mjs` kiểm tra cả hai điều này.
+- `isDefault` là mức kế hoạch bắt đầu khi người học chưa chọn. Tiếng Anh đặt ở B1 để người đang học TOEIC không bị quay về từ dễ.
+- `path` có: `levels`, `lessons`, `start()`, `sequence()`, `inOrder(ids)`, `levelOf(id)`, `currentLesson()`, `withinReach(ids, wordIds)`, `tag(items)`.
+- Thứ tự học: từ mức bắt đầu lên tới mức cao nhất, rồi mới quay về các mức thấp hơn. Không khóa bài nào. Riêng bộ thủ trong kế hoạch luôn đi từ phổ biến tới ít gặp.
+
+## Dạng dữ liệu và cách đặt mã
+
+| Loại | Trường | Mã |
+|---|---|---|
+| Từ Trung | `text, pinyin, hanviet, meaning, example, examplePinyin, translation, radicals` (mỗi chữ một mã bộ), `tiles` (các ô ghép câu, bỏ dấu câu) | `hz-<chữ>` |
+| Từ Nga | `text` (có trọng âm U+0301), `meaning, gender?, example` (không trọng âm), `translation, note?` | `rw-<từ không trọng âm>` |
+| Từ Anh | `text, meaning, example, translation, note?` | `eb-` từ, `ep-` phrasal verb, `ei-` idiom |
+| Câu ngữ pháp | `sentence` có `___`, `answer, distractors` (3), `explanation, translation?, pinyin?` | `zg`, `rg`, `eg` + `<chủ điểm>-<số>` |
+| Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd` |
+| Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
+
+Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết tay.
+
+## Quy tắc không được phá
+
+1. **Không đổi hay xóa `id` đã phát hành**, tiến độ được lưu theo `id`. Danh sách nằm ở `tests/fixtures/item-ids.json`, thêm mục mới thì thêm mã vào đó.
+2. Chữ hiển thị nằm trong `i18n/vi.json`, bài học nằm trong `data/`. Code không được chứa chữ có dấu (trừ chú thích).
+3. Dạng lưu trong bộ nhớ (`schema.js`) phải đọc được bản sao lưu cũ. Trường mới để tùy chọn, như `set.sl` (mức bắt đầu).
+4. `{ }` đánh dấu từ đang học trong câu ví dụ, `**đậm**` để in đậm. Không dùng HTML trong dữ liệu.
+5. Chạy `npm run build` trước khi commit, nếu không điện thoại đã cài app sẽ không nhận bản mới.
+
+## Cách kiểm tra nội dung mới
+
+- **Tiếng Trung:** pinyin của từ so với CC-CEDICT (gói npm `cedict-json`), câu so với `pypinyin`, mức từ so với danh sách HSK 2.0 (`@leonsilicon/hsk2.0`).
+- **Tiếng Nga:** chính tả, trọng âm, giống và dạng biến đổi so với OpenRussian (gói npm `russian-word-mcp`).
+- Chỉ dùng từ điển để đối chiếu, không chép dữ liệu của họ vào repo.
+- Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
+
+## Nhật ký
+
+### 2026-12-24: Lộ trình theo mức độ, thêm nội dung nâng cao
+- **Nội dung mới:** 139 từ HSK 3, 99 từ Nga B1, 96 từ Anh (48 A2, 48 C1), 18 chủ điểm ngữ pháp (120 câu), 6 hội thoại, 13 bài đọc.
+- **File mới:** `data/{zh,ru,en}/levels.json`, `src/languages/path.js`, `src/ui/languages/path.js`, `tests/path.test.mjs`, `PROJECT_NOTES.md`, `CLAUDE.md`.
+- **Thay đổi hành vi:** tab **Lộ trình** đứng đầu mỗi ngôn ngữ; quiz lọc được theo mức; Tiến độ có bảng theo mức; kế hoạch lấy mục mới theo lộ trình và cho chọn mức bắt đầu; ngữ pháp trong kế hoạch không vượt mức của từ đang học.
+- **Sửa trong code cũ:** `catalog.js` (lọc `level`), `plan.js` (`startLevel`, `setStartLevel`), `schema.js` (`set.sl`), `practice.js`, `zh.js`, `ru.js` (thêm `baseId` cho bài gõ), `en.js` (`newItems` theo mức), các trang trong `src/ui/languages/`, `quiz-setup.js`, `stats.js`, `home.js`.
+- **Đổi tên:** tab "Từ TOEIC" thành "Từ vựng", vì giờ có cả từ cơ bản và nâng cao.
+
+### 2026-12-23
+- `57b6941`: sổ câu sai, ghép câu, đề Part 5 có giờ, hội thoại, đọc hiểu.
+- `41a64a6`: từ HSK 2, thêm từ Nga và TOEIC, ngữ pháp cho cả ba ngôn ngữ.
+- `4d95d7d`: thứ tự nét chữ Nga viết tay, giao diện mới cho điện thoại, tối ưu tốc độ.
+- `88baf67`: tách dữ liệu, chữ giao diện, cấu hình và code thành module riêng.
+- `720b39a`: bản đầu tiên.
+
+## Việc còn lại
+- Chưa thử trên điện thoại thật: viết bằng ngón tay, giọng đọc Trung và Nga.
+- Tiếng Anh chưa có hội thoại. Mức C1 mới có 4 bài.
+- Ý tưởng chưa làm: luyện nói (ghi âm rồi nghe lại), tự thêm từ của riêng mình.

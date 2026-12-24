@@ -6,7 +6,7 @@ import { buzz, guardTaps, isGuarded } from '../feedback.js';
 import { dataset, escape, rich } from '../markup.js';
 import { refresh } from '../navigation.js';
 import { say } from '../say.js';
-import { ui } from '../ui-state.js';
+import { backOf, ui } from '../ui-state.js';
 
 const PREFIX = 'dialogue-';
 
@@ -40,12 +40,12 @@ export function dialoguePages(language) {
 
   function dialoguePage(dialogue) {
     const state = ui.lessons[key(dialogue)];
-    const top = header({ lang, title: dialogue.name, subtitle: dialogue.summary, back: lang });
+    const top = header({ lang, title: dialogue.name, subtitle: dialogue.summary, back: backOf(lang) });
     if (!state) return top + page(`<p>${t('dialogue.intro')}</p>${button(t('dialogue.start'), { act: `${lang}.startDialogue`, value: dialogue.id }, { style: 'lang' })}`, lang);
     const total = replies(dialogue).length;
     const lines = dialogue.lines.slice(0, state.at + 1);
     const chat = lines.map((line, i) => bubble(line, { isHidden: Boolean(state.question) && i === state.at && !state.isShown && state.chosen === null })).join('');
-    const end = `<div class="note"><h3>${t('dialogue.finished', { correct: state.correct, total })}</h3></div>${button(t('dialogue.again'), { act: `${lang}.startDialogue`, value: dialogue.id }, { style: 'lang' })}${button(t('common.goBack'), { go: lang }, { style: 'outline' })}`;
+    const end = `<div class="note"><h3>${t('dialogue.finished', { correct: state.correct, total })}</h3></div>${button(t('dialogue.again'), { act: `${lang}.startDialogue`, value: dialogue.id }, { style: 'lang' })}${button(t('common.goBack'), { go: backOf(lang) }, { style: 'outline' })}`;
     return top + page(`<div class="chat">${chat}</div>${state.question ? answers(state) : end}`, lang);
   }
 
@@ -54,7 +54,7 @@ export function dialoguePages(language) {
   const showEnd = () => { refresh(); scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); };
 
   return {
-    render: () => `<div>${list.map(dialogue => row({ data: { go: `${lang}-${PREFIX}${dialogue.id}` }, title: dialogue.name, detail: dialogue.summary, side: accuracyText(replies(dialogue).map(line => line.id)) })).join('')}</div>`,
+    render: (filter = () => true) => `<div>${list.filter(filter).map(dialogue => row({ data: { go: `${lang}-${PREFIX}${dialogue.id}` }, title: dialogue.name, detail: dialogue.summary, side: accuracyText(replies(dialogue).map(line => line.id)) })).join('')}</div>`,
     route(param) {
       current = param?.startsWith(PREFIX) ? find(param.slice(PREFIX.length)) : null;
       return current ? dialoguePage(current) : null;
