@@ -114,6 +114,9 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 
 ## Nhật ký
 
+### 2026-12-24: App tự chuyển sang bản mới
+- Trước đây bản mới chỉ hiện sau khi đóng rồi mở lại app, và app mở sẵn thì không hỏi bản mới. Giờ `checkForUpdate` trong `src/core/offline.js` hỏi mỗi lần người học quay lại app; tải xong thì `src/main.js` tự tải lại trang nếu `isIdle()` (trong `src/ui/ui-state.js`), còn đang làm bài thì chỉ nhắn.
+
 ### 2026-12-24: Bảng chữ cái Nga đọc tên chữ
 - Nút Nghe ở thẻ chữ cái đọc `name` trong `data/ru/letters.json` (ví dụ "бэ"), không đọc từ ví dụ nữa. Từ ví dụ có nút **Nghe ví dụ** riêng (`details.letter` trong `src/ui/languages/ru.js`).
 - `askLetter` trong `src/languages/ru.js`: câu hỏi về chữ cái đọc tên chữ, dạng nghe là nghe tên rồi chọn chữ. Riêng câu điền chữ còn thiếu vẫn đọc cả từ.

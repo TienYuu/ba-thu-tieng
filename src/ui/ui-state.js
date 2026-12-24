@@ -11,6 +11,8 @@ export const ui = {
   /** Hội thoại và bài đọc đang làm, theo khóa ngôn ngữ và mã bài. */
   lessons: {},
 };
+/** Không có bài nào đang làm dở, tải lại trang cũng không mất gì. */
+export const isIdle = () => !ui.quiz && !ui.cards && !ui.writing && !Object.keys(ui.lessons).length;
 /** Giá trị đang chọn của một nhóm thẻ. */
 export const tab = (key, fallback) => ui.tabs[key] ?? fallback;
 

@@ -13,6 +13,10 @@ export async function install() {
   await prompt?.prompt();
 }
 
+let registration = null;
+/** Hỏi máy chủ có bản mới không. App mở sẵn lâu ngày sẽ không tự hỏi. */
+export const checkForUpdate = () => registration?.update().catch(() => {}); // mất mạng thì để lần sau
+
 export async function setupOffline({ onReady, onUpdated, onInstallable }) {
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -25,7 +29,7 @@ export async function setupOffline({ onReady, onUpdated, onInstallable }) {
   navigator.storage?.persist?.();
   try {
     // 'none': luôn hỏi lại máy chủ về precache.js, nếu không bản sửa mới sẽ tới chậm hoặc không tới
-    await navigator.serviceWorker.register(CONFIG.paths.serviceWorker, { updateViaCache: 'none' });
+    registration = await navigator.serviceWorker.register(CONFIG.paths.serviceWorker, { updateViaCache: 'none' });
     await navigator.serviceWorker.ready;
     if (isFirstVisit) onReady();
   } catch { /* không có offline thì app vẫn chạy khi có mạng */ }
