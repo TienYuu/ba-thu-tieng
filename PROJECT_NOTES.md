@@ -114,6 +114,12 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 
 ## Nhật ký
 
+### 2026-12-24: Báo rõ khi máy không đọc được
+- Người dùng báo tiếng Nga không nghe được. App dùng giọng đọc của máy (Web Speech API) nên máy phải có giọng Nga. Trang web không tự cài giọng vào máy được.
+- `src/core/speech.js`: `speak` giờ là hàm bất đồng bộ, chờ tới khi máy thật sự đọc, quá `CONFIG.speech.startTimeout` mà im lặng thì trả về `'no-voice'`. Không gọi `cancel()` khi không có gì đang đọc.
+- `src/ui/say.js` hiện lời nhắn `speech.noVoice` trong `i18n/vi.json`. Kiểm tra ở `tests/speech.test.mjs`.
+- Phương án dự phòng nếu máy không cài được giọng: kèm sẵn âm thanh tạo bằng RHVoice (giọng `aleksandr-hq`, CC BY-SA 4.0). Chưa làm, chờ người dùng chọn.
+
 ### 2026-12-24: Lộ trình theo mức độ, thêm nội dung nâng cao
 - **Nội dung mới:** 139 từ HSK 3, 99 từ Nga B1, 96 từ Anh (48 A2, 48 C1), 18 chủ điểm ngữ pháp (120 câu), 6 hội thoại, 13 bài đọc.
 - **File mới:** `data/{zh,ru,en}/levels.json`, `src/languages/path.js`, `src/ui/languages/path.js`, `tests/path.test.mjs`, `PROJECT_NOTES.md`, `CLAUDE.md`.

@@ -30,7 +30,7 @@
     "saveFailed": "Không lưu được tiến độ trên trình duyệt này."
   },
   "offline": { "ready": "Đã lưu xong. Từ giờ app chạy được khi không có mạng.", "updated": "Đã tải bản mới. Đóng rồi mở lại app để dùng." },
-  "speech": { "unsupported": "Trình duyệt này không có giọng đọc.", "noVoice": "Máy chưa có giọng {language}. Tải thêm trong Cài đặt, mục Chuyển văn bản thành giọng nói." },
+  "speech": { "unsupported": "Trình duyệt này không có giọng đọc.", "noVoice": "Máy chưa đọc được {language}. Hãy tải giọng này trong Cài đặt của máy, mục Chuyển văn bản thành giọng nói (Windows: mục Giọng nói), rồi mở lại app." },
   "cards": { "title": "Thẻ {index}/{total}", "previous": "Thẻ trước", "next": "Thẻ tiếp", "quiz": "Làm quiz", "empty": "Bạn đã học hết phần này." },
   "quiz": {
     "title": "Quiz", "language": "Ngôn ngữ", "allLanguages": "Cả ba", "level": "Mức độ", "part": "Phần", "mode": "Dạng câu", "modes": { "choice": "Trắc nghiệm", "listen": "Nghe", "write": "Viết", "build": "Ghép câu", "mixed": "Trộn" },

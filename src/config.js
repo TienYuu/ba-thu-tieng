@@ -65,7 +65,8 @@ export const CONFIG = {
 
   backup: { minItems: 20, remindAfterDays: 7, snoozeDays: 2 },
   stats: { days: 7 },
-  speech: { rate: 0.85, slowRate: 0.55 },
+  /** startTimeout: chờ quá bấy nhiêu mili giây mà máy vẫn im lặng thì báo cho người học. */
+  speech: { rate: 0.85, slowRate: 0.55, startTimeout: 5000 },
   toast: { duration: 3500 },
   /** Rung nhẹ khi trả lời, tính bằng mili giây. Chỉ có trên máy hỗ trợ. */
   haptics: { right: 12, wrong: [24, 50, 24] },
