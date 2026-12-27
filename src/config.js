@@ -46,9 +46,9 @@ export const CONFIG = {
     defaultLevel: 'medium',
     /** Thứ tự này cũng là cách mức học được ghi trong bộ nhớ: chỉ thêm vào cuối. */
     levels: [
-      { id: 'light', newItems: 3, review: 10, write: 2, listen: 4 },
-      { id: 'medium', newItems: 5, review: 20, write: 4, listen: 6 },
-      { id: 'heavy', newItems: 8, review: 30, write: 6, listen: 10 },
+      { id: 'light', newItems: 3, review: 10, write: 2, listen: 4, speak: 3 },
+      { id: 'medium', newItems: 5, review: 20, write: 4, listen: 6, speak: 5 },
+      { id: 'heavy', newItems: 8, review: 30, write: 6, listen: 10, speak: 8 },
     ],
     /** Số mục đến hạn vượt bấy nhiêu lần mức ôn thì tạm dừng mục mới. */
     pauseFactor: 3,
@@ -67,6 +67,11 @@ export const CONFIG = {
   stats: { days: 7 },
   /** startTimeout: chờ quá bấy nhiêu mili giây mà máy vẫn im lặng thì báo cho người học. */
   speech: { rate: 0.85, slowRate: 0.55, startTimeout: 5000 },
+  /**
+   * Luyện nói. pass: phần câu phải khớp để tính là đúng, câu có từ shortSentence từ trở xuống thì phải khớp hết.
+   * alternatives: số cách hiểu xin từ máy, lấy cách khớp nhất. replyMatch: mức khớp để nhận một câu trả lời trong hội thoại.
+   */
+  speaking: { batch: 8, pass: 0.8, shortSentence: 2, alternatives: 5, maxSeconds: 20, replyMatch: 0.6 },
   toast: { duration: 3500 },
   /** Rung nhẹ khi trả lời, tính bằng mili giây. Chỉ có trên máy hỗ trợ. */
   haptics: { right: 12, wrong: [24, 50, 24] },

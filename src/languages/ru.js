@@ -9,6 +9,7 @@ import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences, sentencesFor } from './sentences.js';
 import { blankAfter, choice, distractors } from './shared.js';
+import { createSpeaking, createSpeechCheck } from './speaking.js';
 import { createVocabulary } from './vocabulary.js';
 
 const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', keyboard: 'keyboard.json', levels: 'levels.json' };
@@ -25,6 +26,7 @@ export async function createRussian() {
     tokens: word => [stripStress(word.text)[0]], canDictate: true,
   });
   const sentences = createSentences(words, { properNouns: data.meta.properNouns, addsBaseForm: true });
+  const speaking = createSpeaking(words);
   const dialogues = createDialogues(data.dialogues);
   const readings = createReadings(data.readings, data.classics, words.words);
 
@@ -46,7 +48,7 @@ export async function createRussian() {
     ...words.items,
     ...words.words.map(word => typedWord(word, word.id.replace('rw-', 'rtw-'), word.id, 'word')),
     ...blankItems(topics, () => 'grammar'),
-    ...sentences.items, ...dialogues.items, ...readings.items,
+    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items,
   ];
   const tenseItems = tense => items.filter(item => item.group === tense.id && item.skill === 'choice').map(item => item.id);
   const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, dialogues, readings });
@@ -106,7 +108,7 @@ export async function createRussian() {
     return skill === 'type' ? { ...base, type: 'type', answer } : choice(answer, wrong, base);
   }
 
-  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, reply: dialogues.question, reading: readings.question };
+  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question };
   const newItems = count => unseen(path.inOrder([...lettersByGroup.map(letter => letter.id), ...words.items.map(item => item.id)])).slice(0, count);
 
   return {
@@ -121,7 +123,7 @@ export async function createRussian() {
       const extra = grammarFor(path, topics, words.items);
       return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : extra.length ? 'plan.withGrammar' : 'plan.ruWords', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] }];
     },
-    vocabularies: { words },
+    vocabularies: { words }, checkSpeech: createSpeechCheck(data.meta),
     dialogues, readings, topics, letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
     keyboard: data.keyboard.rows,
   };

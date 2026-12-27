@@ -6,7 +6,7 @@ import { sample, searchable, shuffle } from '../../core/util.js';
 import { sentenceIdOf } from '../../languages/sentences.js';
 import { button, chipRow, link, listenButton, row, sayData, searchField } from '../components.js';
 import { escape, rich } from '../markup.js';
-import { startCards, startQuiz } from '../launch.js';
+import { startCards, startQuiz, startSpeaking } from '../launch.js';
 import { tab } from '../ui-state.js';
 
 /** Trang danh sách từ hoặc cụm từ, dùng chung cho mọi ngôn ngữ. id là tên bộ từ trong language.vocabularies. */
@@ -37,7 +37,7 @@ export function vocabularyPage(language, id) {
       const waiting = unseen(current().map(word => word.id)).length;
       const count = Math.min(CONFIG.batch.vocabulary, waiting);
       return `${chipRow(key, [{ value: '', label: t('common.all') }, ...topics.map((name, value) => ({ value: String(value), label: name }))], tab(key, ''))}
-        ${button(count ? t(`${scope}.learn`, { count }) : t('common.allLearned'), { act: `${key}.learn` }, { style: 'lang', disabled: !count })}${button(t('common.quizPart'), { act: `${key}.quiz` }, { style: 'outline' })}${sentenceIds().length ? button(t('vocabulary.build'), { act: `${key}.build` }, { style: 'outline' }) : ''}
+        ${button(count ? t(`${scope}.learn`, { count }) : t('common.allLearned'), { act: `${key}.learn` }, { style: 'lang', disabled: !count })}${button(t('common.quizPart'), { act: `${key}.quiz` }, { style: 'outline' })}${sentenceIds().length ? button(t('vocabulary.build'), { act: `${key}.build` }, { style: 'outline' }) : ''}${button(t('speaking.practice'), { act: `${key}.speak` }, { style: 'outline', symbol: 'mic' })}
         ${searchField(`${key}.search`, text('search'), text('placeholder'))}<div class="list" id="${key}.rows">${rows(current())}</div>`;
     },
     actions: {
@@ -48,6 +48,7 @@ export function vocabularyPage(language, id) {
         const known = ids.filter(id => isSeen(getItem(id).baseId));
         startQuiz([...known, ...ids.filter(id => !known.includes(id))].slice(0, CONFIG.batch.sentences), { lang, back: lang, mode: 'build' });
       },
+      [`${key}.speak`]: () => startSpeaking(current().map(word => word.id), { lang, back: lang }),
       [`${key}.quiz`]: () => startQuiz(sample(current().map(word => word.id), CONFIG.batch.vocabularyQuiz), { lang, back: lang, isTest: true }),
     },
     inputs: {

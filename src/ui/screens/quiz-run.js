@@ -7,6 +7,7 @@ import { buzz, guardTaps, isGuarded } from '../feedback.js';
 import { padFor } from '../languages/index.js';
 import { startQuiz } from '../launch.js';
 import { dataset, escape, rich } from '../markup.js';
+import { micPanel, turnOffMic, turnOnMic } from '../mic.js';
 import { go, refresh } from '../navigation.js';
 import { inkButtons, mountPad, padBox, padReveal, recallMessage, showFeedback } from '../pad.js';
 import { say } from '../say.js';
@@ -67,7 +68,24 @@ function buildBody(session, lang) {
     panel: dock(iconButton('clear', t('writing.clear'), { act: 'clearTiles' }, { disabled: !built.length }) + button(t('typing.check'), { act: 'checkBuilt' }, { style: 'lang', disabled: !built.length }), { lang }),
   };
 }
-const bodies = { build: buildBody, choice: optionsBody, draw: (_, lang) => drawBody(lang), type: (_, lang) => typeBody(lang) };
+/** Nhìn câu (hoặc chỉ nghĩa) rồi nói. Sau mỗi lần nói, từng từ của câu mẫu được tô đúng hay chưa. */
+function speakBody({ question, speech, pending, isRevealed, item }) {
+  if (!speech) {
+    const reveal = question.fromMemory ? isRevealed ? `<p class="spoken" lang="${item.lang}">${escape(question.answer)}</p>` : link(t('speaking.reveal'), { act: 'revealSpeech' }) : '';
+    return {
+      body: `${reveal}${micPanel('speak')}<p class="dim center-text">${t('speaking.privacy')}</p>`,
+      panel: dock((question.fromMemory && !isRevealed ? '' : listenIcon(question.say, item.lang)) + button(t('speaking.skip'), { act: 'skipQuestion' }, { style: 'outline' }), { lang: item.lang }),
+    };
+  }
+  const gap = item.lang === 'zh' ? '' : ' ';
+  const words = speech.words.map(({ text, isRight }) => `<span class="${isRight ? 'right' : 'wrong'}">${escape(text)}</span>`).join(gap);
+  const feedback = `<h3>${t(speech.isPassed ? 'speaking.passed' : 'speaking.tryAgain', { percent: Math.round(speech.score * 100) })}</h3><p>${rich(question.explanation)}</p>`;
+  return {
+    body: `<p class="spoken" lang="${item.lang}">${words}</p><p class="dim">${t('speaking.heard')} <span lang="${item.lang}">${escape(speech.heard)}</span></p>${micPanel('speak', { label: t('speaking.again') })}`,
+    panel: dock(listenIcon(question.say, item.lang) + (pending ? '' : button(t('writing.appeal'), { act: 'appealQuestion' }, { style: 'outline' })) + button(t('common.next'), { act: 'nextQuestion' }, { id: 'next' }), { tone: speech.isPassed ? 'right' : 'wrong', feedback }),
+  };
+}
+const bodies = { speak: speakBody, build: buildBody, choice: optionsBody, draw: (_, lang) => drawBody(lang), type: (_, lang) => typeBody(lang) };
 
 function questionView(session) {
   const { question, chosen, index, total, isRetry, back, item: { lang } } = session;
@@ -125,12 +143,24 @@ export const quizRunScreen = {
       refresh();
       document.getElementById('next')?.focus({ preventScroll: true });
     },
-    nextQuestion() { if (isGuarded()) return; ui.quiz.advance(); refresh(); scrollTo(0, 0); },
+    nextQuestion() { if (isGuarded()) return; turnOffMic(); ui.quiz.advance(); refresh(); scrollTo(0, 0); },
     skipQuestion() {
+      turnOffMic();
       ui.quiz.skip();
       if (!ui.quiz.total) { const { back } = ui.quiz; ui.quiz = null; return go(back); }
       refresh();
     },
+    async speak() {
+      const { quiz } = ui;
+      const { question, item } = quiz;
+      const texts = await turnOnMic(item.lang);
+      if (!texts || ui.quiz !== quiz || quiz.question !== question) return;
+      quiz.addSpeech(getLanguage(item.lang).checkSpeech(question.words, texts));
+      buzz(quiz.speech.isPassed);
+      guardTaps();
+      refresh();
+    },
+    revealSpeech() { ui.quiz.isRevealed = true; refresh(); },
     appealQuestion() { if (isGuarded()) return; ui.quiz.pending = true; quizRunScreen.actions.nextQuestion(); },
     giveUpQuestion() { if (padReveal()) settleLater(false, { text: `${t('writing.watchAgain')} ${t('writing.comesBack')}` }); },
     retryMissed() { const { missed, lang, back, mode } = ui.quiz; startQuiz(shuffle(missed), { lang, back, mode }); },

@@ -4,8 +4,8 @@ import { completeStep } from './plan.js';
 import { recordAnswer, recordTest } from './progress.js';
 import { chance } from './util.js';
 
-/** Các dạng quiz: trắc nghiệm, nghe, viết, ghép câu, trộn. */
-export const MODES = ['choice', 'listen', 'write', 'build', 'mixed'];
+/** Các dạng quiz: trắc nghiệm, nghe, nói, viết, ghép câu, trộn (không có nói, vì cần chỗ yên tĩnh). */
+export const MODES = ['choice', 'listen', 'speak', 'write', 'build', 'mixed'];
 
 /** Một lượt quiz. Không biết gì về giao diện. */
 export class QuizSession {
@@ -29,7 +29,9 @@ export class QuizSession {
     const listen = this.item.listenable && (this.mode === 'listen' || (this.mode === 'mixed' && chance(CONFIG.quiz.listenShare)));
     this.question = createQuestion(this.id, { listen });
     this.chosen = undefined; // lựa chọn trắc nghiệm đã bấm
-    this.pending = undefined; // kết quả viết, gõ hoặc ghép câu, chờ bấm Tiếp mới ghi
+    this.pending = undefined; // kết quả viết, gõ, ghép câu hoặc nói, chờ bấm Tiếp mới ghi
+    this.isRevealed = false; // đã mở câu mẫu trong bài nói từ trí nhớ
+    this.speech = undefined; // lần nói gần nhất, xem checkSpeech
     this.built = []; // các ô đã xếp trong bài ghép câu, theo số thứ tự
   }
 
@@ -56,6 +58,12 @@ export class QuizSession {
     this.built = this.built.includes(tile) ? this.built.filter(entry => entry !== tile) : [...this.built, tile];
   }
   get builtText() { return this.built.map(tile => this.question.tiles[tile]).join(' '); }
+
+  /** Ghi một lần nói. Nói lại bao nhiêu lần cũng được, chỉ cần một lần đạt. */
+  addSpeech(result) {
+    this.speech = result;
+    this.pending = Boolean(this.pending) || result.isPassed;
+  }
 
   /** Sang câu sau. Câu viết và gõ được ghi kết quả ở đây. */
   advance() {

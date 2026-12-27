@@ -5,9 +5,10 @@ import { setStartLevel } from '../../core/plan.js';
 import { countSeen, stage, unseen } from '../../core/progress.js';
 import { percent, sample } from '../../core/util.js';
 import { describe } from '../../languages/describe.js';
+import { speechFor } from '../../languages/speaking.js';
 import { accuracyText, button, chipRow, header, page, progressBar, row } from '../components.js';
 import { escape } from '../markup.js';
-import { startCards, startQuiz } from '../launch.js';
+import { startCards, startQuiz, startSpeaking } from '../launch.js';
 import { currentHash, refresh } from '../navigation.js';
 import { toast } from '../toast.js';
 import { enterLesson, leaveLesson, tab } from '../ui-state.js';
@@ -62,7 +63,7 @@ export function pathPages(language, { dialogues, readings }) {
     const next = path.lessons[path.lessons.indexOf(lesson) + 1];
     const part = (title, body) => `<h2>${title}</h2>${body}`;
     return header({ lang, title: lesson.name, subtitle: `${lesson.level.name}. ${progressText(lesson.ids)}`, back: lang, tabs: progressBar(percent(countSeen(lesson.ids), lesson.ids.length)) })
-      + page(`${lesson.cards.length ? button(waiting ? t('path.learn', { count: waiting }) : t('common.allLearned'), { act: `${lang}.learnLesson`, value: lesson.id }, { style: 'lang', disabled: !waiting }) + button(t('path.quiz'), { act: `${lang}.quizLesson`, value: lesson.id }, { style: 'outline' }) : ''}
+      + page(`${lesson.cards.length ? button(waiting ? t('path.learn', { count: waiting }) : t('common.allLearned'), { act: `${lang}.learnLesson`, value: lesson.id }, { style: 'lang', disabled: !waiting }) + button(t('path.quiz'), { act: `${lang}.quizLesson`, value: lesson.id }, { style: 'outline' }) : ''}${speechFor(lesson.cards).length ? button(t('path.speak'), { act: `${lang}.speakLesson`, value: lesson.id }, { style: 'outline', symbol: 'mic' }) : ''}
         ${lesson.pages.length ? part(t('path.grammar'), `<div>${lesson.pages.map(entry => row({ data: { go: entry.hash }, title: entry.name, detail: entry.detail, side: accuracyText(entry.ids) })).join('')}</div>`) : ''}
         ${lesson.dialogues.length ? part(t('path.dialogues'), dialogues.render(entry => lesson.dialogues.includes(entry))) : ''}
         ${lesson.readings.length ? part(t(lesson.cards.length ? 'path.readings' : 'path.works'), readings.render(entry => lesson.readings.some(({ id }) => id === entry.id))) : ''}
@@ -74,6 +75,7 @@ export function pathPages(language, { dialogues, readings }) {
   return {
     subtitle: () => t('path.subtitle', { levels: path.levels.length, lessons: path.lessons.length }),
     render: levelPage,
+    shownLevel,
     /** Trang của một bài theo phần cuối địa chỉ, null nếu địa chỉ không phải bài học. */
     route(param) {
       if (!param) leaveLesson(lang);
@@ -85,6 +87,7 @@ export function pathPages(language, { dialogues, readings }) {
     actions: {
       [`${lang}.learnLesson`]: ({ value }) => startCards(unseen(find(value).cards).slice(0, CONFIG.batch.vocabulary), { lang, back: currentHash() }),
       [`${lang}.quizLesson`]: ({ value }) => startQuiz(sample(find(value).quizIds, CONFIG.batch.vocabularyQuiz), { lang, back: currentHash(), isTest: true }),
+      [`${lang}.speakLesson`]: ({ value }) => startSpeaking(find(value).cards, { lang, back: currentHash() }),
       [`${lang}.startHere`]: ({ value }) => { setStartLevel(lang, value); refresh(); toast(t('path.changed', path.start())); },
     },
   };

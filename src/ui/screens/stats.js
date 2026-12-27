@@ -21,7 +21,7 @@ function languageTable({ meta, path }) {
   const line = (name, ids) => (ids.length ? `<tr><td>${name}</td><td>${t('stats.learned', { seen: countSeen(ids), total: ids.length })}</td><td>${t('stats.mastered', { count: countMastered(ids) })}</td></tr>` : '');
   return `<h2>${meta.name}</h2><table class="progress">${path.levels.map(level => line(level.name, level.ids)).join('')}</table>
     <h3>${t('stats.byPart')}</h3><table class="progress">${meta.groups.map(group => line(group.name, findItems({ lang: meta.id, group: group.id, skill: 'choice' }))).join('')}
-    ${line(t('stats.drawing'), findItems({ lang: meta.id, skill: 'draw' }))}${line(t('stats.typing'), findItems({ lang: meta.id, skill: 'type' }))}${line(t('stats.building'), findItems({ lang: meta.id, skill: 'build' }))}
+    ${line(t('stats.drawing'), findItems({ lang: meta.id, skill: 'draw' }))}${line(t('stats.typing'), findItems({ lang: meta.id, skill: 'type' }))}${line(t('stats.building'), findItems({ lang: meta.id, skill: 'build' }))}${line(t('stats.speaking'), findItems({ lang: meta.id, skill: 'speak' }))}
     ${line(t('stats.reading'), findItems({ lang: meta.id, skill: 'read' }))}</table>`;
 }
 const lastBackup = () => (store.state.backup.last ? `${t('backup.last', { date: dayToDate(store.state.backup.last).toLocaleDateString(CONFIG.dateLocale, { timeZone: 'UTC' }) })} ` : '');

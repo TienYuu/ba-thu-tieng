@@ -10,6 +10,7 @@ import { classicsPage } from './classics.js';
 import { grammarPages } from './grammar.js';
 import { pathPages } from './path.js';
 import { isPlain, readingPages } from './reading.js';
+import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
 const SECTIONS = ['path', 'tenses', 'grammar', 'business', 'phrasalVerbs', 'idioms', 'practice', 'classics'];
@@ -23,6 +24,7 @@ export function createEnglishScreen(language) {
   const grammar = grammarPages(language);
   const readings = readingPages(language);
   const path = pathPages(language, { readings });
+  const speaking = speakingPanel(language, path);
   const classics = classicsPage(language, readings);
   /** Bài đọc của từng phần trong đề TOEIC. */
   const readingParts = [...new Set(language.readings.list.filter(isPlain).map(reading => reading.part))];
@@ -42,7 +44,7 @@ export function createEnglishScreen(language) {
     business: { subtitle: () => t('en.vocabulary.business.subtitle', { count: vocabularies.business.words.length }), body: business.render },
     practice: {
       subtitle: () => t('en.practice.subtitle'),
-      body: () => `<div class="note"><h2>${t('exam.title')}</h2><p>${t('exam.about', CONFIG.exam)}</p>${ui.exam && !ui.exam.finished ? button(t('exam.resume'), { act: 'resumeExam' }, { style: 'lang' }) : button(t('exam.start'), { act: 'startExam', value: lang }, { style: 'lang' })}</div>
+      body: () => `${speaking.render()}<div class="note"><h2>${t('exam.title')}</h2><p>${t('exam.about', CONFIG.exam)}</p>${ui.exam && !ui.exam.finished ? button(t('exam.resume'), { act: 'resumeExam' }, { style: 'lang' }) : button(t('exam.start'), { act: 'startExam', value: lang }, { style: 'lang' })}</div>
         ${readingParts.map(part => `<h2>${t('en.practice.part', { part })}</h2><p class="dim">${t(`en.practice.parts.part${part}`)}</p>${readings.render(reading => reading.part === part)}`).join('')}`,
     },
     classics: { subtitle: classics.subtitle, body: classics.render },
@@ -70,6 +72,7 @@ export function createEnglishScreen(language) {
       ...grammar.actions,
       ...readings.actions,
       ...path.actions,
+      ...speaking.actions,
       'en.diagnose': () => startQuiz(shuffle(tenses.flatMap(tense => sample(questionIds(tense), CONFIG.batch.questionsPerTense))), { lang, back: lang, isTest: true }),
       'en.quizTense': ({ value }) => { const tense = tenses.find(entry => entry.id === value); startQuiz(shuffle([tense.id, ...questionIds(tense)]), { lang, back: currentHash() }); },
     },

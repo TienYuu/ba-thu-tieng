@@ -11,6 +11,7 @@ const PATHS = {
   clear: '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/>',
   play: '<path d="M8 5l11 7-11 7z"/>',
   speaker: '<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
   streak: '<path d="M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .500 1.500 1.200 2 2 2.200C11 9 10.500 6 12 3z"/>',
 };

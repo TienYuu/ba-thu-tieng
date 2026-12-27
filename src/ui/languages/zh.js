@@ -13,6 +13,7 @@ import { grammarPages } from './grammar.js';
 import { pathPages } from './path.js';
 import { classicsPage } from './classics.js';
 import { practicePages } from './practice.js';
+import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage } from './vocabulary.js';
 
 const SECTIONS = ['path', 'radicals', 'writing', 'pinyin', 'words', 'grammar', 'practice', 'classics'];
@@ -27,6 +28,7 @@ export function createChineseScreen(language) {
   const grammar = grammarPages(language);
   const practice = practicePages(language);
   const path = pathPages(language, practice);
+  const speaking = speakingPanel(language, path);
   const classics = classicsPage(language, practice.readings);
   const section = () => tab('zh.section', SECTIONS[0]);
   const level = () => tab('zh.level', levels[0].id);
@@ -74,7 +76,7 @@ export function createChineseScreen(language) {
     pinyin: { subtitle: () => t('pinyin.subtitle'), body: pinyinPage },
     words: { subtitle: () => t('zh.vocabulary.words.subtitle', { count: language.vocabularies.words.words.length }), body: words.render },
     grammar: { subtitle: () => t('grammar.subtitle', { count: language.topics.length }), body: grammar.render },
-    practice: { subtitle: practice.subtitle, body: practice.render },
+    practice: { subtitle: practice.subtitle, body: () => speaking.render() + practice.render() },
     classics: { subtitle: classics.subtitle, body: classics.render },
   };
 
@@ -117,6 +119,7 @@ export function createChineseScreen(language) {
       ...grammar.actions,
       ...practice.actions,
       ...path.actions,
+      ...speaking.actions,
       'zh.learnRadicals': () => startCards(unseen(levelItems('choice')).slice(0, CONFIG.batch.radicals), { lang, back: lang }),
       'zh.quizRadicals': () => startQuiz(sample(levelItems('choice'), CONFIG.batch.groupQuiz), { lang, back: currentHash(), isTest: true }),
       'zh.write': () => { const waiting = unseen(levelItems('draw')); startWriting((waiting.length ? waiting : shuffle(levelItems('draw'))).slice(0, CONFIG.batch.writing), { back: lang }); },

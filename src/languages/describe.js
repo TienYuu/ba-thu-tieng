@@ -10,6 +10,7 @@ const byKind = {
   tenseUse: data => ({ title: data.name, detail: data.vietnamese }),
   blank: data => ({ title: fillBlank(data.sentence, data.answer), detail: data.translation ?? data.explanation }),
   sentence: data => ({ title: data.example.plain, detail: data.translation }),
+  speech: data => ({ title: data.example.plain, detail: data.translation }),
   reply: data => ({ title: data.text, detail: data.translation }),
 };
 

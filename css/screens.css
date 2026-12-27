@@ -120,3 +120,18 @@ main:has(> .lesson) { padding-bottom: 0; }
 .gloss-bar p { flex: 1; }
 .gloss-bar b { font-size: 20px; }
 summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+
+/* Luyện nói */
+.mic { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.mic-btn { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--lang); color: var(--on-lang); transition: transform .12s var(--ease); }
+.mic-btn .icon { width: 38px; height: 38px; }
+.mic-btn:active { transform: scale(.95); }
+.mic-btn[aria-pressed=true] { background: var(--bad); color: var(--bg); animation: listening 1.2s infinite; }
+.mic.small { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; }
+.mic.small .mic-btn { width: 56px; height: 56px; }
+.mic.small .icon { width: 26px; height: 26px; }
+@keyframes listening { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--bad) 22%, transparent); } }
+.spoken { font-size: 24px; font-weight: 600; line-height: 1.5; text-align: center; }
+.spoken:lang(zh) { font-size: 28px; }
+.spoken .right { color: var(--good); }
+.spoken .wrong { color: var(--bad); text-decoration: underline wavy 2px; text-underline-offset: 6px; }

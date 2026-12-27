@@ -13,6 +13,7 @@ import { grammarPages } from './grammar.js';
 import { pathPages } from './path.js';
 import { classicsPage } from './classics.js';
 import { practicePages } from './practice.js';
+import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
 const SECTIONS = ['path', 'letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice', 'classics'];
@@ -24,6 +25,7 @@ export function createRussianScreen(language) {
   const grammar = grammarPages(language);
   const practice = practicePages(language);
   const path = pathPages(language, practice);
+  const speaking = speakingPanel(language, path);
   const classics = classicsPage(language, practice.readings);
   const section = () => tab('ru.section', SECTIONS[0]);
   const drawn = findItems({ lang, skill: 'draw' });
@@ -54,7 +56,7 @@ export function createRussianScreen(language) {
     tenses: () => `<div>${tenses.map(tense => { const ids = findItems({ lang, group: tense.id, skill: 'choice' }); return row({ data: { go: `${lang}-${tense.id}` }, title: tense.name, detail: tense.summary, side: `${countSeen(ids)}/${ids.length}` }); }).join('')}</div>`,
 
     grammar: grammar.render,
-    practice: practice.render,
+    practice: () => speaking.render() + practice.render(),
     classics: classics.render,
 
     words: () => words.render() + button(t('ru.typing.learnedWords'), { act: 'ru.typeWords' }, { style: 'outline' }),
@@ -108,6 +110,7 @@ export function createRussianScreen(language) {
       ...grammar.actions,
       ...practice.actions,
       ...path.actions,
+      ...speaking.actions,
       'ru.learnLetters': ({ value }) => { const ids = lettersIn(Number(value)).map(letter => letter.id); const waiting = unseen(ids); startCards(waiting.length ? waiting : ids, { lang, back: lang }); },
       'ru.quizLetters': () => startQuiz(sample(letters.map(letter => letter.id), CONFIG.batch.groupQuiz), { lang, back: lang, isTest: true }),
       'ru.write': () => { const waiting = unseen(drawn); startWriting((waiting.length ? waiting : shuffle(drawn)).slice(0, CONFIG.batch.writing), { back: lang }); },

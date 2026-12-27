@@ -9,10 +9,11 @@ import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences, sentencesFor } from './sentences.js';
 import { choice, distractors, fixedChoice } from './shared.js';
+import { createSpeaking, createSpeechCheck } from './speaking.js';
 import { grammarFor } from './practice.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', radicals: 'radicals.json', pinyin: 'pinyin.json', words: 'words.json', grammar: 'grammar.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', radicals: 'radicals.json', pinyin: 'pinyin.json', words: 'words.json', grammar: 'grammar.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', sounds: 'sounds.json', levels: 'levels.json' };
 
 export async function createChinese() {
   const data = await loadLanguageData('zh', FILES);
@@ -26,6 +27,7 @@ export async function createChinese() {
     tokens: word => [...word.text], soundOf: word => word.pinyin, layout: 'han', showInflected: true,
   });
   const sentences = createSentences(words);
+  const speaking = createSpeaking(words);
   const dialogues = createDialogues(data.dialogues);
   const readings = createReadings(data.readings, data.classics, words.words);
 
@@ -35,7 +37,7 @@ export async function createChinese() {
     ...sets.flatMap(set => set.items.map(syllable => ({ id: syllable.id, group: 'pinyin', kind: 'pinyin', data: { ...syllable, set }, skill: 'choice', listenable: true }))),
     ...words.items,
     ...blankItems(topics, () => 'grammar'),
-    ...sentences.items, ...dialogues.items, ...readings.items,
+    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items,
   ];
   const path = createPath(data.levels, { meta: data.meta, items, topics, dialogues, readings });
 
@@ -64,7 +66,7 @@ export async function createChinese() {
     return fixedChoice(syllable.pinyin, set.items.map(item => item.pinyin), { ...base, audio: syllable.char, prompt: t(comparesTones ? 'ask.pinyin.hearTone' : 'ask.pinyin.hearSound') });
   }
 
-  const askers = { radical: askRadical, pinyin: askPinyin, word: words.question, blank: askBlank('han'), sentence: sentences.question, reply: dialogues.question, reading: readings.question };
+  const askers = { radical: askRadical, pinyin: askPinyin, word: words.question, blank: askBlank('han'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question };
 
   const nextPinyinSet = () => sets.find(set => unseen(set.items.map(item => item.id)).length);
   /** Trộn bộ thủ và từ vựng theo tỷ lệ, thiếu bên nào thì bù bên kia. */
@@ -90,7 +92,7 @@ export async function createChinese() {
         { key: 'zh', name: data.meta.name, detail: t(extra.length ? 'plan.withGrammar' : 'plan.zhDetail', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] },
       ];
     },
-    vocabularies: { words },
+    vocabularies: { words }, checkSpeech: createSpeechCheck(data.meta, data.sounds),
     dialogues, readings, topics, radicals, levels, pinyin: data.pinyin, nextPinyinSet,
     radicalById: id => radicals.find(radical => radical.id === id),
   };

@@ -1,12 +1,13 @@
 import { CONFIG } from '../config.js';
 import { allLanguages, findItems, getItem } from './catalog.js';
 import { t } from './i18n.js';
-import { dueItems, isSeen, unseen } from './progress.js';
+import { canListen } from './listen.js';
+import { dueItems, isDue, isSeen, unseen } from './progress.js';
 import { saveState, store } from './store.js';
 import { sample, today } from './util.js';
 
 /** Các phần có thể tắt ngoài ngôn ngữ. */
-export const SKILL_PARTS = ['write', 'listen'];
+export const SKILL_PARTS = ['write', 'listen', 'speak'];
 
 export const level = () => CONFIG.plan.levels.find(entry => entry.id === store.state.settings.level);
 export const isEnabled = part => !store.state.settings.disabled.includes(part);
@@ -49,6 +50,13 @@ function writingItems(count) {
   });
 }
 
+/** Câu để nói: câu đến hạn trước, rồi tới câu của các từ đã học mà chưa nói lần nào. */
+function speakingItems(count) {
+  const all = findItems({ skill: 'speak' }).filter(id => isEnabled(getItem(id).lang));
+  const fresh = unseen(all).filter(id => isSeen(getItem(id).baseId));
+  return [...sample(all.filter(isDue), count), ...sample(fresh, count)].slice(0, count);
+}
+
 const heardItems = () => findItems({ listenable: true }).filter(id => isSeen(id) && isEnabled(getItem(id).lang));
 
 /**
@@ -82,6 +90,10 @@ export function dailyPlan() {
       const ids = heardItems();
       return ids.length < CONFIG.plan.minHeard ? { type: 'message', key: 'plan.listenTooEarly' } : { type: 'quiz', ids: sample(ids, goal.listen), mode: 'listen' };
     });
+  }
+  if (isEnabled('speak') && canListen()) {
+    const ids = speakingItems(goal.speak);
+    add('speak', t('plan.speak'), ids.length, t('plan.speakDetail', { count: ids.length }), () => ({ type: 'quiz', ids, mode: 'speak' }));
   }
   return { paused, dueCount, steps };
 }

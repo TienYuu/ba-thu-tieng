@@ -1,6 +1,7 @@
 import { CONFIG } from '../../config.js';
 import { allLanguages, findItems, getLanguage } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
+import { canListen } from '../../core/listen.js';
 import { isSeen, isWeak, weakItems } from '../../core/progress.js';
 import { MODES } from '../../core/sessions.js';
 import { ALL_LANGUAGES, store } from '../../core/store.js';
@@ -8,11 +9,12 @@ import { sample, shuffle } from '../../core/util.js';
 import { button, chips, page } from '../components.js';
 import { startQuiz } from '../launch.js';
 import { refresh } from '../navigation.js';
+import { toast } from '../toast.js';
 import { ui } from '../ui-state.js';
 
 const SOURCES = { all: () => true, seen: isSeen, weak: isWeak };
 /** Mỗi dạng quiz lấy những mục nào. */
-const FILTERS = { choice: { skill: 'choice' }, listen: { listenable: true }, write: { skill: ['draw', 'type'] }, build: { skill: 'build' }, mixed: { skill: ['choice', 'draw', 'type', 'build'] } };
+const FILTERS = { choice: { skill: 'choice' }, listen: { listenable: true }, speak: { skill: 'speak' }, write: { skill: ['draw', 'type'] }, build: { skill: 'build' }, mixed: { skill: ['choice', 'draw', 'type', 'build'] } };
 const languageName = id => (id === ALL_LANGUAGES ? t('quiz.allLanguages') : getLanguage(id).meta.name);
 
 const matching = (lang, { level, group, mode, source }) => findItems({ ...FILTERS[mode], lang, level: level ?? undefined, group: group ?? undefined }).filter(SOURCES[source]);
@@ -57,6 +59,7 @@ export const quizSetupScreen = {
     },
     beginQuiz() {
       const setup = ui.quizSetup;
+      if (setup.mode === 'speak' && !canListen()) return toast(t('speaking.problems.unsupported'));
       const ids = setup.lang === ALL_LANGUAGES ? mixLanguages(setup) : sample(matching(setup.lang, setup), setup.size);
       startQuiz(ids, { lang: setup.lang, back: 'quiz', isTest: true, mode: setup.mode });
     },

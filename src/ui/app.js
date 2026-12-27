@@ -1,10 +1,12 @@
 import { getItem, hasItem } from '../core/catalog.js';
 import { t } from '../core/i18n.js';
 import { button, page } from './components.js';
+import { speechFor } from '../languages/speaking.js';
 import { icon } from './icons.js';
 import { createLanguageScreens, detailOf } from './languages/index.js';
-import { startWriting } from './launch.js';
-import { currentRoute, onNavigate, refresh } from './navigation.js';
+import { startSpeaking, startWriting } from './launch.js';
+import { turnOffMic } from './mic.js';
+import { currentHash, currentRoute, onNavigate, refresh } from './navigation.js';
 import { padActions } from './pad.js';
 import { say } from './say.js';
 import { cardsScreen } from './screens/cards.js';
@@ -26,7 +28,7 @@ function showItem(id) {
   const dialog = byId('dialog');
   dialog.className = item.lang;
   const write = `w${id}`;
-  dialog.innerHTML = page(`${detailOf(item)}${hasItem(write) ? button(t('writing.practice'), { act: 'writeItem', value: write }, { style: 'lang' }) : ''}${button(t('common.close'), { act: 'closeDialog' }, { style: 'outline' })}`);
+  dialog.innerHTML = page(`${detailOf(item)}${hasItem(write) ? button(t('writing.practice'), { act: 'writeItem', value: write }, { style: 'lang' }) : ''}${speechFor([id]).length ? button(t('speaking.practice'), { act: 'speakItem', value: id }, { style: 'outline', symbol: 'mic' }) : ''}${button(t('common.close'), { act: 'closeDialog' }, { style: 'outline' })}`);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -36,6 +38,7 @@ const sharedActions = {
   tab: ({ key, value }) => { ui.tabs[key] = value; refresh(); scrollTo(0, 0); },
   showItem: ({ value }) => showItem(value),
   writeItem: ({ value }) => startWriting([value], { back: getItem(value).lang }),
+  speakItem: ({ value }) => startSpeaking([value], { lang: getItem(value).lang, back: currentHash() }),
   closeDialog: () => byId('dialog').close(),
   ...padActions,
 };
@@ -79,6 +82,7 @@ export function createApp() {
   document.addEventListener('input', event => inputs[event.target.id]?.(event.target.value));
   document.addEventListener('keydown', event => active().onKey?.(event));
   window.addEventListener('hashchange', () => {
+    turnOffMic();
     if (byId('dialog').open) byId('dialog').close();
     render();
     scrollTo(0, 0);
