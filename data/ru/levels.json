@@ -48,7 +48,7 @@
       {"id":"b2-6","name":"Biến cố và hành động","items":["rw-появиться","rw-исчезнуть","rw-оказаться","rw-случиться","rw-измениться","rw-остановиться","rw-продолжать","rw-обещать","rw-простить","rw-обмануть","rw-спасти","rw-страдать"]},
       {"id":"b2-classics","name":"Tác phẩm kinh điển","readings":["c5","c6","c7","c8"]},
       {"id":"b2-dostoevsky","name":"Dostoevsky: truyện vừa, tiểu thuyết","readings":["c16","c17","c18","c19","c20","c21","c22","c23"]},
-      {"id":"b2-chekhov-gogol","name":"Chekhov và Gogol","readings":["c24","c25","c26","c27"]}
+      {"id":"b2-chekhov-gogol","name":"Chekhov và Gogol","readings":["c24","c28","c29","c30","c25","c26","c27"]}
     ]}
   ]
 }

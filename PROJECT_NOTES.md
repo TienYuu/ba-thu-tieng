@@ -11,9 +11,9 @@
 
 | | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Kinh điển | Khác |
 |---|---|---|---|---|---|---|---|
-| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (8) | 507 | 15 chủ điểm, 90 câu | 9 | 10 | 27 | 214 bộ thủ, 54 âm pinyin, 494 câu ghép |
-| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (9) | 420 | 15 chủ điểm, 90 câu | 9 | 10 | 28 | 33 chữ cái, 3 thì, 356 câu ghép |
-| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (10) | 210 từ, 107 phrasal verb, 76 idiom | 20 chủ điểm, 216 câu | không có | 13 | 28 | 12 thì, đề Part 5, 377 câu ghép |
+| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (8) | 507 | 15 chủ điểm, 90 câu | 9 | 10 | 30 | 214 bộ thủ, 54 âm pinyin, 494 câu ghép |
+| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (9) | 420 | 15 chủ điểm, 90 câu | 9 | 10 | 31 | 33 chữ cái, 3 thì, 356 câu ghép |
+| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (10) | 210 từ, 107 phrasal verb, 76 idiom | 20 chủ điểm, 216 câu | không có | 13 | 32 | 12 thì, đề Part 5, 377 câu ghép |
 
 ## Muốn làm gì thì mở file nào
 
@@ -115,6 +115,20 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-27: Ba truyện ngắn trọn vẹn
+- **Toàn văn thay cho trích đoạn**, vẫn là 69 tác phẩm nhưng thành 93 bài đọc:
+
+| Truyện | Bài học | Mã theo thứ tự phần |
+|---|---|---|
+| 孔乙己 (Khổng Ất Kỷ) | `hsk4-luxun` | `c27, c19, c20, c28, c21, c29, c22` |
+| Ванька (Vanka) | `b2-chekhov-gogol` | `c24, c28, c29, c30, c25` |
+| The Last Leaf (Chiếc lá cuối cùng) | `b2-classics` | `c28, c29, c18, c30, c31, c19` |
+
+- **Mã không theo thứ tự phần** vì phần cũ giữ nguyên mã và câu hỏi (tiến độ không mất), phần mới lấy mã nối tiếp. Thứ tự đọc do `readings` trong `levels.json` và thứ tự trong `classics.json` quyết định, hai nơi phải giống nhau. Số phần nằm trong `name` và `summary` ("phần 2/7").
+- **Nguồn và đối chiếu:** 吶喊 (Gutenberg 27166), Wikisource tiếng Nga, The Trimmed Lamp (Gutenberg). Đã ghép mọi đoạn lại và so với nguồn từ câu đầu tới câu cuối: không thiếu, không thừa chữ nào. Chỉ khác dấu hai chấm, dấu ё và chính tả hiện nay (著 thành 着, 钞 thành 抄).
+- **Muốn làm trọn vẹn truyện khác:** cắt thẳng từ nguồn thành đoạn dài tới khoảng 1.000 chữ cái, chia 5 tới 7 phần, mỗi phần ít nhất 3 câu hỏi. Chú giải Trung và Nga phải đủ mọi từ, `tests/classics.test.mjs` báo từ còn thiếu.
+- Từ nói sai chuẩn trong Ванька (ихний, вчерась) và giọng Đức của cụ Behrman (vill, bose) được chú giải kèm dạng chuẩn.
 
 ### 2026-12-24: Truyện vừa của Dostoevsky, Lỗ Tấn và 41 tác phẩm mới
 - **Thêm 41 tác phẩm, 55 bài đọc** (cột Kinh điển ở bảng Hiện trạng đếm số bài đọc). Truyện dài chia thành nhiều bài, tên có số phần: `孔乙己 (1)` tới `(4)`. Mã nối tiếp: Trung `c9` tới `c26`, Nga `c9` tới `c27`, Anh `c10` tới `c27`.

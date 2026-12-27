@@ -52,7 +52,7 @@
       {"id":"hsk4-5","name":"Cảm xúc và thái độ","items":["hz-激动","hz-感动","hz-失望","hz-羡慕","hz-得意","hz-伤心","hz-害羞","hz-兴奋","hz-烦恼","hz-耐心","hz-冷静","hz-后悔"],"grammar":["14"]},
       {"id":"hsk4-6","name":"Thay đổi và mô tả","items":["hz-发展","hz-变化","hz-改变","hz-增加","hz-减少","hz-提高","hz-降低","hz-影响","hz-普遍","hz-复杂","hz-简单","hz-相同"]},
       {"id":"hsk4-classics","name":"Tác phẩm kinh điển","readings":["c5","c6","c7","c8","c14","c15","c16"]},
-      {"id":"hsk4-luxun","name":"Lỗ Tấn: truyện ngắn, truyện vừa","readings":["c17","c18","c19","c20","c21","c22","c23","c24","c25","c26"]}
+      {"id":"hsk4-luxun","name":"Lỗ Tấn: truyện ngắn, truyện vừa","readings":["c17","c18","c27","c19","c20","c28","c21","c29","c22","c23","c24","c25","c26"]}
     ]}
   ]
 }
