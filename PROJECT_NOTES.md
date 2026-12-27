@@ -11,9 +11,11 @@
 
 | | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Kinh điển | Khác |
 |---|---|---|---|---|---|---|---|
-| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (8) | 507 | 15 chủ điểm, 90 câu | 9 | 10 | 30 | 214 bộ thủ, 54 âm pinyin, 494 câu ghép |
-| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (9) | 420 | 15 chủ điểm, 90 câu | 9 | 10 | 31 | 33 chữ cái, 3 thì, 356 câu ghép |
-| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (10) | 210 từ, 107 phrasal verb, 76 idiom | 20 chủ điểm, 216 câu | không có | 13 | 32 | 12 thì, đề Part 5, 377 câu ghép |
+| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (7), HSK 5 (8), HSK 6 (6) | 639 | 19 chủ điểm, 114 câu | 12 | 14 | 30 | 214 bộ thủ, 54 âm pinyin, 625 câu ghép |
+| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (8), C1 (8) | 492 | 18 chủ điểm, 108 câu | 11 | 13 | 31 | 33 chữ cái, 3 thì, 428 câu ghép |
+| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (9), C2 (8) | 270 từ, 107 phrasal verb, 88 idiom | 23 chủ điểm, 234 câu | không có | 15 | 32 | 12 thì, đề Part 5, 449 câu ghép |
+
+Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 
 ## Muốn làm gì thì mở file nào
 
@@ -27,6 +29,9 @@
 | Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
 | Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
 | Lịch ôn, số mục mỗi ngày, cỡ quiz | `src/config.js` | `CONFIG` |
+| Luyện nói: cách chấm, ngưỡng đạt | `src/languages/speaking.js`, `CONFIG.speaking` | `createSpeechCheck` |
+| Luyện nói: micro, lỗi quyền, mạng | `src/core/listen.js`, `src/ui/mic.js` | `listen`, `micPanel` |
+| Luyện nói: chữ đồng âm, số, viết tắt | `data/zh/sounds.json`, `numbers` và `contractions` trong `data/<mã>/language.json` | không phải sửa code |
 | Cách tính lộ trình | `src/languages/path.js` | `createPath` |
 | Màn hình lộ trình và trang bài học | `src/ui/languages/path.js` | `pathPages` |
 | Kế hoạch mỗi ngày | `src/core/plan.js` | `dailyPlan`, `planSteps` trong từng ngôn ngữ |
@@ -45,6 +50,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | `sessions.js` | `QuizSession`, `CardSession`, `WritingSession` |
 | `exam.js` | `selectExam`, `ExamSession` (đề có giờ) |
 | `store.js`, `schema.js` | `store.state`, `saveState`, `exportState`, `importState`; `serialize`, `deserialize` đổi sang dạng rút gọn để lưu |
+| `listen.js` | `canListen()`, `listen(locale, { onPartial })` trả về `{ status, texts }`, `finishListening`, `cancelListening`: nhận giọng nói bằng Web Speech API |
 | `backup.js`, `offline.js`, `i18n.js`, `loader.js`, `speech.js`, `util.js` | sao lưu, cài app, `t()`, tải JSON, giọng đọc, hàm nhỏ |
 
 ### `src/languages/`: biến dữ liệu thành mục học và câu hỏi
@@ -53,13 +59,14 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | `zh.js`, `ru.js`, `en.js` | `createChinese`, `createRussian`, `createEnglish`: tải dữ liệu, tạo `items`, `question()`, `planSteps(count)`, `path` |
 | `path.js` | `createPath(file, content)`, xem mục Lộ trình |
 | `vocabulary.js`, `sentences.js`, `grammar.js`, `dialogues.js`, `readings.js` | `createVocabulary`, `createSentences`, `blankItems` và `askBlank`, `createDialogues`, `createReadings`: dùng chung cho mọi ngôn ngữ |
+| `speaking.js` | `createSpeaking(vocabulary)`, `speechFor(wordIds)`, `createSpeechCheck(meta, sounds)`: so lời nói với câu mẫu từng từ |
 | `practice.js` | `grammarFor(path, topics, wordItems)`: câu ngữ pháp kèm trong kế hoạch |
 | `describe.js` | `describe(item)` trả về `{ title, detail }`, `sectionOf` |
 | `shared.js` | `choice`, `distractors`, `parseExample`, và mô tả dạng dữ liệu của câu hỏi |
 
 ### `src/ui/`: màn hình
 - `app.js`: `createApp`, định tuyến và bắt sự kiện bấm (`data-act`, `data-go`, `data-say`).
-- `components.js`: mảnh giao diện (`button`, `row`, `chipRow`, `header`, `page`...). `launch.js`: `startQuiz`, `startCards`, `startWriting`.
+- `components.js`: mảnh giao diện (`button`, `row`, `chipRow`, `header`, `page`...). `launch.js`: `startQuiz`, `startCards`, `startWriting`, `startSpeaking`. `mic.js`: `micPanel`, `turnOnMic`, `turnOffMic`.
 - `ui-state.js`: trạng thái không lưu. `enterLesson`, `leaveLesson`, `backOf(lang)` giúp nút quay lại trở về đúng bài học.
 - `languages/{zh,ru,en}.js`: trang từng ngôn ngữ, mảng `SECTIONS` là thứ tự tab. Trang dùng chung: `path`, `vocabulary`, `grammar`, `practice`, `dialogue`, `reading`, `classics`.
 - `screens/`: `home`, `plan`, `quiz-setup`, `quiz-run`, `cards`, `writing`, `exam`, `mistakes`, `stats`.
@@ -97,7 +104,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
 | Tác phẩm kinh điển | như bài đọc, thêm `author, year, about, isRetold?` và `glossary` riêng; `\n` trong `text` là xuống dòng thơ | bài `c0`, `c1`...; câu hỏi `zc`, `rc`, `ec` + `<số>-<số>` |
 
-Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết tay.
+Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không vào lịch ôn chung), `w` + mã là bài viết tay.
 
 ## Quy tắc không được phá
 
@@ -115,6 +122,26 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-27: HSK 5, HSK 6, Nga C1, Anh C2 và luyện nói
+- **Mức mới:** `hsk5`, `hsk6`, Nga `c1`, Anh `c2`. Thêm 132 từ Trung, 72 từ Nga, 60 từ và 12 idiom Anh; ngữ pháp Trung `15` tới `18`, Nga `15` tới `17`, Anh `20` tới `22`; bài đọc Trung `10` tới `13`, Nga `10` tới `12`, Anh `13`, `14`; hội thoại Trung `9` tới `11`, Nga `9`, `10`.
+- **Chia lại tác phẩm** (mã tác phẩm giữ nguyên, chỉ đổi bài học chứa nó):
+
+| Bài học | Tác phẩm |
+|---|---|
+| `hsk4-classics` | 落花生, 背影, 一件小事 |
+| `hsk5-classics`, `hsk5-luxun` | 匆匆, 再别康桥, 荷塘月色; 故乡, 孔乙己 |
+| `hsk6-classics` | 论语, 狂人日记, 阿Q正传, 祝福 |
+| Nga `b2-classics`, `b2-chekhov` | Парус, Русский язык, Смерть чиновника; Ванька, Хамелеон |
+| Nga `c1-classics`, `c1-dostoevsky` | Анна Каренина, Шинель; toàn bộ Dostoevsky |
+| Anh `c1-classics` | Gettysburg Address, The Tell-Tale Heart, Sonnet 18 |
+| Anh `c2-classics`, `c2-novels` | A Tale of Two Cities, Walden, Hamlet; Gatsby, Jane Eyre, Frankenstein, Moby-Dick |
+
+- Các bài `hsk4-luxun`, `b2-dostoevsky`, `b2-chekhov-gogol`, `c1-novels` nhắc ở các mục cũ bên dưới không còn nữa.
+- **Luyện nói:** đọc câu ví dụ vào micro, app tô từ sai hoặc sót. Có ở trang bài học, trang từ vựng, tab Thực hành (tiếng Anh là Luyện đề), quiz dạng Nói, một bước trong kế hoạch, và trả lời hội thoại bằng giọng nói. Khi đã quen (qua ô 1) thì giấu câu mẫu.
+- **Giới hạn:** nhận giọng nói là dịch vụ của trình duyệt, cần micro và thường cần mạng; trình duyệt không có thì app báo. Chỉ chấm từ nghe được, không chấm thanh điệu hay trọng âm. Mới thử bằng bộ nhận giọng nói giả lập, **chưa thử bằng giọng người thật**.
+- `data/zh/sounds.json` (chữ đồng âm) tạo bằng `pypinyin`. Khi thêm từ mới mà câu đọc đúng vẫn bị báo sai vì chữ đồng âm thì thêm vào đây.
+- **Test mới:** `tests/speaking.test.mjs`.
 
 ### 2026-12-27: Ba truyện ngắn trọn vẹn
 - **Toàn văn thay cho trích đoạn**, vẫn là 69 tác phẩm nhưng thành 93 bài đọc:
@@ -174,5 +201,6 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `w` + mã là bài viết 
 
 ## Việc còn lại
 - Chưa thử trên điện thoại thật: viết bằng ngón tay, giọng đọc Trung và Nga.
-- Tiếng Anh chưa có hội thoại. Mức C1 mới có 4 bài.
-- Ý tưởng chưa làm: luyện nói (ghi âm rồi nghe lại), tự thêm từ của riêng mình.
+- Tiếng Anh chưa có hội thoại.
+- Luyện nói chưa thử với giọng người thật trên điện thoại.
+- Ý tưởng chưa làm: ghi âm rồi nghe lại, tự thêm từ của riêng mình.

@@ -40,8 +40,17 @@
       {"id":"c1-6","name":"Xã hội và tranh luận","items":["eb-equality","eb-justice","eb-liberty","eb-dignity","eb-prejudice","eb-controversy","eb-assert","eb-refute","eb-concede","eb-perspective","eb-profound","eb-legacy"],"grammar":["18"]},
       {"id":"c1-7","name":"Khung cảnh và không khí","items":["eb-bleak","eb-desolate","eb-serene","eb-radiant","eb-eerie","eb-barren","eb-lush","eb-immense","eb-fleeting","eb-relentless","eb-gloomy","eb-faint"]},
       {"id":"c1-8","name":"Suy nghĩ và hành động","items":["eb-contemplate","eb-linger","eb-wander","eb-conceal","eb-reveal","eb-yearn","eb-despise","eb-cherish","eb-endure","eb-provoke","eb-shatter","eb-strive"],"grammar":["19"]},
-      {"id":"c1-classics","name":"Tác phẩm kinh điển","readings":["c7","c8","c9","c25","c26","c27"]},
-      {"id":"c1-novels","name":"Tiểu thuyết kinh điển","readings":["c20","c21","c22","c23","c24"]}
+      {"id":"c1-classics","name":"Tác phẩm kinh điển","readings":["c8","c9","c27"]}
+    ]},
+    {"id":"c2","name":"C2","summary":"Sắc thái tinh tế, văn chương, lập luận sắc bén","lessons":[
+      {"id":"c2-1","name":"Lập luận sắc bén","items":["eb-fallacy","eb-tenuous","eb-cogent","eb-spurious","eb-corroborate","eb-exacerbate","eb-elucidate","eb-conflate","eb-contentious","eb-unequivocal","eb-caveat","eb-paradigm"],"grammar":["20"],"readings":["13"]},
+      {"id":"c2-2","name":"Quyền lực và xã hội","items":["eb-hegemony","eb-disenfranchised","eb-complicit","eb-impunity","eb-insidious","eb-egregious","eb-coerce","eb-appease","eb-upheaval","eb-entrenched","eb-rhetoric","eb-scapegoat"],"grammar":["21"]},
+      {"id":"c2-3","name":"Tính cách và thái độ","items":["eb-magnanimous","eb-obstinate","eb-fastidious","eb-taciturn","eb-gregarious","eb-sanctimonious","eb-aloof","eb-nonchalant","eb-capricious","eb-stoic","eb-gullible","eb-astute"],"grammar":["22"]},
+      {"id":"c2-4","name":"Ngôn từ văn chương","items":["eb-ephemeral","eb-poignant","eb-evocative","eb-sombre","eb-labyrinthine","eb-ominous","eb-ineffable","eb-wistful","eb-harrowing","eb-juxtapose","eb-allude","eb-nuance"],"readings":["14"]},
+      {"id":"c2-5","name":"Thay đổi và mức độ","items":["eb-burgeoning","eb-dwindle","eb-proliferate","eb-abate","eb-curtail","eb-supplant","eb-ubiquitous","eb-paucity","eb-myriad","eb-minuscule","eb-inexorable","eb-precipitate"]},
+      {"id":"c2-6","name":"Nói năng tinh tế","items":["ei-the-elephant-in-the-room","ei-split-hairs","ei-move-the-goalposts","ei-play-devils-advocate","ei-a-double-edged-sword","ei-cut-to-the-chase","ei-read-between-the-lines","ei-a-foregone-conclusion","ei-open-a-can-of-worms","ei-in-a-nutshell","ei-a-storm-in-a-teacup","ei-keep-someone-at-arms-length"]},
+      {"id":"c2-classics","name":"Dickens, Thoreau, Shakespeare","readings":["c7","c25","c26"]},
+      {"id":"c2-novels","name":"Tiểu thuyết kinh điển","readings":["c20","c21","c22","c23","c24"]}
     ]}
   ]
 }

@@ -109,6 +109,20 @@
     ["equality","justice","liberty","dignity"],
     ["prejudice","controversy"],
     ["assert","refute","concede"],
-    ["perspective","legacy"]
+    ["perspective","legacy"],
+    ["exacerbate","abate","curtail"],
+    ["corroborate","elucidate","conflate"],
+    ["tenuous","spurious","cogent"],
+    ["taciturn","aloof","gregarious"],
+    ["obstinate","fastidious","capricious"],
+    ["nonchalant","stoic"],
+    ["dwindle","proliferate"],
+    ["ubiquitous","myriad","paucity"],
+    ["poignant","wistful","sombre","harrowing"],
+    ["ephemeral","ineffable"],
+    ["coerce","appease"],
+    ["insidious","egregious"],
+    ["open a can of worms","the elephant in the room"],
+    ["split hairs","cut to the chase"]
   ]
 }

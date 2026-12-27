@@ -43,7 +43,7 @@ test('kế hoạch lấy mục mới từ mức bắt đầu, đổi mức thì 
 test('học hết mức này thì sang mức sau, học hết mức cao nhất thì quay về mức thấp', () => {
   const { path } = getLanguage('en');
   const learn = id => path.levels.find(level => level.id === id).ids.forEach(item => recordAnswer(item, true, true));
-  for (const [level, next] of [['b1', 'b2'], ['b2', 'c1'], ['c1', 'a2']]) {
+  for (const [level, next] of [['b1', 'b2'], ['b2', 'c1'], ['c1', 'c2'], ['c2', 'a2']]) {
     learn(level);
     assert.equal(path.currentLesson().level.id, next);
     assert.deepEqual(levelsOf(planIds('en')), [next]);

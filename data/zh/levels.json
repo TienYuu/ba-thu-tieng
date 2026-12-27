@@ -44,15 +44,32 @@
       {"id":"hsk3-10","name":"Bộ thủ ít gặp","groups":["radical-rare"]},
       {"id":"hsk3-classics","name":"Tác phẩm kinh điển","readings":["c3","c4","c11","c12","c13"]}
     ]},
-    {"id":"hsk4","name":"HSK 4","summary":"Bàn luận, từ nối phức tạp, đọc văn học","lessons":[
+    {"id":"hsk4","name":"HSK 4","summary":"Bàn luận, từ nối phức tạp, tản văn ngắn","lessons":[
       {"id":"hsk4-1","name":"Tính cách và quan hệ","items":["hz-性格","hz-幽默","hz-诚实","hz-骄傲","hz-礼貌","hz-友谊","hz-尊重","hz-友好","hz-批评","hz-表扬","hz-道歉","hz-原谅","hz-误会","hz-鼓励"]},
-      {"id":"hsk4-2","name":"Công việc và mục tiêu","items":["hz-经验","hz-能力","hz-计划","hz-目的","hz-竞争","hz-压力","hz-成功","hz-失败","hz-坚持","hz-放弃","hz-积极","hz-工资","hz-招聘","hz-责任"],"grammar":["13"]},
+      {"id":"hsk4-2","name":"Công việc và mục tiêu","items":["hz-经验","hz-能力","hz-计划","hz-目的","hz-竞争","hz-压力","hz-成功","hz-失败","hz-坚持","hz-放弃","hz-积极","hz-工资","hz-招聘","hz-责任"],"grammar":["13"],"dialogues":["9"]},
       {"id":"hsk4-3","name":"Xã hội và văn hóa","items":["hz-社会","hz-交通","hz-污染","hz-保护","hz-生活","hz-艺术","hz-小说","hz-作者","hz-阅读","hz-翻译","hz-丰富","hz-值得","hz-回忆","hz-浪漫"]},
       {"id":"hsk4-4","name":"Từ nối và phó từ","items":["hz-尽管","hz-即使","hz-既然","hz-无论","hz-甚至","hz-否则","hz-因此","hz-于是","hz-竟然","hz-难道","hz-到底","hz-至少","hz-往往","hz-仍然"],"grammar":["12"]},
       {"id":"hsk4-5","name":"Cảm xúc và thái độ","items":["hz-激动","hz-感动","hz-失望","hz-羡慕","hz-得意","hz-伤心","hz-害羞","hz-兴奋","hz-烦恼","hz-耐心","hz-冷静","hz-后悔"],"grammar":["14"]},
       {"id":"hsk4-6","name":"Thay đổi và mô tả","items":["hz-发展","hz-变化","hz-改变","hz-增加","hz-减少","hz-提高","hz-降低","hz-影响","hz-普遍","hz-复杂","hz-简单","hz-相同"]},
-      {"id":"hsk4-classics","name":"Tác phẩm kinh điển","readings":["c5","c6","c7","c8","c14","c15","c16"]},
-      {"id":"hsk4-luxun","name":"Lỗ Tấn: truyện ngắn, truyện vừa","readings":["c17","c18","c27","c19","c20","c28","c21","c29","c22","c23","c24","c25","c26"]}
+      {"id":"hsk4-classics","name":"Tác phẩm kinh điển","readings":["c14","c7","c17","c18"]}
+    ]},
+    {"id":"hsk5","name":"HSK 5","summary":"Công việc, xã hội, lập luận, đọc truyện trọn vẹn","lessons":[
+      {"id":"hsk5-1","name":"Công việc và kinh tế","items":["hz-投资","hz-贷款","hz-利润","hz-合同","hz-谈判","hz-行业","hz-风险","hz-损失","hz-资金","hz-承担","hz-辞职","hz-业务"],"grammar":["15"],"readings":["10"],"dialogues":["10"]},
+      {"id":"hsk5-2","name":"Xã hội và truyền thông","items":["hz-媒体","hz-宣传","hz-采访","hz-报道","hz-现象","hz-矛盾","hz-权利","hz-义务","hz-平等","hz-秩序","hz-形势","hz-网络"],"grammar":["16"]},
+      {"id":"hsk5-3","name":"Suy nghĩ và lập luận","items":["hz-观点","hz-分析","hz-强调","hz-承认","hz-否认","hz-逻辑","hz-证据","hz-结论","hz-假设","hz-概括","hz-主观","hz-客观"]},
+      {"id":"hsk5-4","name":"Tính cách và cảm xúc","items":["hz-谦虚","hz-善良","hz-大方","hz-犹豫","hz-沉默","hz-委屈","hz-遗憾","hz-佩服","hz-珍惜","hz-自豪","hz-灰心","hz-坦率"]},
+      {"id":"hsk5-5","name":"Đời sống và văn hóa","items":["hz-装修","hz-维修","hz-消费","hz-节省","hz-时尚","hz-营养","hz-失眠","hz-享受","hz-传统","hz-悠久","hz-命运","hz-欣赏"],"readings":["11"]},
+      {"id":"hsk5-6","name":"Từ nối trong văn viết","items":["hz-从而","hz-何况","hz-假如","hz-总之","hz-此外","hz-与其","hz-宁可","hz-哪怕","hz-反而","hz-的确","hz-毕竟","hz-尽量"]},
+      {"id":"hsk5-classics","name":"Tản văn và thơ hiện đại","readings":["c6","c16","c15"]},
+      {"id":"hsk5-luxun","name":"Lỗ Tấn: Cố hương, Khổng Ất Kỷ","readings":["c8","c27","c19","c20","c28","c21","c29","c22"]}
+    ]},
+    {"id":"hsk6","name":"HSK 6","summary":"Văn nghị luận, thành ngữ, văn chương","lessons":[
+      {"id":"hsk6-1","name":"Quản trị và chính sách","items":["hz-策略","hz-协议","hz-垄断","hz-效益","hz-福利","hz-盈利","hz-预算","hz-委托","hz-筹备","hz-机构","hz-履行","hz-保障"],"grammar":["17"],"dialogues":["11"]},
+      {"id":"hsk6-2","name":"Tư duy và nhận thức","items":["hz-意识","hz-信念","hz-内涵","hz-境界","hz-启示","hz-反思","hz-觉悟","hz-偏见","hz-立场","hz-思维","hz-执着","hz-尊严"],"grammar":["18"],"readings":["12"]},
+      {"id":"hsk6-3","name":"Xã hội và tranh luận","items":["hz-舆论","hz-争议","hz-呼吁","hz-倡导","hz-歧视","hz-封建","hz-愚昧","hz-麻木","hz-腐败","hz-剥削","hz-维护","hz-遏制"]},
+      {"id":"hsk6-4","name":"Văn chương và không khí","items":["hz-描绘","hz-朴素","hz-深奥","hz-凄凉","hz-荒凉","hz-悬念","hz-隐约","hz-典型","hz-孤独","hz-沮丧","hz-从容","hz-敏锐"],"readings":["13"]},
+      {"id":"hsk6-5","name":"Thành ngữ","items":["hz-半途而废","hz-精益求精","hz-众所周知","hz-不言而喻","hz-理所当然","hz-迫不及待","hz-实事求是","hz-全力以赴","hz-见多识广","hz-得不偿失","hz-供不应求","hz-恰到好处"]},
+      {"id":"hsk6-classics","name":"Luận ngữ và Lỗ Tấn","readings":["c5","c23","c24","c25","c26"]}
     ]}
   ]
 }
