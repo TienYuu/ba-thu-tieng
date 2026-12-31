@@ -2,6 +2,7 @@ import { CONFIG } from '../../config.js';
 import { allLanguages, findItems, getLanguage } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
 import { canListen } from '../../core/listen.js';
+import { enabledLanguages } from '../../core/plan.js';
 import { isSeen, isWeak, weakItems } from '../../core/progress.js';
 import { MODES } from '../../core/sessions.js';
 import { ALL_LANGUAGES, store } from '../../core/store.js';
@@ -19,9 +20,10 @@ const languageName = id => (id === ALL_LANGUAGES ? t('quiz.allLanguages') : getL
 
 const matching = (lang, { level, group, mode, source }) => findItems({ ...FILTERS[mode], lang, level: level ?? undefined, group: group ?? undefined }).filter(SOURCES[source]);
 
-/** Trộn đều các ngôn ngữ: lần lượt lấy mỗi bên một câu cho tới khi đủ. */
+/** Trộn đều các ngôn ngữ đang học: lần lượt lấy mỗi bên một câu cho tới khi đủ. */
 function mixLanguages(setup) {
-  const pools = allLanguages().map(({ meta }) => shuffle(matching(meta.id, setup)));
+  const chosen = enabledLanguages();
+  const pools = (chosen.length ? chosen : allLanguages()).map(({ meta }) => shuffle(matching(meta.id, setup)));
   const ids = [];
   while (ids.length < setup.size && pools.some(pool => pool.length)) {
     for (const pool of pools) if (pool.length && ids.length < setup.size) ids.push(pool.pop());

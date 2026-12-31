@@ -6,6 +6,7 @@ const byKind = {
   radical: data => ({ title: `${data.char} ${data.pinyin}`, detail: data.meaning }),
   pinyin: data => ({ title: `${data.char} ${data.pinyin}`, detail: data.meaning }),
   letter: data => ({ title: `${data.upper} ${data.lower}`, detail: data.sound }),
+  sound: data => ({ title: data.spelling, detail: data.sound }),
   verb: ({ verb, tense }) => ({ title: verb.infinitive, detail: tense.name }),
   tenseUse: data => ({ title: data.name, detail: data.vietnamese }),
   blank: data => ({ title: fillBlank(data.sentence, data.answer), detail: data.translation ?? data.explanation }),

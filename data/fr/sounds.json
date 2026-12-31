@@ -1,0 +1,32 @@
+{
+  "groups": ["Nguyên âm","Nguyên âm mũi","Phụ âm","Chữ câm và nối âm"],
+  "sounds": [
+    {"id":"fs-0","group":0,"spelling":"ou","sound":"u, môi tròn như \"thu\"","ipa":"u","example":"vous","meaning":"bạn, quý vị","near":["vu","veau"]},
+    {"id":"fs-1","group":0,"spelling":"u","sound":"lưỡi đặt như i, môi tròn như u","ipa":"y","example":"tu","meaning":"bạn (thân mật)","near":["tout","thé"],"note":"Tiếng Việt có âm gần giống trong \"tuy\". Đọc i rồi chu môi lại, giữ nguyên lưỡi."},
+    {"id":"fs-2","group":0,"spelling":"é","sound":"ê","ipa":"e","example":"thé","meaning":"trà","near":["tu","tôt"]},
+    {"id":"fs-3","group":0,"spelling":"è, ê, ai","sound":"e mở, như \"xe\"","ipa":"ɛ","example":"mère","meaning":"mẹ","near":["mur","mort"]},
+    {"id":"fs-4","group":0,"spelling":"eu, œu","sound":"ơ, môi tròn lại","ipa":"ø hoặc œ","example":"deux","meaning":"hai","near":["doux","dos"],"note":"Đứng trước phụ âm được đọc thì miệng mở hơn: sœur."},
+    {"id":"fs-5","group":0,"spelling":"oi","sound":"oa","ipa":"wa","example":"moi","meaning":"tôi","near":["mou","mieux"]},
+    {"id":"fs-6","group":0,"spelling":"au, eau","sound":"ô","ipa":"o","example":"beau","meaning":"đẹp","near":["bas","boue"]},
+    {"id":"fs-7","group":0,"spelling":"e không dấu","sound":"ơ rất nhẹ","ipa":"ə","example":"le","meaning":"mạo từ giống đực","near":["les","la"],"note":"Ở cuối từ dài thì câm: table đọc như \"tabl\"."},
+    {"id":"fs-8","group":1,"spelling":"an, en","sound":"a sâu, hơi thoát ra mũi","ipa":"ɑ̃","example":"vent","meaning":"gió","near":["vin","vont"],"note":"Không khép miệng thành n hay ng ở cuối."},
+    {"id":"fs-9","group":1,"spelling":"on","sound":"ô, hơi thoát ra mũi","ipa":"ɔ̃","example":"bon","meaning":"ngon, tốt","near":["bain","banc"]},
+    {"id":"fs-10","group":1,"spelling":"in, ain, ein","sound":"e mở, hơi thoát ra mũi","ipa":"ɛ̃","example":"vin","meaning":"rượu vang","near":["vent","vont"]},
+    {"id":"fs-11","group":1,"spelling":"un","sound":"ơ mở, hơi thoát ra mũi","ipa":"œ̃","example":"brun","meaning":"màu nâu","near":["bleu","brune"],"note":"Nhiều người Pháp ngày nay đọc giống hệt in."},
+    {"id":"fs-12","group":2,"spelling":"r","sound":"rung nhẹ ở cuống họng, gần \"gh\"","ipa":"ʁ","example":"rue","meaning":"con phố","near":["lu","vue"],"note":"Đầu lưỡi nằm yên, không rung lưỡi như tiếng Nga."},
+    {"id":"fs-13","group":2,"spelling":"j, ge, gi","sound":"âm s cong lưỡi nhưng có rung","ipa":"ʒ","example":"joue","meaning":"cái má","near":["chou","sous"],"note":"Đặt miệng như ch tiếng Pháp rồi làm rung cổ họng."},
+    {"id":"fs-14","group":2,"spelling":"ch","sound":"s cong lưỡi, môi chu","ipa":"ʃ","example":"chat","meaning":"con mèo","near":["ça","gars"],"note":"Không đọc như ch tiếng Việt."},
+    {"id":"fs-15","group":2,"spelling":"gn","sound":"nh","ipa":"ɲ","example":"montagne","meaning":"núi","near":["montage","montant"]},
+    {"id":"fs-16","group":2,"spelling":"ç, ce, ci","sound":"x","ipa":"s","example":"ça","meaning":"cái đó","near":["chat","va"],"note":"c đứng trước e, i, y đọc là x. Trước a, o, u phải thêm đuôi thành ç."},
+    {"id":"fs-17","group":2,"spelling":"qu, ca, co","sound":"c, không bật hơi","ipa":"k","example":"quand","meaning":"khi nào","near":["gant","chant"]},
+    {"id":"fs-18","group":2,"spelling":"s giữa hai nguyên âm","sound":"d miền Bắc, như \"da\"","ipa":"z","example":"poison","meaning":"chất độc","near":["poisson","saison"],"note":"Hai chữ s thì đọc là x: poisson là con cá."},
+    {"id":"fs-19","group":2,"spelling":"ill","sound":"i rồi lướt i thật nhanh","ipa":"ij","example":"fille","meaning":"con gái","near":["fil","vie"],"note":"Ngoại lệ đọc là l: ville, mille, tranquille."},
+    {"id":"fs-20","group":2,"spelling":"oin","sound":"oe, hơi thoát ra mũi","ipa":"wɛ̃","example":"loin","meaning":"xa","near":["loi","long"]},
+    {"id":"fs-21","group":3,"spelling":"h","sound":"không đọc","ipa":"câm","example":"homme","meaning":"người đàn ông","near":["pomme","gomme"],"note":"Vì h câm nên nói l’homme, một liền hơi."},
+    {"id":"fs-22","group":3,"spelling":"-t, -d, -s, -x ở cuối","sound":"thường câm","ipa":"câm","example":"petit","meaning":"nhỏ","near":["petite","partie"],"note":"Thêm e phía sau thì phụ âm được đọc: petite."},
+    {"id":"fs-23","group":3,"spelling":"-er ở cuối động từ","sound":"ê, bỏ r","ipa":"e","example":"parler","meaning":"nói","near":["parlons","parleur"]},
+    {"id":"fs-24","group":3,"spelling":"-ent của động từ","sound":"câm cả ba chữ","ipa":"câm","example":"ils parlent","meaning":"họ nói","near":["ils parlaient","ils parleront"],"note":"Vì vậy il parle và ils parlent nghe giống nhau."},
+    {"id":"fs-25","group":3,"spelling":"les, des, un + nguyên âm","sound":"nối phụ âm cuối sang từ sau","ipa":"z hoặc n","example":"les amis","meaning":"những người bạn","near":["la mie","des amis"],"note":"les amis đọc \"lê-da-mi\", un ami nối n thành \"na-mi\"."},
+    {"id":"fs-26","group":3,"spelling":"l’, j’, d’, n’","sound":"bỏ e hoặc a, đọc liền từ sau","example":"l’école","meaning":"trường học","near":["les écoles","des écoles"],"note":"Chỉ bỏ khi từ sau bắt đầu bằng nguyên âm hoặc h câm."}
+  ]
+}

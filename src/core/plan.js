@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { allLanguages, findItems, getItem } from './catalog.js';
+import { allLanguages, findItems, getItem, getLanguage } from './catalog.js';
 import { t } from './i18n.js';
 import { canListen } from './listen.js';
 import { dueItems, isDue, isSeen, unseen } from './progress.js';
@@ -10,8 +10,10 @@ import { sample, today } from './util.js';
 export const SKILL_PARTS = ['write', 'listen', 'speak'];
 
 export const level = () => CONFIG.plan.levels.find(entry => entry.id === store.state.settings.level);
-export const isEnabled = part => !store.state.settings.disabled.includes(part);
-const enabledLanguages = () => allLanguages().filter(language => isEnabled(language.meta.id));
+/** Ngôn ngữ có meta.isOptional chỉ vào kế hoạch khi người học tự bật, các phần khác bật sẵn. */
+const isOptional = part => Boolean(getLanguage(part)?.meta.isOptional);
+export const isEnabled = part => (isOptional(part) ? store.state.settings.added.includes(part) : !store.state.settings.disabled.includes(part));
+export const enabledLanguages = () => allLanguages().filter(language => isEnabled(language.meta.id));
 const isStepDone = key => store.state.day.date === today() && store.state.day.done.includes(key);
 
 export function completeStep(key) {
@@ -35,7 +37,8 @@ export function setStartLevel(lang, id) {
 }
 export function togglePart(part) {
   const { settings } = store.state;
-  settings.disabled = isEnabled(part) ? [...settings.disabled, part] : settings.disabled.filter(entry => entry !== part);
+  const key = isOptional(part) ? 'added' : 'disabled';
+  settings[key] = settings[key].includes(part) ? settings[key].filter(entry => entry !== part) : [...settings[key], part];
   saveState();
 }
 

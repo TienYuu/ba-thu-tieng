@@ -1,0 +1,35 @@
+{
+  "levels": [
+    {"id":"a0","name":"Nhập môn","summary":"Phát âm, chào hỏi, giống của danh từ","lessons":[
+      {"id":"a0-1","name":"Phát âm: nguyên âm","items":["fs-0","fs-1","fs-2","fs-3","fs-4","fs-5","fs-6","fs-7"]},
+      {"id":"a0-2","name":"Phát âm: nguyên âm mũi","items":["fs-8","fs-9","fs-10","fs-11"]},
+      {"id":"a0-3","name":"Phát âm: phụ âm","items":["fs-12","fs-13","fs-14","fs-15","fs-16","fs-17","fs-18","fs-19","fs-20"]},
+      {"id":"a0-4","name":"Phát âm: chữ câm và nối âm","items":["fs-21","fs-22","fs-23","fs-24","fs-25","fs-26"]},
+      {"id":"a0-5","name":"Chào hỏi","items":["fw-bonjour","fw-salut","fw-bonsoir","fw-au-revoir","fw-à-demain","fw-merci","fw-de-rien","fw-s-il-vous-plaît","fw-pardon","fw-excusez-moi","fw-oui","fw-non","fw-d-accord","fw-ça-va","fw-enchanté","fw-bienvenue"],"dialogues":["0"]},
+      {"id":"a0-6","name":"Người và gia đình","items":["fw-un-homme","fw-une-femme","fw-un-enfant","fw-la-famille","fw-le-père","fw-la-mère","fw-le-frère","fw-la-sœur","fw-le-fils","fw-la-fille","fw-un-ami","fw-une-amie","fw-un-médecin","fw-le-professeur","fw-un-étudiant","fw-le-nom"],"readings":["0"]},
+      {"id":"a0-7","name":"Số đếm và lớp học","items":["fw-deux","fw-trois","fw-quatre","fw-cinq","fw-six","fw-sept","fw-huit","fw-neuf","fw-dix","fw-le-livre","fw-le-cahier","fw-le-stylo","fw-la-table","fw-la-chaise","fw-une-école","fw-la-classe"],"grammar":["0"]}
+    ]},
+    {"id":"a1","name":"A1","summary":"Giới thiệu bản thân, việc hằng ngày, thì hiện tại","lessons":[
+      {"id":"a1-1","name":"Động từ hằng ngày","items":["fw-être","fw-avoir","fw-aller","fw-faire","fw-parler","fw-manger","fw-boire","fw-habiter","fw-travailler","fw-aimer","fw-regarder","fw-écouter"],"tenses":["present"],"grammar":["1"]},
+      {"id":"a1-2","name":"Ăn uống","items":["fw-le-pain","fw-le-fromage","fw-la-viande","fw-le-poisson","fw-le-riz","fw-un-légume","fw-un-fruit","fw-une-pomme","fw-un-œuf","fw-l-eau","fw-le-café","fw-le-thé"],"grammar":["2"],"dialogues":["1"]},
+      {"id":"a1-3","name":"Thời gian","items":["fw-aujourd-hui","fw-demain","fw-hier","fw-maintenant","fw-le-matin","fw-le-soir","fw-la-nuit","fw-le-jour","fw-la-semaine","fw-le-mois","fw-une-heure","fw-toujours"],"readings":["1"]},
+      {"id":"a1-4","name":"Nhà cửa","items":["fw-la-maison","fw-un-appartement","fw-la-chambre","fw-la-cuisine","fw-la-salle-de-bains","fw-la-porte","fw-la-fenêtre","fw-le-lit","fw-la-clé","fw-le-jardin","fw-le-téléphone","fw-un-ordinateur"],"readings":["2"]},
+      {"id":"a1-5","name":"Thành phố","items":["fw-la-ville","fw-la-rue","fw-la-gare","fw-le-train","fw-le-bus","fw-la-voiture","fw-le-vélo","fw-un-hôtel","fw-un-magasin","fw-le-marché","fw-la-banque","fw-un-hôpital"],"grammar":["3"],"dialogues":["2"]},
+      {"id":"a1-6","name":"Tính từ thường gặp","items":["fw-grand","fw-petit","fw-bon","fw-mauvais","fw-beau","fw-nouveau","fw-vieux","fw-jeune","fw-chaud","fw-froid","fw-facile","fw-difficile"],"grammar":["4"]},
+      {"id":"a1-7","name":"Quần áo và màu sắc","items":["fw-la-robe","fw-la-chemise","fw-le-pantalon","fw-la-chaussure","fw-le-manteau","fw-le-sac","fw-rouge","fw-bleu","fw-vert","fw-blanc","fw-noir","fw-jaune"]},
+      {"id":"a1-8","name":"Muốn, có thể, từ nối","items":["fw-vouloir","fw-pouvoir","fw-prendre","fw-venir","fw-voir","fw-acheter","fw-lire","fw-écrire","fw-dormir","fw-et","fw-mais","fw-avec"],"tenses":["futurproche"]},
+      {"id":"a1-classics","name":"Ngụ ngôn dễ đọc","readings":["c0"]}
+    ]},
+    {"id":"a2","name":"A2","summary":"Kể chuyện đã qua, đi lại, mua sắm, sức khỏe","lessons":[
+      {"id":"a2-1","name":"Du lịch","items":["fw-le-voyage","fw-un-avion","fw-un-aéroport","fw-la-valise","fw-le-billet","fw-le-passeport","fw-la-plage","fw-la-montagne","fw-la-mer","fw-les-vacances","fw-réserver","fw-partir"],"tenses":["passecompose"],"grammar":["5"],"readings":["3"]},
+      {"id":"a2-2","name":"Sức khỏe","items":["fw-la-tête","fw-le-ventre","fw-la-main","fw-le-dos","fw-la-fièvre","fw-le-médicament","fw-la-pharmacie","fw-malade","fw-fatigué","fw-avoir-mal","fw-se-reposer","fw-guérir"],"dialogues":["3"]},
+      {"id":"a2-3","name":"Công việc và học tập","items":["fw-le-travail","fw-le-bureau","fw-un-collègue","fw-la-réunion","fw-le-patron","fw-un-examen","fw-la-leçon","fw-apprendre","fw-comprendre","fw-réussir","fw-oublier","fw-finir"]},
+      {"id":"a2-4","name":"Mua sắm","items":["fw-le-prix","fw-un-euro","fw-la-caisse","fw-la-taille","fw-cher","fw-gratuit","fw-payer","fw-coûter","fw-essayer","fw-vendre","fw-le-client","fw-la-boulangerie"],"grammar":["6"],"dialogues":["4"]},
+      {"id":"a2-5","name":"Thời tiết và thiên nhiên","items":["fw-le-soleil","fw-la-pluie","fw-le-vent","fw-la-neige","fw-un-arbre","fw-la-fleur","fw-un-animal","fw-le-chien","fw-le-chat","fw-le-printemps","fw-un-été","fw-un-hiver"]},
+      {"id":"a2-6","name":"Cảm xúc và tính cách","items":["fw-heureux","fw-triste","fw-content","fw-gentil","fw-inquiet","fw-en-colère","fw-drôle","fw-timide","fw-la-peur","fw-espérer","fw-rire","fw-pleurer"]},
+      {"id":"a2-7","name":"Kể chuyện","items":["fw-d-abord","fw-ensuite","fw-enfin","fw-soudain","fw-pendant","fw-depuis","fw-déjà","fw-souvent","fw-parfois","fw-jamais","fw-parce-que","fw-quand"],"tenses":["imparfait"],"readings":["4"]},
+      {"id":"a2-8","name":"Nhà hàng và ngày lễ","items":["fw-le-restaurant","fw-la-carte","fw-le-serveur","fw-une-entrée","fw-le-dessert","fw-l-addition","fw-un-anniversaire","fw-le-cadeau","fw-la-fête","fw-inviter","fw-offrir","fw-délicieux"],"grammar":["7"]},
+      {"id":"a2-classics","name":"Hugo và La Fontaine","readings":["c1","c2"]}
+    ]}
+  ]
+}

@@ -11,7 +11,7 @@
     "title": "Học hôm nay", "adjust": "Điều chỉnh", "start": "Bắt đầu", "continue": "Học tiếp", "streak": "Đã học {days} ngày liên tiếp",
     "allDone": "Xong kế hoạch hôm nay.", "more": "Học thêm một lượt", "nothingEnabled": "Bạn đã tắt hết các phần. Bấm Điều chỉnh để bật lại.",
     "paused": "Còn {count} mục đến hạn, nên hôm nay tạm dừng mục mới. Ôn xong bớt thì mục mới sẽ quay lại.",
-    "learned": "Đã học {seen}/{total}", "lesson": "{level}: {name}", "written": "viết {count}", "due": "cần ôn {count}", "install": "Cài lên màn hình chính"
+    "learned": "Đã học {seen}/{total}", "lesson": "{level}: {name}", "written": "viết {count}", "due": "cần ôn {count}", "install": "Cài lên màn hình chính", "others": "Thứ tiếng khác"
   },
   "plan": {
     "settings": "Điều chỉnh kế hoạch", "level": "Mức mỗi ngày", "levels": { "light": "Nhẹ", "medium": "Vừa", "heavy": "Nhiều" },
@@ -19,7 +19,7 @@
     "parts": "Phần muốn học", "partsDetail": "Phần tắt đi sẽ không có mục mới. Mục đã học vẫn được nhắc ôn.",
     "done": "Xong", "review": "Ôn lại", "reviewDetail": "{count} mục đến hạn", "write": "Tập viết", "writeDetail": "{count} chữ",
     "listen": "Nghe", "listenDetail": "{count} câu từ mục đã học", "speak": "Nói", "speakDetail": "{count} câu", "listenTooEarly": "Học vài mục mới trước, rồi quay lại phần nghe.",
-    "zhDetail": "{count} bộ thủ và từ mới", "ruLetters": "{count} chữ cái mới", "ruWords": "{count} từ mới", "withGrammar": "{count} mục, {extra} câu ngữ pháp", "enDetail": "{count} từ và cụm, {extra} câu ngữ pháp"
+    "zhDetail": "{count} bộ thủ và từ mới", "ruLetters": "{count} chữ cái mới", "ruWords": "{count} từ mới", "withGrammar": "{count} mục, {extra} câu ngữ pháp", "newWords": "{count} từ mới", "frSounds": "{count} âm mới", "enDetail": "{count} từ và cụm, {extra} câu ngữ pháp"
   },
   "backup": {
     "title": "Sao lưu", "reminder": "Đã {days} ngày chưa sao lưu.", "onlyHere": "Tiến độ chỉ nằm trên máy này.", "now": "Sao lưu ngay", "later": "Để sau",
@@ -33,7 +33,7 @@
   "speech": { "unsupported": "Trình duyệt này không có giọng đọc.", "noVoice": "Máy chưa đọc được {language}. Hãy tải giọng này trong Cài đặt của máy, mục Chuyển văn bản thành giọng nói (Windows: mục Giọng nói), rồi mở lại app." },
   "cards": { "title": "Thẻ {index}/{total}", "previous": "Thẻ trước", "next": "Thẻ tiếp", "quiz": "Làm quiz", "empty": "Bạn đã học hết phần này." },
   "quiz": {
-    "title": "Quiz", "language": "Ngôn ngữ", "allLanguages": "Cả ba", "level": "Mức độ", "part": "Phần", "mode": "Dạng câu", "modes": { "choice": "Trắc nghiệm", "listen": "Nghe", "speak": "Nói", "write": "Viết", "build": "Ghép câu", "mixed": "Trộn" },
+    "title": "Quiz", "language": "Ngôn ngữ", "allLanguages": "Các tiếng đang học", "level": "Mức độ", "part": "Phần", "mode": "Dạng câu", "modes": { "choice": "Trắc nghiệm", "listen": "Nghe", "speak": "Nói", "write": "Viết", "build": "Ghép câu", "mixed": "Trộn" },
     "source": "Lấy câu từ", "sources": { "all": "Mọi mục", "seen": "Mục đã học", "weak": "Mục hay sai" }, "size": "Số câu", "start": "Bắt đầu quiz", "recent": "Kết quả gần đây",
     "empty": "Chưa có câu nào phù hợp.", "exit": "Thoát", "finish": "Xong", "right": "Đúng", "wrong": "Chưa đúng", "retrying": "Làm lại câu sai",
     "slow": "Nghe chậm", "skip": "Không nghe được, bỏ qua câu này", "allCorrect": "Đúng hết.", "missed": "Sai {count} mục. Ngày mai các mục này sẽ quay lại.",
@@ -65,13 +65,17 @@
     "word": { "meaning": "Từ này nghĩa là gì?", "text": "Chọn từ đúng nghĩa", "pinyin": "Pinyin là gì?", "blank": "Từ nào hợp với chỗ trống?", "listenText": "Từ nào vừa được đọc?", "listenMeaning": "Từ vừa nghe nghĩa là gì?", "listenSentence": "Câu vừa nghe nghĩa là gì?", "dictation": "Nghe rồi gõ lại", "type": "Gõ từ này bằng tiếng Nga" },
     "phrase": { "meaning": "Cụm này nghĩa là gì?", "text": "Chọn cụm đúng nghĩa", "blank": "Cụm nào hợp với chỗ trống?", "listenSentence": "Câu vừa nghe nghĩa là gì?" },
     "verb": "{infinitive} ({meaning}), {tense}", "tense": { "use": "Đây là cách dùng của thì nào?" }, "blank": "Chọn từ đúng cho chỗ trống",
-    "sentence": { "order": "Xếp các từ thành câu", "withExtra": "Xếp thành câu, có một từ thừa" }, "speech": { "read": "Đọc to câu này", "recall": "Nói câu này, không nhìn mẫu" }, "reply": "Bạn trả lời thế nào?", "gap": "Chỗ trống số {number}"
+    "sentence": { "order": "Xếp các từ thành câu", "withExtra": "Xếp thành câu, có một từ thừa" }, "speech": { "read": "Đọc to câu này", "recall": "Nói câu này, không nhìn mẫu" }, "reply": "Bạn trả lời thế nào?", "gap": "Chỗ trống số {number}",
+    "sound": { "sound": "Cách viết này đọc thế nào?", "example": "Như trong {example}", "spelling": "Âm này viết thế nào?", "listen": "Từ nào vừa được đọc?", "type": "Gõ từ này bằng tiếng Pháp, kèm mạo từ nếu là danh từ" }
   },
   "explain": {
     "radical": "**{char}** {pinyin}, bộ {hanviet}: {meaning}.", "examples": "Ví dụ: {list}.", "pinyin": "**{char}** {pinyin}: {meaning}. Thanh {tone}.",
     "word": "**{text}**: {meaning}.", "hanWord": "**{text}** {pinyin} ({hanviet}): {meaning}.",
     "letter": "**{char}** đọc là {sound}. Ví dụ: {example} ({meaning}).", "handwriting": "**{char}** viết tay là ^{char}^.",
     "verb": "{subject} **{answer}**: {reason}.", "conjugation": "động từ nhóm {number}", "past": "{reason}, đuôi -{ending}", "future": "быть chia theo ngôi, động từ chính giữ nguyên thể",
+    "sound": "**{spelling}**: {sound}. Ví dụ: {example} ({meaning}).",
+    "frenchVerb": "**{text}**: {reason}.",
+    "frenchTense": { "present": "{infinitive} ở hiện tại, đổi đuôi theo ngôi", "futurproche": "aller ở hiện tại + nguyên thể {infinitive}", "passecompose": "{auxiliary} ở hiện tại + phân từ {participle}", "imparfait": "gốc của dạng nous + đuôi -ais, -ais, -ait, -ions, -iez, -aient" },
     "tense": "**{name}**: {form}. {example}", "blank": "**{answer}**. {explanation} ({source})"
   },
   "skills": { "draw": "viết tay", "type": "gõ chữ", "build": "ghép câu", "speak": "nói" },
@@ -99,7 +103,7 @@
     "credit": "Các tác phẩm đã hết thời hạn bản quyền. Nguyên văn theo Wikisource và Project Gutenberg. Bản dịch, chú giải và câu hỏi do app tự soạn."
   },
   "path": {
-    "works": "Tác phẩm",
+    "works": "Tác phẩm", "add": "Thêm vào kế hoạch mỗi ngày", "added": "Đã thêm {name} vào kế hoạch mỗi ngày.",
     "title": "Lộ trình", "subtitle": "{levels} mức độ, {lessons} bài học", "progress": "Đã học {seen}/{total} mục", "continue": "Học tiếp: {name}", "startHere": "Kế hoạch mỗi ngày lấy từ mức này", "isStart": "Kế hoạch mỗi ngày đang lấy mục mới từ mức này.",
     "lesson": "{index}. {name}", "done": "Xong", "contents": { "items": "{count} mục", "grammar": "ngữ pháp", "dialogue": "hội thoại", "reading": "bài đọc", "works": "{count} tác phẩm" },
     "learn": "Học {count} mục mới", "quiz": "Quiz bài này", "speak": "Luyện nói bài này", "grammar": "Ngữ pháp", "dialogues": "Hội thoại", "readings": "Đọc hiểu", "items": "Từ và mục trong bài", "next": "Bài tiếp: {name}", "changed": "Đã đổi. Mục mới sẽ lấy từ {name}."
@@ -150,5 +154,13 @@
       "phrasalVerbs": { "subtitle": "{count} phrasal verb", "learn": "Học {count} cụm mới", "search": "Tìm cụm", "placeholder": "Tìm: take, off, hoãn" },
       "idioms": { "subtitle": "{count} idiom", "learn": "Học {count} cụm mới", "search": "Tìm cụm", "placeholder": "Tìm: ice, dễ, bí mật" }
     }
+  },
+  "fr": {
+    "sections": { "path": "Lộ trình", "sounds": "Phát âm", "tenses": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
+    "subtitles": { "sounds": "{sounds} cách viết và âm, từ quen tới lạ", "tenses": "{tenses} thì, {verbs} động từ hay dùng nhất", "words": "{words} từ, danh từ luôn kèm mạo từ", "grammar": "{topics} chủ điểm, từ mạo từ tới đại từ" },
+    "sounds": { "intro": "Tiếng Pháp viết nhiều hơn đọc. Nắm các cách viết này thì gặp từ mới bạn cũng đọc được.", "learn": "Học {count} âm", "review": "Xem lại", "quiz": "Quiz nghe {count} âm", "ipa": "IPA: {ipa}" },
+    "tenses": { "verbs": "{count} động từ mẫu", "type": "Tập gõ dạng đúng" },
+    "typing": "Gõ lại từ đã học",
+    "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: maison, nhà" } }
   }
 }

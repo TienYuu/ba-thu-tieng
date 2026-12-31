@@ -56,7 +56,7 @@ export const CONFIG = {
     radicalShare: 0.6,
     /** Thứ tự xen kẽ các bộ từ tiếng Anh. */
     englishMix: ['business', 'phrasalVerbs', 'business', 'phrasalVerbs', 'idioms'],
-    /** Học được bấy nhiêu từ Trung hoặc Nga thì kế hoạch bắt đầu có câu ngữ pháp. */
+    /** Học được bấy nhiêu từ Trung, Nga hoặc Pháp thì kế hoạch bắt đầu có câu ngữ pháp. */
     wordsBeforeGrammar: 20,
     grammarQuestions: 3,
     /** Số câu ghép từ các từ vừa học trong ngày. */

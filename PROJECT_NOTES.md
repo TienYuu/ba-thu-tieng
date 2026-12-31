@@ -24,9 +24,11 @@ Mỗi ô: số từ (và cụm), chủ điểm ngữ pháp, hội thoại, bài 
 | C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 |
 | **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 |
 
+**Tiếng Pháp `fr`** mới có ba bậc: Nhập môn 48, 1, 1, 1, 0; A1 96, 4, 2, 2, 1; A2 96, 3, 2, 2, 2. Thêm 27 cách viết và âm, 4 thì với 16 động từ mẫu.
+
 Ngoài ra: Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
 
-**Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
+**Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ngôn ngữ chưa đủ bậc phải có `"isGrowing": true` trong `language.json`, đủ bảy bậc thì bỏ dòng đó. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
 
 Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 
@@ -39,13 +41,15 @@ Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 | Thêm ngữ pháp | `data/zh/grammar.json`, `data/ru/topics.json`, `data/en/grammar.json` | như trên. `data/ru/grammar.json` là bảng chia động từ, không phải chủ điểm |
 | Thêm hội thoại, bài đọc | `data/<mã>/dialogues.json`, `readings.json` | bài đọc Trung và Nga phải có đủ từ trong `glossary` |
 | Thêm tác phẩm kinh điển | `data/<mã>/classics.json` | thêm `id` vào bài `<mức>-classics` trong `levels.json`; trang danh sách ở `src/ui/languages/classics.js` |
+| Tiếng Pháp: âm, động từ, thì | `data/fr/sounds.json`, `data/fr/verbs.json` | dạng chia lấy từ Lefff. passé composé, futur proche do `src/languages/fr.js` ghép ra |
+| Bật sẵn hay tắt sẵn một thứ tiếng | `isOptional` trong `data/<mã>/language.json` | `isEnabled`, `togglePart` trong `src/core/plan.js` |
 | Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
 | Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
 | Tên và ảnh app | `manifest.webmanifest`, `index.html`, `assets/icons/muon-tieng*` | đổi ảnh thì phải đổi cả tên file, vì Chrome so địa chỉ ảnh chứ không so nội dung |
 | Lịch ôn, số mục mỗi ngày, cỡ quiz | `src/config.js` | `CONFIG` |
 | Luyện nói: cách chấm, ngưỡng đạt | `src/languages/speaking.js`, `CONFIG.speaking` | `createSpeechCheck` |
 | Luyện nói: micro, lỗi quyền, mạng | `src/core/listen.js`, `src/ui/mic.js` | `listen`, `micPanel` |
-| Luyện nói: chữ đồng âm, số, viết tắt | `data/zh/sounds.json`, `numbers` và `contractions` trong `data/<mã>/language.json` | không phải sửa code |
+| Luyện nói: chữ đồng âm, số, viết tắt | `data/zh/sounds.json`, `data/fr/homophones.json`, `numbers` và `contractions` trong `data/<mã>/language.json` | không phải sửa code |
 | Cách tính lộ trình | `src/languages/path.js` | `createPath` |
 | Màn hình lộ trình và trang bài học | `src/ui/languages/path.js` | `pathPages` |
 | Kế hoạch mỗi ngày | `src/core/plan.js` | `dailyPlan`, `planSteps` trong từng ngôn ngữ |
@@ -112,19 +116,20 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 |---|---|---|
 | Từ Trung | `text, pinyin, hanviet, meaning, example, examplePinyin, translation, radicals` (mỗi chữ một mã bộ), `tiles` (các ô ghép câu, bỏ dấu câu) | `hz-<chữ>` |
 | Từ Nga | `text` (có trọng âm U+0301), `meaning, gender?, example` (không trọng âm), `translation, note?` | `rw-<từ không trọng âm>` |
+| Từ Pháp | `text` kèm mạo từ, `meaning, gender?, example, translation, note?`. Dấu nháy cong `’`, dấu cách không ngắt trước `? ! : ;` | `fw-<cả cụm, dấu cách và dấu nháy thành ->` |
 | Từ Anh | `text, meaning, example, translation, note?` | `eb-` từ, `ep-` phrasal verb, `ei-` idiom |
 | Câu ngữ pháp | `sentence` có `___`, `answer, distractors` (3), `explanation, translation?, pinyin?` | `zg`, `rg`, `eg` + `<chủ điểm>-<số>` |
 | Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd`, `ed` |
 | Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
 | Tác phẩm kinh điển | như bài đọc, thêm `author, year, about, isRetold?` và `glossary` riêng; `\n` trong `text` là xuống dòng thơ | bài `c0`, `c1`...; câu hỏi `zc`, `rc`, `ec` + `<số>-<số>` |
 
-Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không vào lịch ôn chung), `w` + mã là bài viết tay.
+Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv-`/`ff-<thì>-<số>` chọn/gõ dạng chia, `fs-` âm tiếng Pháp, `sp-` luyện nói (không vào lịch ôn chung), `w` + mã là bài viết tay.
 
 ## Quy tắc không được phá
 
 1. **Không đổi hay xóa `id` đã phát hành**, tiến độ được lưu theo `id`. Danh sách nằm ở `tests/fixtures/item-ids.json`, thêm mục mới thì thêm mã vào đó.
 2. Chữ hiển thị nằm trong `i18n/vi.json`, bài học nằm trong `data/`. Code không được chứa chữ có dấu (trừ chú thích).
-3. Dạng lưu trong bộ nhớ (`schema.js`) phải đọc được bản sao lưu cũ. Trường mới để tùy chọn, như `set.sl` (mức bắt đầu).
+3. Dạng lưu trong bộ nhớ (`schema.js`) phải đọc được bản sao lưu cũ. Trường mới để tùy chọn, như `set.sl` (mức bắt đầu), `set.on` (thứ tiếng tự bật thêm).
 4. `{ }` đánh dấu từ đang học trong câu ví dụ, `**đậm**` để in đậm. Không dùng HTML trong dữ liệu.
 5. Chạy `npm run build` trước khi commit, nếu không điện thoại đã cài app sẽ không nhận bản mới.
 
@@ -132,10 +137,20 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không
 
 - **Tiếng Trung:** pinyin của từ so với CC-CEDICT (gói npm `cedict-json`), câu so với `pypinyin`, mức từ so với danh sách HSK 2.0 (`@leonsilicon/hsk2.0`).
 - **Tiếng Nga:** chính tả, trọng âm, giống và dạng biến đổi so với OpenRussian (gói npm `russian-word-mcp`).
+- **Tiếng Pháp:** chính tả so với `dictionary-fr` (đọc bằng `nspell`), giống so với `french-words-gender-lefff`, dạng chia lấy từ `french-verbs-lefff`, âm so với eSpeak (`phonemizer-fork`, `espeakng-loader` trên PyPI).
 - Chỉ dùng từ điển để đối chiếu, không chép dữ liệu của họ vào repo.
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-31: Tiếng Pháp, đợt đầu (Nhập môn tới A2)
+- **Người dùng chọn làm tiếng Pháp trước tiếng Nhật.** Đợt sau của tiếng Pháp là B1 tới C2.
+- **Nội dung:** `data/fr/`: 240 từ, 8 chủ điểm ngữ pháp (`fg0` tới `fg7`), 5 hội thoại, 5 bài đọc, 3 tác phẩm: Le Corbeau et le Renard (kể lại), Demain dès l'aube (Gutenberg 29844), La Cigale et la Fourmi (Gutenberg 56327, đổi chính tả cổ: paîrai, oût, chantois).
+- **Code:** `src/languages/fr.js`, `src/ui/languages/fr.js`. Bàn phím có hàng chữ có dấu, ở `keyboard` trong `data/fr/language.json`. `comparable` coi nháy thẳng và nháy cong như nhau.
+- **Bật tắt thứ tiếng:** tiếng Pháp tắt sẵn trong kế hoạch. Trang tiếng Pháp có nút Thêm vào kế hoạch mỗi ngày. Màn hình chính: thứ tiếng đang tắt thu về một dòng trong Thứ tiếng khác. Quiz trộn chỉ lấy thứ tiếng đang bật, Tiến độ chỉ hiện thứ tiếng đang bật hoặc đã học.
+- **Luyện nói:** `data/fr/homophones.json` gom các từ đọc giống nhau (parle, parles, parlent), tạo bằng eSpeak. Thêm từ Pháp mới thì phải tạo lại file này.
+- **Chưa làm:** tải riêng dữ liệu từng thứ tiếng. Dữ liệu tiếng Pháp còn nhỏ nên chưa cần.
+- **Test mới:** `tests/french.test.mjs`.
 
 ### 2026-12-31: Bậc ngang nhau, tên Muôn Tiếng, kế hoạch Nhật và Pháp
 - **Cùng bảy bậc:** Anh thêm `a0`, `a1`; Nga thêm `c2`; tên bậc tiếng Trung ghi "A1 (HSK 1)" tới "C2 (HSK 6)". Mã bậc cũ giữ nguyên.
@@ -224,6 +239,6 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không
 
 ## Việc còn lại
 - Chưa thử trên điện thoại thật: viết bằng ngón tay, giọng đọc Trung và Nga.
-- Thêm tiếng Nhật và tiếng Pháp: mới có [kế hoạch](https://claude.ai/artifact/F5R1J76iGUGXwSgDRCcxHq), chờ người dùng chọn làm tiếng nào trước.
+- Tiếng Pháp B1 tới C2, rồi tới tiếng Nhật, theo [kế hoạch](https://claude.ai/artifact/F5R1J76iGUGXwSgDRCcxHq).
 - Luyện nói chưa thử với giọng người thật trên điện thoại.
 - Ý tưởng chưa làm: ghi âm rồi nghe lại, tự thêm từ của riêng mình.

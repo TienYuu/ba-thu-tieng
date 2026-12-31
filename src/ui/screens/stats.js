@@ -2,7 +2,8 @@ import { CONFIG } from '../../config.js';
 import { allLanguages, findItems } from '../../core/catalog.js';
 import { list, t } from '../../core/i18n.js';
 import { isEmbedded } from '../../core/offline.js';
-import { countMastered, countSeen, lastDays, streak, weakItems } from '../../core/progress.js';
+import { isEnabled } from '../../core/plan.js';
+import { countMastered, countSeen, isSeen, lastDays, streak, weakItems } from '../../core/progress.js';
 import { markBackedUp } from '../../core/backup.js';
 import { importState, store } from '../../core/store.js';
 import { dayToDate } from '../../core/util.js';
@@ -24,13 +25,15 @@ function languageTable({ meta, path }) {
     ${line(t('stats.drawing'), findItems({ lang: meta.id, skill: 'draw' }))}${line(t('stats.typing'), findItems({ lang: meta.id, skill: 'type' }))}${line(t('stats.building'), findItems({ lang: meta.id, skill: 'build' }))}${line(t('stats.speaking'), findItems({ lang: meta.id, skill: 'speak' }))}
     ${line(t('stats.reading'), findItems({ lang: meta.id, skill: 'read' }))}</table>`;
 }
+/** Thứ tiếng đang học hoặc đã từng học. */
+const shownLanguages = () => allLanguages().filter(({ meta }) => isEnabled(meta.id) || findItems({ lang: meta.id }).some(isSeen));
 const lastBackup = () => (store.state.backup.last ? `${t('backup.last', { date: dayToDate(store.state.backup.last).toLocaleDateString(CONFIG.dateLocale, { timeZone: 'UTC' }) })} ` : '');
 
 export const statsScreen = {
   render() {
     const days = streak();
     return page(`<h1>${t('stats.title')}</h1><p>${days ? t('stats.streak', { days }) : t('stats.noStreak')}</p>
-      <h3>${t('stats.week', { days: CONFIG.stats.days })}</h3>${weekChart()}${weakItems().length ? button(t('mistakes.open', { count: weakItems().length }), { go: 'mistakes' }, { style: 'outline' }) : ''}${allLanguages().map(languageTable).join('')}
+      <h3>${t('stats.week', { days: CONFIG.stats.days })}</h3>${weekChart()}${weakItems().length ? button(t('mistakes.open', { count: weakItems().length }), { go: 'mistakes' }, { style: 'outline' }) : ''}${shownLanguages().map(languageTable).join('')}
       <h2>${t('backup.title')}</h2><p class="dim">${lastBackup()}${t('backup.about')}</p>
       ${isEmbedded ? '' : button(t('backup.download'), { act: 'downloadBackup' })}${button(t('backup.copy'), { act: 'copyBackup' }, { style: 'outline' })}
       <label for="backup-text"><b>${t('backup.restoreFrom')}</b></label><textarea id="backup-text" rows="3" placeholder="${t('backup.paste')}"></textarea>

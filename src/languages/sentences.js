@@ -4,7 +4,7 @@ import { t } from '../core/i18n.js';
 import { shuffle, stripStress } from '../core/util.js';
 
 const PREFIX = 'bs-';
-const END_MARKS = /[.?!]+$/;
+const END_MARKS = /\s*[.?!]+$/;
 const INNER_STOP = /[.?!:;"]\s/;
 const EDGE_MARKS = /[^\p{L}]+$/u;
 const FIRST_PERSON = /^I\b/;

@@ -25,7 +25,7 @@ export function distractors(records, record, field, groupOf) {
   return [...shuffle(near), ...shuffle(far)].map(other => other[field]);
 }
 
-const BLANK = '___';
+export const BLANK = '___';
 /** Tách câu ví dụ có cụm đánh dấu trong { }. */
 export function parseExample(example) {
   const form = example.match(/\{(.+?)\}/)[1];

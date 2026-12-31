@@ -4,9 +4,10 @@ import { listenButton } from '../components.js';
 import { escape, rich } from '../markup.js';
 import { createChineseScreen } from './zh.js';
 import { createEnglishScreen } from './en.js';
+import { createFrenchScreen } from './fr.js';
 import { createRussianScreen } from './ru.js';
 
-const FACTORIES = { zh: createChineseScreen, ru: createRussianScreen, en: createEnglishScreen };
+const FACTORIES = { zh: createChineseScreen, ru: createRussianScreen, en: createEnglishScreen, fr: createFrenchScreen };
 const screens = {};
 
 export function createLanguageScreens() {

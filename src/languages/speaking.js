@@ -18,7 +18,7 @@ const DIGITS = /^\d+$/;
  * Chấm câu nói bằng cách so chữ máy nghe được với câu mẫu.
  *   meta.numbers:      { chữ: giá trị }, giá trị "x100" là nhân lên 100. Máy hay viết số bằng chữ số.
  *   meta.contractions: { "n't": " not" } mở rộng dạng viết tắt
- *   sounds:            { "tā": "他她它" } chữ Hán đồng âm được coi là như nhau
+ *   sounds:            { "tā": "他她它" } chữ Hán đồng âm được coi là như nhau, với tiếng Pháp là danh sách từ đồng âm
  */
 export function createSpeechCheck(meta, sounds = {}) {
   const numbers = new Map(Object.entries(meta.numbers ?? {}));

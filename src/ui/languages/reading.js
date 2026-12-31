@@ -11,6 +11,7 @@ import { backOf, ui } from '../ui-state.js';
 export const isPlain = reading => !reading.isClassic;
 
 const PREFIX = 'reading-';
+const APOSTROPHE = '\u2019';
 const CLOSING_MARKS = /^[.,:;!?\u2026\u3001\u3002\uff0c\uff01\uff1a\uff1f]+/;
 const HELP = ['none', 'pinyin', 'translation'];
 
@@ -33,11 +34,16 @@ export function readingPages(language) {
     return form ? `<button class="gloss"${dataset({ act: `${lang}.gloss`, value: form })}>${escape(text)}</button>` : escape(text);
   }
   /** Dấu câu ngay sau một từ được giữ cùng dòng với từ đó. */
+  /** Từ rút gọn như j' hay l' trong tiếng Pháp, phải đi liền với từ sau. */
+  const isElided = (pieces, i) => Boolean(pieces[i]?.form && pieces[i + 1]?.text === APOSTROPHE && pieces[i + 2]?.form);
   const piecesHtml = (pieces, state) => pieces.map((entry, i) => {
     const marks = entry.form || entry.gap ? pieces[i + 1]?.text?.match(CLOSING_MARKS)?.[0] ?? '' : '';
     const before = i && (pieces[i - 1].form || pieces[i - 1].gap) ? entry.text?.match(CLOSING_MARKS)?.[0] ?? '' : '';
     const html = piece(before ? { ...entry, text: entry.text.slice(before.length) } : entry, state);
-    return marks ? `<span class="keep">${html}${escape(marks)}</span>` : html;
+    const kept = marks ? `<span class="keep">${html}${escape(marks)}</span>` : html;
+    const opens = isElided(pieces, i) && !isElided(pieces, i - 2);
+    const closes = isElided(pieces, i - 2) && !isElided(pieces, i);
+    return `${opens ? '<span class="keep">' : ''}${kept}${closes ? '</span>' : ''}`;
   }).join('');
   const paragraphHtml = (paragraph, state) => {
     const help = state.help === 'none' ? null : paragraph[state.help];
