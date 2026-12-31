@@ -75,7 +75,8 @@
     "verb": "{subject} **{answer}**: {reason}.", "conjugation": "động từ nhóm {number}", "past": "{reason}, đuôi -{ending}", "future": "быть chia theo ngôi, động từ chính giữ nguyên thể",
     "sound": "**{spelling}**: {sound}. Ví dụ: {example} ({meaning}).",
     "frenchVerb": "**{text}**: {reason}.",
-    "frenchTense": { "present": "{infinitive} ở hiện tại, đổi đuôi theo ngôi", "futurproche": "aller ở hiện tại + nguyên thể {infinitive}", "passecompose": "{auxiliary} ở hiện tại + phân từ {participle}", "imparfait": "gốc của dạng nous + đuôi -ais, -ais, -ait, -ions, -iez, -aient" },
+    "frenchTense": { "present": "{infinitive} ở hiện tại, đổi đuôi theo ngôi", "futurproche": "aller ở hiện tại + nguyên thể {infinitive}", "passecompose": "{auxiliary} ở hiện tại + phân từ {participle}", "imparfait": "gốc của dạng nous + đuôi -ais, -ais, -ait, -ions, -iez, -aient",
+      "futursimple": "gốc tương lai của {infinitive} + đuôi -ai, -as, -a, -ons, -ez, -ont", "conditionnel": "gốc tương lai của {infinitive} + đuôi -ais, -ais, -ait, -ions, -iez, -aient", "subjonctif": "sau que, đuôi thường là -e, -es, -e, -ions, -iez, -ent", "plusqueparfait": "{auxiliary} ở imparfait + phân từ {participle}" },
     "tense": "**{name}**: {form}. {example}", "blank": "**{answer}**. {explanation} ({source})"
   },
   "skills": { "draw": "viết tay", "type": "gõ chữ", "build": "ghép câu", "speak": "nói" },
@@ -157,7 +158,7 @@
   },
   "fr": {
     "sections": { "path": "Lộ trình", "sounds": "Phát âm", "tenses": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
-    "subtitles": { "sounds": "{sounds} cách viết và âm, từ quen tới lạ", "tenses": "{tenses} thì, {verbs} động từ hay dùng nhất", "words": "{words} từ, danh từ luôn kèm mạo từ", "grammar": "{topics} chủ điểm, từ mạo từ tới đại từ" },
+    "subtitles": { "sounds": "{sounds} cách viết và âm, từ quen tới lạ", "tenses": "{tenses} thì, {verbs} động từ hay dùng nhất", "words": "{words} từ, danh từ luôn kèm mạo từ", "grammar": "{topics} chủ điểm, từ mạo từ tới đảo ngữ" },
     "sounds": { "intro": "Tiếng Pháp viết nhiều hơn đọc. Nắm các cách viết này thì gặp từ mới bạn cũng đọc được.", "learn": "Học {count} âm", "review": "Xem lại", "quiz": "Quiz nghe {count} âm", "ipa": "IPA: {ipa}" },
     "tenses": { "verbs": "{count} động từ mẫu", "type": "Tập gõ dạng đúng" },
     "typing": "Gõ lại từ đã học",

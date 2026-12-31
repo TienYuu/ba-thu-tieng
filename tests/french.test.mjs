@@ -24,6 +24,10 @@ test('chia động từ: je thành j’ trước nguyên âm, phân từ hợp v
   assert.equal(formsOf('prendre', 'passecompose')[0], 'j’ai pris');
   assert.equal(formsOf('être', 'imparfait')[0], 'j’étais');
   assert.equal(formsOf('venir', 'futurproche')[2], 'il va venir');
+  assert.equal(formsOf('aller', 'futursimple')[0], 'j’irai');
+  assert.equal(formsOf('avoir', 'conditionnel')[3], 'nous aurions');
+  assert.deepEqual(formsOf('avoir', 'subjonctif'), ['que j’aie', 'que tu aies', 'qu’il ait', 'que nous ayons', 'que vous ayez', 'qu’ils aient']);
+  assert.equal(formsOf('venir', 'plusqueparfait')[1], 'elle était venue');
 });
 
 test('chữ có dấu và dấu nháy gõ được bằng bàn phím trong app', () => {

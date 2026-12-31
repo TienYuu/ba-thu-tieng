@@ -58,24 +58,32 @@ export async function createFrench() {
   }
   const askTypedWord = ({ data: word }) => ({ type: 'type', answer: word.text, text: word.meaning, prompt: t('ask.sound.type'), say: word.text, explanation: t('explain.word', word) });
 
-  const helper = name => verbs.find(verb => verb.infinitive === name).present;
+  const helper = (name, key = 'present') => verbs.find(verb => verb.infinitive === name)[key];
+  const simple = forms => forms.map((form, i) => [pronouns[i], form]);
+  /** Thì ghép: trợ động từ ở thì `key` + phân từ. */
+  const compound = (verb, key) => (verb.auxiliary === 'avoir'
+    ? simple(helper('avoir', key).map(form => `${form} ${verb.participle}`))
+    : AGREEING.map(([subject, person, ending]) => [subject, `${helper('\u00eatre', key)[person]} ${verb.participle}${ending}`]));
   /** Bảng chia đủ sáu ngôi: [[chủ ngữ, dạng]]. */
   const table = {
-    present: verb => verb.present.map((form, i) => [pronouns[i], form]),
+    present: verb => simple(verb.present),
     futurproche: verb => helper('aller').map((form, i) => [pronouns[i], `${form} ${verb.infinitive}`]),
-    passecompose: verb => (verb.auxiliary === 'avoir'
-      ? helper('avoir').map((form, i) => [pronouns[i], `${form} ${verb.participle}`])
-      : AGREEING.map(([subject, person, ending]) => [subject, `${helper('\u00eatre')[person]} ${verb.participle}${ending}`])),
-    imparfait: verb => verb.imperfect.map((form, i) => [pronouns[i], form]),
+    passecompose: verb => compound(verb, 'present'),
+    imparfait: verb => simple(verb.imperfect),
+    futursimple: verb => simple(verb.future),
+    conditionnel: verb => simple(verb.conditional),
+    subjonctif: verb => simple(verb.subjunctive).map(([subject, form]) => [`${subject.startsWith('i') ? 'qu\u2019' : 'que '}${subject}`, form]),
+    plusqueparfait: verb => compound(verb, 'imperfect'),
   };
   /** Ghép chủ ngữ với động từ, je thành j' trước nguyên âm. */
-  const joined = (subject, form) => (subject === 'je' && VOWEL.test(form.normalize('NFD')) ? `j\u2019${form}` : `${subject} ${form}`);
+  const joined = (subject, form) => (subject.endsWith('je') && VOWEL.test(form.normalize('NFD')) ? `${subject.slice(0, -1)}\u2019${form}` : `${subject} ${form}`);
 
   function wrongForms(verb, tense, answer, index) {
     const forms = table[tense.id](verb).map(([, form]) => form);
-    if (tense.id !== 'passecompose') return shuffle([...forms, ...(unique(forms).length < 4 ? [verb.infinitive] : [])]);
+    const key = { passecompose: 'present', plusqueparfait: 'imperfect' }[tense.id];
+    if (!key) return shuffle([...forms, ...(unique(forms).length < 4 ? [verb.infinitive] : [])]);
     const person = verb.auxiliary === 'avoir' ? index : AGREEING[index][1];
-    const other = helper(verb.auxiliary === 'avoir' ? '\u00eatre' : 'avoir')[person];
+    const other = helper(verb.auxiliary === 'avoir' ? '\u00eatre' : 'avoir', key)[person];
     return [`${other} ${verb.participle}`, ...shuffle(forms.filter(form => form !== answer))];
   }
   function askVerb({ data: { verb, tense }, skill }) {

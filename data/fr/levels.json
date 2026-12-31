@@ -30,6 +30,51 @@
       {"id":"a2-7","name":"Kể chuyện","items":["fw-d-abord","fw-ensuite","fw-enfin","fw-soudain","fw-pendant","fw-depuis","fw-déjà","fw-souvent","fw-parfois","fw-jamais","fw-parce-que","fw-quand"],"tenses":["imparfait"],"readings":["4"]},
       {"id":"a2-8","name":"Nhà hàng và ngày lễ","items":["fw-le-restaurant","fw-la-carte","fw-le-serveur","fw-une-entrée","fw-le-dessert","fw-l-addition","fw-un-anniversaire","fw-le-cadeau","fw-la-fête","fw-inviter","fw-offrir","fw-délicieux"],"grammar":["7"]},
       {"id":"a2-classics","name":"Hugo và La Fontaine","readings":["c1","c2"]}
+    ]},
+    {"id":"b1","name":"B1","summary":"Nêu ý kiến, kể kinh nghiệm, tương lai và giả định","lessons":[
+      {"id":"b1-1","name":"Cảm nghĩ và ý kiến","items":["fw-penser","fw-croire","fw-un-avis","fw-une-idée","fw-la-raison","fw-avoir-tort","fw-sembler","fw-être-d-accord","fw-douter","fw-préférer","fw-le-choix","fw-proposer"],"tenses":["futursimple"]},
+      {"id":"b1-2","name":"Quan hệ và gia đình","items":["fw-un-voisin","fw-le-mariage","fw-un-couple","fw-la-confiance","fw-un-conseil","fw-se-disputer","fw-s-entendre","fw-se-souvenir","fw-rencontrer","fw-quitter","fw-élever","fw-remercier"],"grammar":["8"]},
+      {"id":"b1-3","name":"Công việc","items":["fw-un-métier","fw-une-entreprise","fw-un-entretien","fw-un-salaire","fw-le-stage","fw-embaucher","fw-démissionner","fw-le-chômage","fw-une-équipe","fw-gérer","fw-responsable","fw-une-expérience"],"dialogues":["5"]},
+      {"id":"b1-4","name":"Đi lại và du lịch","items":["fw-un-trajet","fw-un-retard","fw-une-correspondance","fw-annuler","fw-louer","fw-traverser","fw-un-quartier","fw-les-bagages","fw-à-l-étranger","fw-le-séjour","fw-le-paysage","fw-se-perdre"],"grammar":["10"],"dialogues":["6"]},
+      {"id":"b1-5","name":"Môi trường và thời sự","items":["fw-la-planète","fw-protéger","fw-les-déchets","fw-recycler","fw-gaspiller","fw-un-incendie","fw-le-journal","fw-une-émission","fw-les-informations","fw-augmenter","fw-diminuer","fw-un-problème"],"readings":["5"]},
+      {"id":"b1-6","name":"Công nghệ và truyền thông","items":["fw-un-écran","fw-un-logiciel","fw-télécharger","fw-un-mot-de-passe","fw-un-réseau","fw-envoyer","fw-recevoir","fw-un-courriel","fw-une-panne","fw-réparer","fw-utile","fw-fonctionner"],"tenses":["conditionnel"],"grammar":["9"]},
+      {"id":"b1-7","name":"Cảm xúc sâu hơn","items":["fw-la-joie","fw-la-tristesse","fw-la-colère","fw-la-honte","fw-fier","fw-jaloux","fw-déçu","fw-étonné","fw-s-inquiéter","fw-s-ennuyer","fw-plaire","fw-manquer"],"readings":["6"]},
+      {"id":"b1-8","name":"Từ nối ý","items":["fw-cependant","fw-pourtant","fw-donc","fw-puisque","fw-grâce-à","fw-à-cause-de","fw-au-lieu-de","fw-sauf","fw-surtout","fw-environ","fw-plutôt","fw-malgré"]},
+      {"id":"b1-classics","name":"Verlaine và Perrault","readings":["c3","c4","c5"]}
+    ]},
+    {"id":"b2","name":"B2","summary":"Tranh luận, xã hội, văn hóa, subjonctif","lessons":[
+      {"id":"b2-1","name":"Xã hội","items":["fw-la-société","fw-la-loi","fw-un-droit","fw-un-devoir","fw-une-élection","fw-un-citoyen","fw-une-grève","fw-une-manifestation","fw-la-pauvreté","fw-une-inégalité","fw-lutter","fw-exiger"],"tenses":["subjonctif"],"grammar":["11"]},
+      {"id":"b2-2","name":"Kinh tế","items":["fw-la-croissance","fw-une-dette","fw-un-impôt","fw-un-budget","fw-investir","fw-épargner","fw-la-concurrence","fw-un-consommateur","fw-rentable","fw-la-faillite","fw-un-bénéfice","fw-la-hausse"],"grammar":["12"],"readings":["7"]},
+      {"id":"b2-3","name":"Khoa học","items":["fw-un-chercheur","fw-une-découverte","fw-une-hypothèse","fw-une-preuve","fw-la-recherche","fw-démontrer","fw-un-vaccin","fw-une-maladie","fw-soigner","fw-efficace","fw-un-outil","fw-une-mesure"]},
+      {"id":"b2-4","name":"Tranh luận","items":["fw-un-argument","fw-convaincre","fw-prétendre","fw-affirmer","fw-nier","fw-reconnaître","fw-critiquer","fw-soutenir","fw-un-point-de-vue","fw-un-malentendu","fw-un-compromis","fw-évident"],"dialogues":["7"]},
+      {"id":"b2-5","name":"Văn hóa","items":["fw-un-roman","fw-un-personnage","fw-une-œuvre","fw-un-écrivain","fw-une-pièce-de-théâtre","fw-un-chef-d-œuvre","fw-une-exposition","fw-le-patrimoine","fw-une-coutume","fw-célèbre","fw-décrire","fw-un-public"],"readings":["8"]},
+      {"id":"b2-6","name":"Tính cách","items":["fw-têtu","fw-généreux","fw-égoïste","fw-sensible","fw-bavard","fw-paresseux","fw-courageux","fw-méfiant","fw-la-patience","fw-un-défaut","fw-se-comporter","fw-mentir"]},
+      {"id":"b2-7","name":"Hành động và thay đổi","items":["fw-atteindre","fw-éviter","fw-empêcher","fw-améliorer","fw-remplacer","fw-renoncer","fw-s-adapter","fw-se-rendre-compte","fw-parvenir","fw-un-échec","fw-un-effort","fw-un-bouleversement"],"tenses":["plusqueparfait"],"grammar":["13"]},
+      {"id":"b2-8","name":"Cụm nói hay gặp","items":["fw-avoir-besoin-de","fw-avoir-envie-de","fw-avoir-l-habitude-de","fw-faire-semblant","fw-en-avoir-marre","fw-tenir-compte-de","fw-se-débrouiller","fw-tomber-en-panne","fw-donner-un-coup-de-main","fw-valoir-la-peine","fw-être-en-train-de","fw-il-s-agit-de"],"dialogues":["8"]},
+      {"id":"b2-classics","name":"Rimbaud, Hugo, Maupassant","readings":["c6","c7","c8"]}
+    ]},
+    {"id":"c1","name":"C1","summary":"Văn viết trang trọng, thành ngữ, passé simple","lessons":[
+      {"id":"c1-1","name":"Lập luận trang trọng","items":["fw-néanmoins","fw-toutefois","fw-en-revanche","fw-par-conséquent","fw-quant-à","fw-dès-lors","fw-faute-de","fw-en-dépit-de","fw-à-l-instar-de","fw-de-surcroît","fw-en-somme","fw-d-autant-plus"]},
+      {"id":"c1-2","name":"Tư duy và ngôn từ","items":["fw-un-enjeu","fw-une-démarche","fw-un-constat","fw-une-nuance","fw-sous-entendre","fw-souligner","fw-étayer","fw-réfuter","fw-appréhender","fw-cerner","fw-pertinent","fw-ambigu"],"grammar":["15"],"readings":["9"]},
+      {"id":"c1-3","name":"Quyền lực và luật pháp","items":["fw-un-gouvernement","fw-un-scrutin","fw-un-tribunal","fw-un-procès","fw-plaider","fw-abroger","fw-promulguer","fw-la-laïcité","fw-une-ingérence","fw-la-souveraineté","fw-un-plaidoyer","fw-entériner"]},
+      {"id":"c1-4","name":"Tâm trạng tinh tế","items":["fw-la-nostalgie","fw-le-dépaysement","fw-la-lassitude","fw-un-remords","fw-éprouver","fw-s-épanouir","fw-bouleversé","fw-songeur","fw-dérisoire","fw-redouter","fw-apaiser","fw-un-soupçon"],"grammar":["14"],"readings":["10"]},
+      {"id":"c1-5","name":"Quan sát và miêu tả","items":["fw-une-lueur","fw-le-crépuscule","fw-un-murmure","fw-une-étoffe","fw-effleurer","fw-surgir","fw-se-dérober","fw-scruter","fw-errer","fw-feutré","fw-morne","fw-éclatant"],"dialogues":["9"]},
+      {"id":"c1-6","name":"Công việc và tổ chức","items":["fw-une-échéance","fw-un-cahier-des-charges","fw-déléguer","fw-pallier","fw-assumer","fw-solliciter","fw-une-compétence","fw-un-licenciement","fw-la-rémunération","fw-mener-à-bien","fw-un-atout","fw-un-aléa"],"grammar":["16"]},
+      {"id":"c1-7","name":"Thành ngữ","items":["fw-poser-un-lapin","fw-avoir-le-cafard","fw-tomber-dans-les-pommes","fw-coûter-les-yeux-de-la-tête","fw-avoir-un-poil-dans-la-main","fw-vendre-la-mèche","fw-mettre-les-pieds-dans-le-plat","fw-donner-sa-langue-au-chat","fw-avoir-la-tête-dans-les-nuages","fw-faire-la-grasse-matinée","fw-passer-l-éponge","fw-jeter-l-éponge"],"dialogues":["10"]},
+      {"id":"c1-8","name":"Văn chương và bút pháp","items":["fw-un-récit","fw-un-dénouement","fw-une-intrigue","fw-un-narrateur","fw-une-métaphore","fw-un-vers","fw-évoquer","fw-dépeindre","fw-sobre","fw-une-ébauche","fw-puiser","fw-foisonner"]},
+      {"id":"c1-classics","name":"Baudelaire và Voltaire","readings":["c9","c10"]}
+    ]},
+    {"id":"c2","name":"C2","summary":"Từ hiếm, sắc thái tinh tế, đọc Flaubert và Proust","lessons":[
+      {"id":"c2-1","name":"Từ văn chương","items":["fw-jadis","fw-naguère","fw-une-onde","fw-un-trépas","fw-l-azur","fw-le-courroux","fw-choir","fw-gésir","fw-ouïr","fw-la-félicité","fw-un-songe","fw-sempiternel"],"readings":["11"]},
+      {"id":"c2-2","name":"Sắc thái phán xét","items":["fw-fallacieux","fw-spécieux","fw-péremptoire","fw-velléitaire","fw-pusillanime","fw-obséquieux","fw-acerbe","fw-condescendant","fw-abscons","fw-prolixe","fw-sagace","fw-délétère"],"grammar":["17"]},
+      {"id":"c2-3","name":"Hành động tinh tế","items":["fw-galvauder","fw-fustiger","fw-édulcorer","fw-escamoter","fw-subodorer","fw-corroborer","fw-ergoter","fw-atermoyer","fw-s-enorgueillir","fw-abhorrer","fw-dilapider","fw-exacerber"],"dialogues":["11"]},
+      {"id":"c2-4","name":"Trừu tượng","items":["fw-une-gageure","fw-un-écueil","fw-une-aporie","fw-un-oxymore","fw-la-quintessence","fw-une-antinomie","fw-un-paroxysme","fw-une-panacée","fw-un-truisme","fw-la-véracité","fw-un-palliatif","fw-une-digression"],"grammar":["18"],"readings":["12"]},
+      {"id":"c2-5","name":"Xã hội và quyền lực","items":["fw-un-sycophante","fw-la-gabegie","fw-une-prébende","fw-un-satrape","fw-le-népotisme","fw-un-ostracisme","fw-un-thuriféraire","fw-la-coercition","fw-un-subterfuge","fw-une-connivence","fw-la-prévarication","fw-une-sinécure"]},
+      {"id":"c2-6","name":"Tính tình và dáng vẻ","items":["fw-taciturne","fw-truculent","fw-diaphane","fw-hâve","fw-sibyllin","fw-primesautier","fw-ombrageux","fw-atrabilaire","fw-impavide","fw-matois","fw-chafouin","fw-alangui"],"dialogues":["12"]},
+      {"id":"c2-7","name":"Thành ngữ hiếm","items":["fw-battre-la-campagne","fw-tirer-à-hue-et-à-dia","fw-être-sur-la-sellette","fw-ménager-la-chèvre-et-le-chou","fw-faire-long-feu","fw-à-brûle-pourpoint","fw-tomber-de-Charybde-en-Scylla","fw-à-l-emporte-pièce","fw-tenir-la-dragée-haute","fw-faire-amende-honorable","fw-se-perdre-en-conjectures","fw-avoir-maille-à-partir"]},
+      {"id":"c2-8","name":"Liên từ và cụm trang trọng","items":["fw-nonobstant","fw-derechef","fw-sciemment","fw-itou","fw-peu-ou-prou","fw-a-fortiori","fw-in-fine","fw-quoi-qu-il-en-soit","fw-force-est-de-constater","fw-à-l-aune-de","fw-il-appert","fw-en-l-occurrence"],"grammar":["19"]},
+      {"id":"c2-classics","name":"Flaubert","readings":["c11"]},
+      {"id":"c2-proust","name":"Proust","readings":["c12","c13"]}
     ]}
   ]
 }

@@ -5,9 +5,9 @@ App tự học tiếng Trung, Nga, Anh và Pháp cho người Việt, chạy off
 - **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 723 từ HSK 1 đến 6, ngữ pháp, hội thoại và bài đọc
 - **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 652 từ từ nhập môn tới C2, các cách và thể động từ, hội thoại và bài đọc
 - **Tiếng Anh:** 462 từ từ nhập môn tới C2, 12 thì, hội thoại, ngữ pháp và từ TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
-- **Tiếng Pháp (đang thêm dần):** nhập môn tới A2, phần phát âm, bốn thì với bảng chia động từ, 240 từ kèm mạo từ, bàn phím chữ có dấu, hội thoại và bài đọc
-- **Kinh điển:** 74 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare...), có bản dịch, chú giải từng từ và câu hỏi
-- **Chung:** lộ trình bài học theo mức độ (Trung, Nga, Anh đủ bảy bậc, từ nhập môn tới C2; Pháp mới tới A2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
+- **Tiếng Pháp:** phát âm, 624 từ kèm mạo từ từ nhập môn tới C2, tám thì với bảng chia động từ, ngữ pháp, bàn phím chữ có dấu, hội thoại và bài đọc
+- **Kinh điển:** 84 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare, Maupassant, Proust...), có bản dịch, chú giải từng từ và câu hỏi
+- **Chung:** lộ trình bài học theo mức độ (cả bốn thứ tiếng đủ bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
 
