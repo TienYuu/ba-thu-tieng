@@ -1,29 +1,48 @@
 {
   "levels": [
+    {"id":"a0","name":"Nhập môn","summary":"Chào hỏi, số đếm, câu với to be","lessons":[
+      {"id":"a0-1","name":"Chào hỏi","items":["eb-hello","eb-goodbye","eb-please","eb-thank-you","eb-sorry","eb-excuse-me","eb-welcome","eb-yes","eb-no","eb-name","eb-friend","eb-nice"],"dialogues":["0"]},
+      {"id":"a0-2","name":"Số đếm và ngày","items":["eb-one","eb-two","eb-three","eb-four","eb-five","eb-six","eb-seven","eb-eight","eb-nine","eb-ten","eb-today","eb-tomorrow"]},
+      {"id":"a0-3","name":"Người và gia đình","items":["eb-family","eb-mother","eb-father","eb-brother","eb-sister","eb-child","eb-man","eb-woman","eb-baby","eb-teacher","eb-student","eb-doctor"],"grammar":["23"]},
+      {"id":"a0-4","name":"Đồ vật trong nhà","items":["eb-house","eb-room","eb-door","eb-window","eb-table","eb-chair","eb-bed","eb-book","eb-pen","eb-phone","eb-bag","eb-water"],"readings":["15"]}
+    ]},
+    {"id":"a1","name":"A1","summary":"Việc hằng ngày, there is, can, thì hiện tại","lessons":[
+      {"id":"a1-1","name":"Ăn uống","items":["eb-rice","eb-bread","eb-meat","eb-fish","eb-egg","eb-fruit","eb-vegetable","eb-milk","eb-coffee","eb-tea","eb-breakfast","eb-dinner"],"dialogues":["1"]},
+      {"id":"a1-2","name":"Việc hằng ngày","items":["eb-eat","eb-drink","eb-sleep","eb-work","eb-study","eb-read","eb-write","eb-listen","eb-cook","eb-wash","eb-walk","eb-run"],"tenses":["eu0"],"grammar":["25"]},
+      {"id":"a1-3","name":"Nơi chốn","items":["eb-school","eb-hospital","eb-market","eb-shop","eb-bank","eb-park","eb-street","eb-city","eb-country","eb-station","eb-restaurant","eb-library"],"grammar":["24"],"dialogues":["2"]},
+      {"id":"a1-4","name":"Thời gian","items":["eb-day","eb-week","eb-month","eb-year","eb-morning","eb-afternoon","eb-evening","eb-night","eb-now","eb-yesterday","eb-always","eb-never"],"readings":["16"]},
+      {"id":"a1-5","name":"Tính từ thường dùng","items":["eb-big","eb-small","eb-hot","eb-cold","eb-new","eb-old","eb-good","eb-bad","eb-happy","eb-tired","eb-hungry","eb-beautiful"]},
+      {"id":"a1-6","name":"Cơ thể và quần áo","items":["eb-head","eb-hand","eb-eye","eb-foot","eb-hair","eb-face","eb-tooth","eb-sick","eb-shirt","eb-shoes","eb-hat","eb-dress"],"grammar":["26"]},
+      {"id":"a1-7","name":"Thiên nhiên và đi lại","items":["eb-sun","eb-rain","eb-wind","eb-tree","eb-river","eb-sea","eb-bus","eb-train","eb-car","eb-bicycle","eb-dog","eb-cat"],"readings":["17"]},
+      {"id":"a1-8","name":"Động từ hay dùng","items":["eb-go","eb-come","eb-buy","eb-give","eb-take","eb-open","eb-close","eb-help","eb-like","eb-want","eb-know","eb-live"],"tenses":["eu1"]},
+      {"id":"a1-classics","name":"Ngụ ngôn dễ đọc","readings":["c32","c33"]}
+    ]},
     {"id":"a2","name":"A2","summary":"Từ nền tảng, thì cơ bản","lessons":[
-      {"id":"a2-1","name":"Ở chỗ làm","items":["eb-office","eb-employee","eb-manager","eb-customer","eb-meeting","eb-printer","eb-message","eb-copy","eb-hire","eb-explain","eb-finish","eb-busy"],"tenses":["eu0"],"readings":["8"]},
+      {"id":"a2-1","name":"Ở chỗ làm","items":["eb-office","eb-employee","eb-manager","eb-customer","eb-meeting","eb-printer","eb-message","eb-copy","eb-hire","eb-explain","eb-finish","eb-busy"],"readings":["8"]},
       {"id":"a2-2","name":"Mua sắm và ăn uống","items":["eb-price","eb-cash","eb-bill","eb-size","eb-cheap","eb-order","eb-menu","eb-delicious","eb-fresh","eb-borrow","eb-spend","eb-return"],"grammar":["11"],"readings":["10"]},
-      {"id":"a2-3","name":"Đi lại và chỗ ở","items":["eb-ticket","eb-airport","eb-passport","eb-platform","eb-arrive","eb-leave","eb-delay","eb-traffic","eb-map","eb-corner","eb-rent","eb-repair"],"tenses":["eu1"],"readings":["9"]},
-      {"id":"a2-4","name":"Cuộc sống hằng ngày","items":["eb-healthy","eb-exercise","eb-appointment","eb-medicine","eb-neighbor","eb-invite","eb-decide","eb-improve","eb-remember","eb-quiet","eb-dangerous","eb-popular"],"grammar":["12"]},
+      {"id":"a2-3","name":"Đi lại và chỗ ở","items":["eb-ticket","eb-airport","eb-passport","eb-platform","eb-arrive","eb-leave","eb-delay","eb-traffic","eb-map","eb-corner","eb-rent","eb-repair"],"readings":["9"],"dialogues":["3"]},
+      {"id":"a2-4","name":"Cuộc sống hằng ngày","items":["eb-healthy","eb-exercise","eb-appointment","eb-medicine","eb-neighbor","eb-invite","eb-decide","eb-improve","eb-remember","eb-quiet","eb-dangerous","eb-popular"],"grammar":["12"],"dialogues":["4"]},
       {"id":"a2-5","name":"Phrasal verb: sinh hoạt","items":["ep-get-up","ep-give-up","ep-look-after","ep-look-for","ep-look-up","ep-get-along-with","ep-grow-up","ep-put-on","ep-turn-on","ep-turn-off","ep-work-out","ep-get-over","ep-calm-down"],"tenses":["eu4"]},
       {"id":"a2-6","name":"Phrasal verb: quan hệ, thói quen","items":["ep-clean-up","ep-hang-out","ep-catch-up-on","ep-come-across","ep-break-up","ep-make-up","ep-eat-out","ep-stay-up","ep-take-up","ep-take-after","ep-put-up-with","ep-let-down","ep-watch-out"],"grammar":["8"]},
       {"id":"a2-7","name":"Phrasal verb: đi lại","items":["ep-take-off","ep-check-in","ep-check-out","ep-pick-up","ep-drop-off","ep-set-off","ep-get-on","ep-get-off","ep-see-off","ep-hold-up","ep-slow-down","ep-speed-up","ep-pull-over","ep-fill-up","ep-stop-by","ep-get-around","ep-show-up","ep-line-up","ep-end-up"],"tenses":["eu8"],"grammar":["7"]},
+      {"id":"a2-8","name":"Thiên nhiên và kỳ nghỉ","items":["eb-beach","eb-mountain","eb-forest","eb-lake","eb-island","eb-village","eb-bridge","eb-cloud","eb-storm","eb-season","eb-holiday","eb-photo"]},
       {"id":"a2-classics","name":"Tác phẩm kinh điển","readings":["c0","c1","c10","c11"]}
     ]},
     {"id":"b1","name":"B1","summary":"Từ TOEIC, ngữ pháp Part 5","isDefault":true,"lessons":[
-      {"id":"b1-1","name":"Nhân sự","items":["eb-applicant","eb-candidate","eb-qualified","eb-recruit","eb-promotion","eb-resign","eb-retire","eb-supervisor","eb-colleague","eb-benefits","eb-salary","eb-performance"],"grammar":["0"],"readings":["4"]},
+      {"id":"b1-1","name":"Nhân sự","items":["eb-applicant","eb-candidate","eb-qualified","eb-recruit","eb-promotion","eb-resign","eb-retire","eb-supervisor","eb-colleague","eb-benefits","eb-salary","eb-performance"],"grammar":["0"],"readings":["4"],"dialogues":["5"]},
       {"id":"b1-2","name":"Văn phòng và họp","items":["eb-agenda","eb-attend","eb-deadline","eb-submit","eb-schedule","eb-postpone","eb-proposal","eb-document","eb-headquarters","eb-department","eb-participate","eb-available"],"tenses":["eu2"],"readings":["5"]},
-      {"id":"b1-3","name":"Mua bán và khách hàng","items":["eb-invoice","eb-receipt","eb-refund","eb-warranty","eb-discount","eb-purchase","eb-delivery","eb-inventory","eb-supplier","eb-complaint","eb-defective","eb-satisfied"],"grammar":["1"],"readings":["1"]},
+      {"id":"b1-3","name":"Mua bán và khách hàng","items":["eb-invoice","eb-receipt","eb-refund","eb-warranty","eb-discount","eb-purchase","eb-delivery","eb-inventory","eb-supplier","eb-complaint","eb-defective","eb-satisfied"],"grammar":["1"],"readings":["1"],"dialogues":["6"]},
       {"id":"b1-4","name":"Tài chính","items":["eb-budget","eb-expense","eb-revenue","eb-profit","eb-investment","eb-loan","eb-reimburse","eb-estimate","eb-account","eb-payment"],"grammar":["4"],"readings":["7"]},
       {"id":"b1-5","name":"Hợp đồng và quy định","items":["eb-contract","eb-agreement","eb-negotiate","eb-approve","eb-comply","eb-regulation","eb-expire","eb-renew","eb-confidential","eb-mandatory"],"grammar":["5"]},
       {"id":"b1-6","name":"Đi công tác và cơ sở vật chất","items":["eb-itinerary","eb-reservation","eb-accommodation","eb-departure","eb-luggage","eb-boarding-pass","eb-equipment","eb-maintenance","eb-renovate","eb-facility"],"tenses":["eu5"],"readings":["0","6"]},
       {"id":"b1-7","name":"Phrasal verb: công việc","items":["ep-carry-out","ep-take-over","ep-take-on","ep-set-up","ep-lay-off","ep-step-down","ep-hand-in","ep-fill-out","ep-deal-with","ep-come-up-with","ep-figure-out"],"grammar":["9"],"tenses":["eu3"]},
       {"id":"b1-8","name":"Phrasal verb: tiến độ và sự cố","items":["ep-draw-up","ep-roll-out","ep-phase-out","ep-follow-up-on","ep-look-into","ep-keep-up-with","ep-fall-behind","ep-run-into","ep-back-up","ep-break-down","ep-sign-up-for"],"grammar":["6"],"tenses":["eu9"]},
+      {"id":"b1-9","name":"Xã hội và môi trường","items":["eb-environment","eb-pollution","eb-recycle","eb-government","eb-population","eb-journalist","eb-advertisement","eb-opinion","eb-argue","eb-experience","eb-knowledge","eb-effort"]},
       {"id":"b1-classics","name":"Tác phẩm kinh điển","readings":["c2","c3","c4","c12","c13","c14"]}
     ]},
     {"id":"b2","name":"B2","summary":"Idiom, câu phức, đọc bài dài hơn","lessons":[
-      {"id":"b2-1","name":"Phrasal verb: họp hành","items":["ep-put-off","ep-call-off","ep-bring-up","ep-point-out","ep-go-over","ep-turn-down","ep-wrap-up","ep-get-back-to","ep-hold-on","ep-hang-up","ep-put-through"],"grammar":["2"]},
-      {"id":"b2-2","name":"Phrasal verb: trao đổi","items":["ep-speak-up","ep-pass-on","ep-settle-on","ep-leave-out","ep-stand-for","ep-bring-about","ep-find-out","ep-turn-out","ep-count-on","ep-look-forward-to","ep-stick-to"],"grammar":["13"]},
+      {"id":"b2-1","name":"Phrasal verb: họp hành","items":["ep-put-off","ep-call-off","ep-bring-up","ep-point-out","ep-go-over","ep-turn-down","ep-wrap-up","ep-get-back-to","ep-hold-on","ep-hang-up","ep-put-through"],"grammar":["2"],"dialogues":["7"]},
+      {"id":"b2-2","name":"Phrasal verb: trao đổi","items":["ep-speak-up","ep-pass-on","ep-settle-on","ep-leave-out","ep-stand-for","ep-bring-about","ep-find-out","ep-turn-out","ep-count-on","ep-look-forward-to","ep-stick-to"],"grammar":["13"],"dialogues":["8"]},
       {"id":"b2-3","name":"Phrasal verb: tiền và mua sắm","items":["ep-pay-off","ep-pay-back","ep-cut-back-on","ep-run-out-of","ep-sell-out","ep-stock-up-on","ep-add-up","ep-make-up-for","ep-account-for","ep-shop-around","ep-try-on","ep-throw-away","ep-go-up","ep-go-down","ep-save-up","ep-give-away","ep-close-down","ep-fall-through"],"tenses":["eu6"]},
       {"id":"b2-4","name":"Idiom: công việc","items":["ei-on-the-same-page","ei-get-the-ball-rolling","ei-think-outside-the-box","ei-call-it-a-day","ei-back-to-square-one","ei-cut-corners","ei-learn-the-ropes","ei-go-the-extra-mile","ei-by-the-book","ei-in-the-loop","ei-get-down-to-business","ei-touch-base","ei-up-in-the-air","ei-a-win-win-situation","ei-on-the-right-track","ei-pull-strings","ei-see-eye-to-eye","ei-a-long-shot"],"grammar":["3"],"readings":["2"]},
       {"id":"b2-5","name":"Idiom: thời gian và tiền","items":["ei-in-the-nick-of-time","ei-around-the-clock","ei-at-the-eleventh-hour","ei-once-in-a-blue-moon","ei-better-late-than-never","ei-cost-an-arm-and-a-leg","ei-break-the-bank","ei-make-ends-meet","ei-save-for-a-rainy-day","ei-time-flies","ei-kill-time","ei-on-the-dot","ei-in-the-long-run","ei-from-scratch","ei-in-full-swing","ei-on-a-shoestring"],"tenses":["eu10"],"readings":["3"]},
@@ -32,12 +51,12 @@
       {"id":"b2-classics","name":"Tác phẩm kinh điển","readings":["c5","c6","c15","c16","c17","c28","c29","c18","c30","c31","c19"]}
     ]},
     {"id":"c1","name":"C1","summary":"Từ học thuật và kinh doanh, câu trang trọng","lessons":[
-      {"id":"c1-1","name":"Chiến lược và quản trị","items":["eb-leverage","eb-streamline","eb-merger","eb-acquisition","eb-stakeholder","eb-feasible","eb-contingency","eb-delegate","eb-oversee","eb-benchmark","eb-unanimous","eb-incentive"],"grammar":["14"]},
+      {"id":"c1-1","name":"Chiến lược và quản trị","items":["eb-leverage","eb-streamline","eb-merger","eb-acquisition","eb-stakeholder","eb-feasible","eb-contingency","eb-delegate","eb-oversee","eb-benchmark","eb-unanimous","eb-incentive"],"grammar":["14"],"dialogues":["9"]},
       {"id":"c1-2","name":"Số liệu và lập luận","items":["eb-fluctuate","eb-substantial","eb-negligible","eb-comprehensive","eb-preliminary","eb-inevitable","eb-plausible","eb-ambiguous","eb-undermine","eb-outweigh","eb-discrepancy","eb-allocate"],"grammar":["16"],"readings":["11"]},
       {"id":"c1-3","name":"Pháp lý và quy định","items":["eb-liability","eb-waive","eb-breach","eb-amend","eb-enforce","eb-jeopardize","eb-mitigate","eb-stipulate","eb-transparent","eb-tentative","eb-withhold","eb-adhere"],"grammar":["15"],"readings":["12"]},
       {"id":"c1-4","name":"Con người và thái độ","items":["eb-meticulous","eb-resilient","eb-reluctant","eb-candid","eb-versatile","eb-diligent","eb-rapport","eb-expertise","eb-scrutinize","eb-compromise","eb-advocate","eb-commend"]},
       {"id":"c1-5","name":"Văn chương và cảm xúc","items":["eb-narrative","eb-protagonist","eb-plot","eb-metaphor","eb-irony","eb-vivid","eb-melancholy","eb-solitude","eb-longing","eb-timeless","eb-foreshadow","eb-portray"],"grammar":["17"]},
-      {"id":"c1-6","name":"Xã hội và tranh luận","items":["eb-equality","eb-justice","eb-liberty","eb-dignity","eb-prejudice","eb-controversy","eb-assert","eb-refute","eb-concede","eb-perspective","eb-profound","eb-legacy"],"grammar":["18"]},
+      {"id":"c1-6","name":"Xã hội và tranh luận","items":["eb-equality","eb-justice","eb-liberty","eb-dignity","eb-prejudice","eb-controversy","eb-assert","eb-refute","eb-concede","eb-perspective","eb-profound","eb-legacy"],"grammar":["18"],"dialogues":["10"]},
       {"id":"c1-7","name":"Khung cảnh và không khí","items":["eb-bleak","eb-desolate","eb-serene","eb-radiant","eb-eerie","eb-barren","eb-lush","eb-immense","eb-fleeting","eb-relentless","eb-gloomy","eb-faint"]},
       {"id":"c1-8","name":"Suy nghĩ và hành động","items":["eb-contemplate","eb-linger","eb-wander","eb-conceal","eb-reveal","eb-yearn","eb-despise","eb-cherish","eb-endure","eb-provoke","eb-shatter","eb-strive"],"grammar":["19"]},
       {"id":"c1-classics","name":"Tác phẩm kinh điển","readings":["c8","c9","c27"]}
@@ -45,10 +64,12 @@
     {"id":"c2","name":"C2","summary":"Sắc thái tinh tế, văn chương, lập luận sắc bén","lessons":[
       {"id":"c2-1","name":"Lập luận sắc bén","items":["eb-fallacy","eb-tenuous","eb-cogent","eb-spurious","eb-corroborate","eb-exacerbate","eb-elucidate","eb-conflate","eb-contentious","eb-unequivocal","eb-caveat","eb-paradigm"],"grammar":["20"],"readings":["13"]},
       {"id":"c2-2","name":"Quyền lực và xã hội","items":["eb-hegemony","eb-disenfranchised","eb-complicit","eb-impunity","eb-insidious","eb-egregious","eb-coerce","eb-appease","eb-upheaval","eb-entrenched","eb-rhetoric","eb-scapegoat"],"grammar":["21"]},
-      {"id":"c2-3","name":"Tính cách và thái độ","items":["eb-magnanimous","eb-obstinate","eb-fastidious","eb-taciturn","eb-gregarious","eb-sanctimonious","eb-aloof","eb-nonchalant","eb-capricious","eb-stoic","eb-gullible","eb-astute"],"grammar":["22"]},
+      {"id":"c2-3","name":"Tính cách và thái độ","items":["eb-magnanimous","eb-obstinate","eb-fastidious","eb-taciturn","eb-gregarious","eb-sanctimonious","eb-aloof","eb-nonchalant","eb-capricious","eb-stoic","eb-gullible","eb-astute"],"grammar":["22"],"dialogues":["11"]},
       {"id":"c2-4","name":"Ngôn từ văn chương","items":["eb-ephemeral","eb-poignant","eb-evocative","eb-sombre","eb-labyrinthine","eb-ominous","eb-ineffable","eb-wistful","eb-harrowing","eb-juxtapose","eb-allude","eb-nuance"],"readings":["14"]},
       {"id":"c2-5","name":"Thay đổi và mức độ","items":["eb-burgeoning","eb-dwindle","eb-proliferate","eb-abate","eb-curtail","eb-supplant","eb-ubiquitous","eb-paucity","eb-myriad","eb-minuscule","eb-inexorable","eb-precipitate"]},
       {"id":"c2-6","name":"Nói năng tinh tế","items":["ei-the-elephant-in-the-room","ei-split-hairs","ei-move-the-goalposts","ei-play-devils-advocate","ei-a-double-edged-sword","ei-cut-to-the-chase","ei-read-between-the-lines","ei-a-foregone-conclusion","ei-open-a-can-of-worms","ei-in-a-nutshell","ei-a-storm-in-a-teacup","ei-keep-someone-at-arms-length"]},
+      {"id":"c2-7","name":"Tư duy và tri thức","items":["eb-empirical","eb-esoteric","eb-corollary","eb-dichotomy","eb-epitome","eb-tacit","eb-salient","eb-inherent","eb-pragmatic","eb-cognizant","eb-conundrum","eb-anomaly"],"dialogues":["12"]},
+      {"id":"c2-8","name":"Hành động và quan hệ","items":["eb-relinquish","eb-instigate","eb-placate","eb-vindicate","eb-languish","eb-scoff","eb-berate","eb-ostracize","eb-reminisce","eb-squander","eb-bolster","eb-thwart"]},
       {"id":"c2-classics","name":"Dickens, Thoreau, Shakespeare","readings":["c7","c25","c26"]},
       {"id":"c2-novels","name":"Tiểu thuyết kinh điển","readings":["c20","c21","c22","c23","c24"]}
     ]}

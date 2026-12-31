@@ -1,12 +1,12 @@
-# Ba thứ tiếng
+# Muôn Tiếng
 
-App tự học ba thứ tiếng, chạy offline trên điện thoại (PWA), không cần máy chủ.
+App tự học tiếng Trung, Nga và Anh cho người Việt, chạy offline trên điện thoại (PWA), không cần máy chủ.
 
-- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 639 từ HSK 1 đến 6, ngữ pháp, hội thoại và bài đọc
-- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 492 từ từ A1 tới C1, các cách và thể động từ, hội thoại và bài đọc
-- **Tiếng Anh:** 12 thì, ngữ pháp và từ vựng TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
-- **Kinh điển:** 69 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare...), có bản dịch, chú giải từng từ và câu hỏi
-- **Chung:** lộ trình bài học theo mức độ (Trung tới HSK 6, Nga tới C1, Anh A2 tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
+- **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 723 từ HSK 1 đến 6, ngữ pháp, hội thoại và bài đọc
+- **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 652 từ từ nhập môn tới C2, các cách và thể động từ, hội thoại và bài đọc
+- **Tiếng Anh:** 462 từ từ nhập môn tới C2, 12 thì, hội thoại, ngữ pháp và từ TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
+- **Kinh điển:** 71 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare...), có bản dịch, chú giải từng từ và câu hỏi
+- **Chung:** lộ trình bài học theo mức độ (cả ba thứ tiếng cùng bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
 
@@ -47,7 +47,7 @@ Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**
 
 ```
 npm run build   # cập nhật danh sách file tải trước, file offline và mã phiên bản
-npm test        # 38 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
+npm test        # 39 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
 npm start       # mở thử ở http://localhost:8000
 ```
 

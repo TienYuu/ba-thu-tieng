@@ -43,7 +43,7 @@ test('kế hoạch lấy mục mới từ mức bắt đầu, đổi mức thì 
 test('học hết mức này thì sang mức sau, học hết mức cao nhất thì quay về mức thấp', () => {
   const { path } = getLanguage('en');
   const learn = id => path.levels.find(level => level.id === id).ids.forEach(item => recordAnswer(item, true, true));
-  for (const [level, next] of [['b1', 'b2'], ['b2', 'c1'], ['c1', 'c2'], ['c2', 'a2']]) {
+  for (const [level, next] of [['b1', 'b2'], ['b2', 'c1'], ['c1', 'c2'], ['c2', 'a0'], ['a0', 'a1'], ['a1', 'a2']]) {
     learn(level);
     assert.equal(path.currentLesson().level.id, next);
     assert.deepEqual(levelsOf(planIds('en')), [next]);
@@ -58,4 +58,27 @@ test('ngữ pháp trong kế hoạch không vượt mức của từ đang học
   findItems({ lang: 'zh', group: 'grammar', level: 'start' }).forEach(id => recordAnswer(id, true, true));
   const { extra } = dailyPlan().steps.find(step => step.key === 'zh').start();
   assert.deepEqual(extra.filter(id => getItem(id).kind === 'blank'), []);
+});
+
+/** Mức tối thiểu của mỗi bậc. Thêm ngôn ngữ mới cũng phải đạt. */
+const FLOOR = { first: { words: 48, grammar: 1, dialogues: 1, readings: 1, classics: 0 }, other: { words: 96, grammar: 3, dialogues: 2, readings: 2, classics: 1 } };
+
+test('các ngôn ngữ có cùng số bậc, và bậc nào cũng đủ từ, ngữ pháp, hội thoại, bài đọc, tác phẩm', () => {
+  const counts = allLanguages().map(({ path }) => path.levels.length);
+  assert.equal(new Set(counts).size, 1, `số bậc: ${counts}`);
+  for (const { meta, path, topics } of allLanguages()) {
+    path.levels.forEach((level, i) => {
+      const { lessons } = level;
+      const ids = new Set(level.ids);
+      const readings = lessons.flatMap(lesson => lesson.readings);
+      const found = {
+        words: findItems({ lang: meta.id, level: level.id, skill: 'speak' }).length,
+        grammar: topics.filter(topic => ids.has(topic.questions[0].id)).length,
+        dialogues: lessons.flatMap(lesson => lesson.dialogues).length,
+        readings: readings.filter(reading => !reading.isClassic).length,
+        classics: readings.filter(reading => reading.isClassic).length,
+      };
+      for (const [part, least] of Object.entries(FLOOR[i ? 'other' : 'first'])) assert.ok(found[part] >= least, `${meta.id} ${level.name}: ${part} ${found[part]}, cần ${least}`);
+    });
+  }
 });

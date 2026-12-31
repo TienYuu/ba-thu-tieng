@@ -1,6 +1,6 @@
 // File này được tạo tự động, đừng sửa tay. Chạy: npm run build
 self.PRECACHE = {
-  "version": "c2a94be6d040",
+  "version": "cf28124fb269",
   "files": [
     "./",
     "index.html",
@@ -10,8 +10,10 @@ self.PRECACHE = {
     "assets/fonts/unbounded-latin-700.woff2",
     "assets/fonts/unbounded-vietnamese-700.woff2",
     "assets/icons/check.svg",
-    "assets/icons/icon-192.png",
-    "assets/icons/icon-512.png",
+    "assets/icons/muon-tieng-192.png",
+    "assets/icons/muon-tieng-512.png",
+    "assets/icons/muon-tieng-maskable-512.png",
+    "assets/icons/muon-tieng.svg",
     "css/base.css",
     "css/components.css",
     "css/screens.css",
@@ -19,6 +21,7 @@ self.PRECACHE = {
     "data/en/business.json",
     "data/en/classics.json",
     "data/en/confusable.json",
+    "data/en/dialogues.json",
     "data/en/grammar.json",
     "data/en/idioms.json",
     "data/en/language.json",

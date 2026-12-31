@@ -123,6 +123,23 @@
     ["coerce","appease"],
     ["insidious","egregious"],
     ["open a can of worms","the elephant in the room"],
-    ["split hairs","cut to the chase"]
+    ["split hairs","cut to the chase"],
+    ["breakfast","dinner"],
+    ["tea","coffee","milk"],
+    ["morning","afternoon","evening","night"],
+    ["always","never"],
+    ["big","small"],
+    ["hot","cold"],
+    ["bus","train","car"],
+    ["mother","father","sister","brother"],
+    ["mountain","forest","island","lake"],
+    ["pollution","environment"],
+    ["experience","knowledge","effort"],
+    ["tacit","salient","inherent"],
+    ["conundrum","anomaly","dichotomy"],
+    ["placate","berate","scoff"],
+    ["bolster","thwart"],
+    ["read","write","listen"],
+    ["give","take","buy"]
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "en",
   "name": "Tiếng Anh",
-  "tagline": "Các thì, ngữ pháp, từ TOEIC",
+  "tagline": "Từ vựng, các thì, ngữ pháp, TOEIC",
   "glyph": "Aa",
   "glyphScale": 0.7,
   "speech": "en-US",
@@ -34,7 +34,11 @@
     },
     {
       "id": "grammar",
-      "name": "Ngữ pháp TOEIC"
+      "name": "Ngữ pháp"
+    },
+    {
+      "id": "dialogue",
+      "name": "Hội thoại"
     },
     {
       "id": "reading",

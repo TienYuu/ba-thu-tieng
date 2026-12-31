@@ -1,4 +1,6 @@
-# Ghi chú dự án: Ba thứ tiếng
+# Ghi chú dự án: Muôn Tiếng
+
+Tên cũ là "Ba thứ tiếng". Địa chỉ trang, tên repo, khóa lưu trong máy (`storageKey`) và tên file sao lưu vẫn giữ tên cũ để không mất tiến độ của người dùng.
 
 Đọc file này trước khi sửa, thay cho việc đọc lại toàn bộ mã nguồn. Mỗi lần làm xong, cập nhật mục **Hiện trạng** và thêm một mục vào đầu **Nhật ký**.
 
@@ -9,11 +11,22 @@
 
 ## Hiện trạng nội dung
 
-| | Mức độ (số bài) | Từ vựng | Ngữ pháp | Hội thoại | Bài đọc | Kinh điển | Khác |
-|---|---|---|---|---|---|---|---|
-| Trung `zh` | Nhập môn (6), HSK 1 (9), HSK 2 (10), HSK 3 (11), HSK 4 (7), HSK 5 (8), HSK 6 (6) | 639 | 19 chủ điểm, 114 câu | 12 | 14 | 30 | 214 bộ thủ, 54 âm pinyin, 625 câu ghép |
-| Nga `ru` | Nhập môn (6), A1 (8), A2 (9), B1 (8), B2 (8), C1 (8) | 492 | 18 chủ điểm, 108 câu | 11 | 13 | 31 | 33 chữ cái, 3 thì, 428 câu ghép |
-| Anh `en` | A2 (8), B1 (9), B2 (8), C1 (9), C2 (8) | 270 từ, 107 phrasal verb, 88 idiom | 23 chủ điểm, 234 câu | không có | 15 | 32 | 12 thì, đề Part 5, 449 câu ghép |
+Mỗi ô: số từ (và cụm), chủ điểm ngữ pháp, hội thoại, bài đọc thường, bài đọc kinh điển.
+
+| Bậc | Trung `zh` | Nga `ru` | Anh `en` |
+|---|---|---|---|
+| Nhập môn | 62, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 |
+| A1 (HSK 1) | 96, 3, 2, 2, 2 | 114, 3, 2, 2, 1 | 96, 3, 2, 2, 2 |
+| A2 (HSK 2) | 138, 3, 4, 4, 3 | 103, 3, 4, 3, 3 | 105, 4, 2, 3, 4 |
+| B1 (HSK 3) | 139, 6, 3, 4, 5 | 99, 6, 3, 4, 8 | 100, 6, 2, 6, 6 |
+| B2 (HSK 4) | 96, 3, 2, 2, 4 | 96, 3, 2, 2, 9 | 116, 4, 2, 2, 11 |
+| C1 (HSK 5) | 96, 3, 2, 2, 11 | 96, 3, 2, 2, 5 | 96, 6, 2, 2, 3 |
+| C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 |
+| **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 |
+
+Ngoài ra: Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
+
+**Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
 
 Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 
@@ -28,6 +41,7 @@ Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 | Thêm tác phẩm kinh điển | `data/<mã>/classics.json` | thêm `id` vào bài `<mức>-classics` trong `levels.json`; trang danh sách ở `src/ui/languages/classics.js` |
 | Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
 | Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
+| Tên và ảnh app | `manifest.webmanifest`, `index.html`, `assets/icons/muon-tieng*` | đổi ảnh thì phải đổi cả tên file, vì Chrome so địa chỉ ảnh chứ không so nội dung |
 | Lịch ôn, số mục mỗi ngày, cỡ quiz | `src/config.js` | `CONFIG` |
 | Luyện nói: cách chấm, ngưỡng đạt | `src/languages/speaking.js`, `CONFIG.speaking` | `createSpeechCheck` |
 | Luyện nói: micro, lỗi quyền, mạng | `src/core/listen.js`, `src/ui/mic.js` | `listen`, `micPanel` |
@@ -100,7 +114,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | Từ Nga | `text` (có trọng âm U+0301), `meaning, gender?, example` (không trọng âm), `translation, note?` | `rw-<từ không trọng âm>` |
 | Từ Anh | `text, meaning, example, translation, note?` | `eb-` từ, `ep-` phrasal verb, `ei-` idiom |
 | Câu ngữ pháp | `sentence` có `___`, `answer, distractors` (3), `explanation, translation?, pinyin?` | `zg`, `rg`, `eg` + `<chủ điểm>-<số>` |
-| Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd` |
+| Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd`, `ed` |
 | Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
 | Tác phẩm kinh điển | như bài đọc, thêm `author, year, about, isRetold?` và `glossary` riêng; `\n` trong `text` là xuống dòng thơ | bài `c0`, `c1`...; câu hỏi `zc`, `rc`, `ec` + `<số>-<số>` |
 
@@ -123,6 +137,15 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không
 
 ## Nhật ký
 
+### 2026-12-31: Bậc ngang nhau, tên Muôn Tiếng, kế hoạch Nhật và Pháp
+- **Cùng bảy bậc:** Anh thêm `a0`, `a1`; Nga thêm `c2`; tên bậc tiếng Trung ghi "A1 (HSK 1)" tới "C2 (HSK 6)". Mã bậc cũ giữ nguyên.
+- **Nội dung mới:** 84 từ Trung, 160 từ Nga, 192 từ Anh; ngữ pháp Trung `19` tới `21`, Nga `18` tới `21`, Anh `23` tới `26`; hội thoại Trung `12` tới `15`, Nga `11` tới `15`, Anh `0` tới `12`; bài đọc Trung `14` tới `16`, Nga `13` tới `15`, Anh `15` tới `17`; hai ngụ ngôn Aesop kể lại `c32`, `c33` (Anh, `a1-classics`).
+- **Chuyển bậc:** thì `eu0`, `eu1` từ A2 xuống A1. Nga `c2-classics` (Анна Каренина, Шинель) và `c2-crime` (Преступление и наказание) lấy từ C1; `c1-dostoevsky` còn Мальчик у Христа на ёлке và Белые ночи; `c1-classics` của tiếng Nga không còn.
+- **Hội thoại tiếng Anh:** `data/en/dialogues.json`, nhóm `dialogue` trong `data/en/language.json`, nối trong `src/languages/en.js` và `src/ui/languages/en.js`. Tab "Luyện đề" đổi thành "Thực hành".
+- **Đề Part 5** bỏ qua chủ điểm có `examWeight: 0` (`examSources` trong `src/languages/en.js`), dùng cho ngữ pháp nhập môn và A1.
+- **Tên và ảnh:** ảnh gốc `assets/icons/muon-tieng.svg`, thêm bản `maskable` cho Android.
+- **Test mới:** "các ngôn ngữ có cùng số bậc" trong `tests/path.test.mjs`.
+
 ### 2026-12-27: HSK 5, HSK 6, Nga C1, Anh C2 và luyện nói
 - **Mức mới:** `hsk5`, `hsk6`, Nga `c1`, Anh `c2`. Thêm 132 từ Trung, 72 từ Nga, 60 từ và 12 idiom Anh; ngữ pháp Trung `15` tới `18`, Nga `15` tới `17`, Anh `20` tới `22`; bài đọc Trung `10` tới `13`, Nga `10` tới `12`, Anh `13`, `14`; hội thoại Trung `9` tới `11`, Nga `9`, `10`.
 - **Chia lại tác phẩm** (mã tác phẩm giữ nguyên, chỉ đổi bài học chứa nó):
@@ -138,7 +161,7 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không
 | Anh `c2-classics`, `c2-novels` | A Tale of Two Cities, Walden, Hamlet; Gatsby, Jane Eyre, Frankenstein, Moby-Dick |
 
 - Các bài `hsk4-luxun`, `b2-dostoevsky`, `b2-chekhov-gogol`, `c1-novels` nhắc ở các mục cũ bên dưới không còn nữa.
-- **Luyện nói:** đọc câu ví dụ vào micro, app tô từ sai hoặc sót. Có ở trang bài học, trang từ vựng, tab Thực hành (tiếng Anh là Luyện đề), quiz dạng Nói, một bước trong kế hoạch, và trả lời hội thoại bằng giọng nói. Khi đã quen (qua ô 1) thì giấu câu mẫu.
+- **Luyện nói:** đọc câu ví dụ vào micro, app tô từ sai hoặc sót. Có ở trang bài học, trang từ vựng, tab Thực hành, quiz dạng Nói, một bước trong kế hoạch, và trả lời hội thoại bằng giọng nói. Khi đã quen (qua ô 1) thì giấu câu mẫu.
 - **Giới hạn:** nhận giọng nói là dịch vụ của trình duyệt, cần micro và thường cần mạng; trình duyệt không có thì app báo. Chỉ chấm từ nghe được, không chấm thanh điệu hay trọng âm. Mới thử bằng bộ nhận giọng nói giả lập, **chưa thử bằng giọng người thật**.
 - `data/zh/sounds.json` (chữ đồng âm) tạo bằng `pypinyin`. Khi thêm từ mới mà câu đọc đúng vẫn bị báo sai vì chữ đồng âm thì thêm vào đây.
 - **Test mới:** `tests/speaking.test.mjs`.
@@ -201,6 +224,6 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `sp-` luyện nói (không
 
 ## Việc còn lại
 - Chưa thử trên điện thoại thật: viết bằng ngón tay, giọng đọc Trung và Nga.
-- Tiếng Anh chưa có hội thoại.
+- Thêm tiếng Nhật và tiếng Pháp: mới có [kế hoạch](https://claude.ai/artifact/F5R1J76iGUGXwSgDRCcxHq), chờ người dùng chọn làm tiếng nào trước.
 - Luyện nói chưa thử với giọng người thật trên điện thoại.
 - Ý tưởng chưa làm: ghi âm rồi nghe lại, tự thêm từ của riêng mình.

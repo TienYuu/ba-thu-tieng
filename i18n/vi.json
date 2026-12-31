@@ -132,7 +132,7 @@
     "vocabulary": { "words": { "subtitle": "{count} từ HSK 1 đến 6, có âm Hán Việt", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: 学, xue, học", "hanviet": "Hán Việt" } }
   },
   "ru": {
-    "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ, từ A1 tới C1", "grammar": "{topics} chủ điểm: các cách, thể động từ, so sánh" },
+    "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ, từ nhập môn tới C2", "grammar": "{topics} chủ điểm: các cách, thể động từ, so sánh" },
     "sections": { "path": "Lộ trình", "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
     "letters": { "listen": "Nghe chữ cái", "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
     "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Xem thứ tự nét, tô theo mẫu, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
@@ -141,10 +141,10 @@
     "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: дом, nhà" } }
   },
   "en": {
-    "sections": { "path": "Lộ trình", "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ vựng", "practice": "Luyện đề", "classics": "Kinh điển" },
+    "sections": { "path": "Lộ trình", "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ vựng", "practice": "Thực hành", "classics": "Kinh điển" },
     "tenses": { "subtitle": "12 thì, câu hỏi theo kiểu TOEIC Part 5", "diagnose": "Kiểm tra xem quên thì nào", "pairs": "Các cặp dễ nhầm", "use": "Dùng khi", "negative": "Phủ định", "question": "Câu hỏi", "signals": "Dấu hiệu", "pitfall": "Dễ sai" },
-    "grammar": { "subtitle": "{count} chủ điểm hay gặp trong Part 5" },
-    "practice": { "subtitle": "Đề có tính giờ và bài đọc", "part": "Part {part}", "parts": { "part6": "Điền từ hoặc câu vào chỗ trống trong bài.", "part7": "Đọc rồi trả lời câu hỏi." } },
+    "grammar": { "subtitle": "{count} chủ điểm, từ câu đầu tiên tới văn trang trọng" },
+    "practice": { "subtitle": "Hội thoại, đề có tính giờ và bài đọc", "part": "Part {part}", "parts": { "part6": "Điền từ hoặc câu vào chỗ trống trong bài.", "part7": "Đọc rồi trả lời câu hỏi." } },
     "vocabulary": {
       "business": { "subtitle": "{count} từ, từ cơ bản tới nâng cao", "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: refund, hợp đồng" },
       "phrasalVerbs": { "subtitle": "{count} phrasal verb", "learn": "Học {count} cụm mới", "search": "Tìm cụm", "placeholder": "Tìm: take, off, hoãn" },

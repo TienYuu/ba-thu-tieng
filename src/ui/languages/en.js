@@ -7,6 +7,7 @@ import { startQuiz } from '../launch.js';
 import { currentHash } from '../navigation.js';
 import { backOf, tab, ui } from '../ui-state.js';
 import { classicsPage } from './classics.js';
+import { dialoguePages } from './dialogue.js';
 import { grammarPages } from './grammar.js';
 import { pathPages } from './path.js';
 import { isPlain, readingPages } from './reading.js';
@@ -22,8 +23,9 @@ export function createEnglishScreen(language) {
   const idioms = vocabularyPage(language, 'idioms');
   const business = vocabularyPage(language, 'business');
   const grammar = grammarPages(language);
+  const dialogues = dialoguePages(language);
   const readings = readingPages(language);
-  const path = pathPages(language, { readings });
+  const path = pathPages(language, { dialogues, readings });
   const speaking = speakingPanel(language, path);
   const classics = classicsPage(language, readings);
   /** Bài đọc của từng phần trong đề TOEIC. */
@@ -45,6 +47,7 @@ export function createEnglishScreen(language) {
     practice: {
       subtitle: () => t('en.practice.subtitle'),
       body: () => `${speaking.render()}<div class="note"><h2>${t('exam.title')}</h2><p>${t('exam.about', CONFIG.exam)}</p>${ui.exam && !ui.exam.finished ? button(t('exam.resume'), { act: 'resumeExam' }, { style: 'lang' }) : button(t('exam.start'), { act: 'startExam', value: lang }, { style: 'lang' })}</div>
+        <h2>${t('practice.dialogues')}</h2>${dialogues.render()}
         ${readingParts.map(part => `<h2>${t('en.practice.part', { part })}</h2><p class="dim">${t(`en.practice.parts.part${part}`)}</p>${readings.render(reading => reading.part === part)}`).join('')}`,
     },
     classics: { subtitle: classics.subtitle, body: classics.render },
@@ -61,7 +64,7 @@ export function createEnglishScreen(language) {
     render(param) {
       const tense = tenses.find(entry => entry.id === param);
       if (tense) return tensePage(tense);
-      return path.route(param) ?? grammar.route(param) ?? readings.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
+      return path.route(param) ?? grammar.route(param) ?? dialogues.route(param) ?? readings.route(param) ?? header({ lang, title: meta.name, subtitle: pages[section()].subtitle(), back: 'home', tabs: sectionTabs('en.section', SECTIONS.map(value => ({ value, label: t(`en.sections.${value}`) })), section()) })
         + page(pages[section()].body(), lang);
     },
     detail: item => (item.data.example?.marked && item.kind !== 'sentence' ? phraseDetail(item.data) : undefined),
@@ -70,6 +73,7 @@ export function createEnglishScreen(language) {
       ...idioms.actions,
       ...business.actions,
       ...grammar.actions,
+      ...dialogues.actions,
       ...readings.actions,
       ...path.actions,
       ...speaking.actions,
