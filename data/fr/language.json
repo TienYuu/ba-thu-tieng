@@ -6,7 +6,6 @@
   "speech": "fr-FR",
   "color": "#6a2fb5",
   "onColor": "#ffffff",
-  "isOptional": true,
   "isGrowing": true,
   "groups": [
     { "id": "sound", "name": "Phát âm" },

@@ -10,15 +10,12 @@ beforeEach(() => importState('{"c":{}}'));
 const french = getLanguage('fr');
 const formsOf = (name, tense) => french.conjugate(french.verbs.find(verb => verb.infinitive === name), { id: tense }).map(([subject, form]) => french.joined(subject, form));
 
-test('tiếng Pháp chỉ vào kế hoạch khi người học bật, và lựa chọn được sao lưu', () => {
+test('tiếng Pháp có sẵn trong kế hoạch như các thứ tiếng khác, tắt được và lựa chọn được sao lưu', () => {
   const keys = () => dailyPlan().steps.map(step => step.key);
-  assert.ok(!isEnabled('fr') && !keys().includes('fr') && keys().includes('ru'));
+  assert.ok(keys().includes('fr'));
   togglePart('fr');
   importState(exportState());
-  assert.ok(isEnabled('fr') && keys().includes('fr'));
-  togglePart('fr');
-  assert.ok(!isEnabled('fr'));
-  assert.doesNotMatch(exportState(), /"on"/);
+  assert.ok(!isEnabled('fr') && !keys().includes('fr'));
 });
 
 test('chia động từ: je thành j’ trước nguyên âm, phân từ hợp với chủ ngữ khi dùng être', () => {

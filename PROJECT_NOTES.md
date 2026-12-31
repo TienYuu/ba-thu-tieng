@@ -42,7 +42,6 @@ Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 | Thêm hội thoại, bài đọc | `data/<mã>/dialogues.json`, `readings.json` | bài đọc Trung và Nga phải có đủ từ trong `glossary` |
 | Thêm tác phẩm kinh điển | `data/<mã>/classics.json` | thêm `id` vào bài `<mức>-classics` trong `levels.json`; trang danh sách ở `src/ui/languages/classics.js` |
 | Tiếng Pháp: âm, động từ, thì | `data/fr/sounds.json`, `data/fr/verbs.json` | dạng chia lấy từ Lefff. passé composé, futur proche do `src/languages/fr.js` ghép ra |
-| Bật sẵn hay tắt sẵn một thứ tiếng | `isOptional` trong `data/<mã>/language.json` | `isEnabled`, `togglePart` trong `src/core/plan.js` |
 | Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
 | Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
 | Tên và ảnh app | `manifest.webmanifest`, `index.html`, `assets/icons/muon-tieng*` | đổi ảnh thì phải đổi cả tên file, vì Chrome so địa chỉ ảnh chứ không so nội dung |
@@ -129,7 +128,7 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 
 1. **Không đổi hay xóa `id` đã phát hành**, tiến độ được lưu theo `id`. Danh sách nằm ở `tests/fixtures/item-ids.json`, thêm mục mới thì thêm mã vào đó.
 2. Chữ hiển thị nằm trong `i18n/vi.json`, bài học nằm trong `data/`. Code không được chứa chữ có dấu (trừ chú thích).
-3. Dạng lưu trong bộ nhớ (`schema.js`) phải đọc được bản sao lưu cũ. Trường mới để tùy chọn, như `set.sl` (mức bắt đầu), `set.on` (thứ tiếng tự bật thêm).
+3. Dạng lưu trong bộ nhớ (`schema.js`) phải đọc được bản sao lưu cũ. Trường mới để tùy chọn, như `set.sl` (mức bắt đầu).
 4. `{ }` đánh dấu từ đang học trong câu ví dụ, `**đậm**` để in đậm. Không dùng HTML trong dữ liệu.
 5. Chạy `npm run build` trước khi commit, nếu không điện thoại đã cài app sẽ không nhận bản mới.
 
@@ -147,7 +146,7 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 - **Người dùng chọn làm tiếng Pháp trước tiếng Nhật.** Đợt sau của tiếng Pháp là B1 tới C2.
 - **Nội dung:** `data/fr/`: 240 từ, 8 chủ điểm ngữ pháp (`fg0` tới `fg7`), 5 hội thoại, 5 bài đọc, 3 tác phẩm: Le Corbeau et le Renard (kể lại), Demain dès l'aube (Gutenberg 29844), La Cigale et la Fourmi (Gutenberg 56327, đổi chính tả cổ: paîrai, oût, chantois).
 - **Code:** `src/languages/fr.js`, `src/ui/languages/fr.js`. Bàn phím có hàng chữ có dấu, ở `keyboard` trong `data/fr/language.json`. `comparable` coi nháy thẳng và nháy cong như nhau.
-- **Bật tắt thứ tiếng:** tiếng Pháp tắt sẵn trong kế hoạch. Trang tiếng Pháp có nút Thêm vào kế hoạch mỗi ngày. Màn hình chính: thứ tiếng đang tắt thu về một dòng trong Thứ tiếng khác. Quiz trộn chỉ lấy thứ tiếng đang bật, Tiến độ chỉ hiện thứ tiếng đang bật hoặc đã học.
+- **Ngang hàng với ba thứ tiếng kia:** có ô màu trên màn hình chính và bật sẵn trong kế hoạch, theo yêu cầu của người dùng (bản đầu tiên để tắt sẵn và gom vào mục riêng, đã bỏ). Quiz trộn chỉ lấy thứ tiếng đang bật, Tiến độ chỉ hiện thứ tiếng đang bật hoặc đã học.
 - **Luyện nói:** `data/fr/homophones.json` gom các từ đọc giống nhau (parle, parles, parlent), tạo bằng eSpeak. Thêm từ Pháp mới thì phải tạo lại file này.
 - **Chưa làm:** tải riêng dữ liệu từng thứ tiếng. Dữ liệu tiếng Pháp còn nhỏ nên chưa cần.
 - **Test mới:** `tests/french.test.mjs`.

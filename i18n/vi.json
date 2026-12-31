@@ -11,7 +11,7 @@
     "title": "Học hôm nay", "adjust": "Điều chỉnh", "start": "Bắt đầu", "continue": "Học tiếp", "streak": "Đã học {days} ngày liên tiếp",
     "allDone": "Xong kế hoạch hôm nay.", "more": "Học thêm một lượt", "nothingEnabled": "Bạn đã tắt hết các phần. Bấm Điều chỉnh để bật lại.",
     "paused": "Còn {count} mục đến hạn, nên hôm nay tạm dừng mục mới. Ôn xong bớt thì mục mới sẽ quay lại.",
-    "learned": "Đã học {seen}/{total}", "lesson": "{level}: {name}", "written": "viết {count}", "due": "cần ôn {count}", "install": "Cài lên màn hình chính", "others": "Thứ tiếng khác"
+    "learned": "Đã học {seen}/{total}", "lesson": "{level}: {name}", "written": "viết {count}", "due": "cần ôn {count}", "install": "Cài lên màn hình chính"
   },
   "plan": {
     "settings": "Điều chỉnh kế hoạch", "level": "Mức mỗi ngày", "levels": { "light": "Nhẹ", "medium": "Vừa", "heavy": "Nhiều" },
@@ -103,7 +103,7 @@
     "credit": "Các tác phẩm đã hết thời hạn bản quyền. Nguyên văn theo Wikisource và Project Gutenberg. Bản dịch, chú giải và câu hỏi do app tự soạn."
   },
   "path": {
-    "works": "Tác phẩm", "add": "Thêm vào kế hoạch mỗi ngày", "added": "Đã thêm {name} vào kế hoạch mỗi ngày.",
+    "works": "Tác phẩm",
     "title": "Lộ trình", "subtitle": "{levels} mức độ, {lessons} bài học", "progress": "Đã học {seen}/{total} mục", "continue": "Học tiếp: {name}", "startHere": "Kế hoạch mỗi ngày lấy từ mức này", "isStart": "Kế hoạch mỗi ngày đang lấy mục mới từ mức này.",
     "lesson": "{index}. {name}", "done": "Xong", "contents": { "items": "{count} mục", "grammar": "ngữ pháp", "dialogue": "hội thoại", "reading": "bài đọc", "works": "{count} tác phẩm" },
     "learn": "Học {count} mục mới", "quiz": "Quiz bài này", "speak": "Luyện nói bài này", "grammar": "Ngữ pháp", "dialogues": "Hội thoại", "readings": "Đọc hiểu", "items": "Từ và mục trong bài", "next": "Bài tiếp: {name}", "changed": "Đã đổi. Mục mới sẽ lấy từ {name}."

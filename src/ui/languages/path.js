@@ -1,7 +1,7 @@
 import { CONFIG } from '../../config.js';
 import { getItem } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
-import { isEnabled, setStartLevel, togglePart } from '../../core/plan.js';
+import { setStartLevel } from '../../core/plan.js';
 import { countSeen, stage, unseen } from '../../core/progress.js';
 import { percent, sample } from '../../core/util.js';
 import { describe } from '../../languages/describe.js';
@@ -46,7 +46,7 @@ export function pathPages(language, { dialogues, readings }) {
   function levelPage() {
     const level = shownLevel();
     const next = level.lessons.find(lesson => !isDone(lesson));
-    return `${isEnabled(lang) ? '' : button(t('path.add'), { act: `${lang}.addToPlan` }, { style: 'solid' })}${chipRow(key, path.levels.map(({ id, name }) => ({ value: id, label: name })), level.id)}
+    return `${chipRow(key, path.levels.map(({ id, name }) => ({ value: id, label: name })), level.id)}
       <div class="note"><div><h2>${escape(level.name)}</h2><p>${escape(level.summary)}</p></div>${progressBar(percent(countSeen(level.ids), level.ids.length))}<p class="dim">${progressText(level.ids)}</p></div>
       ${next ? button(t('path.continue', next), { go: hashOf(next) }, { style: 'lang' }) : ''}
       <div>${level.lessons.map(lessonRow).join('')}</div>
@@ -85,7 +85,6 @@ export function pathPages(language, { dialogues, readings }) {
       return lessonPage(lesson);
     },
     actions: {
-      [`${lang}.addToPlan`]: () => { togglePart(lang); refresh(); toast(t('path.added', language.meta)); },
       [`${lang}.learnLesson`]: ({ value }) => startCards(unseen(find(value).cards).slice(0, CONFIG.batch.vocabulary), { lang, back: currentHash() }),
       [`${lang}.quizLesson`]: ({ value }) => startQuiz(sample(find(value).quizIds, CONFIG.batch.vocabularyQuiz), { lang, back: currentHash(), isTest: true }),
       [`${lang}.speakLesson`]: ({ value }) => startSpeaking(find(value).cards, { lang, back: currentHash() }),

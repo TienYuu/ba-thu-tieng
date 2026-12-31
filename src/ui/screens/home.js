@@ -3,11 +3,11 @@ import { backupFileName, daysSinceBackup, markBackedUp, shouldRemindBackup, snoo
 import { allLanguages, findItems } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
 import { canInstall, install, isEmbedded } from '../../core/offline.js';
-import { dailyPlan, isEnabled, restartDay } from '../../core/plan.js';
+import { dailyPlan, restartDay } from '../../core/plan.js';
 import { countSeen, dueItems, streak } from '../../core/progress.js';
 import { exportState } from '../../core/store.js';
 import { percent } from '../../core/util.js';
-import { button, iconButton, page, progressBar, row } from '../components.js';
+import { button, iconButton, page, progressBar } from '../components.js';
 import { icon } from '../icons.js';
 import { dataset, escape } from '../markup.js';
 import { startPlanStep } from '../launch.js';
@@ -47,12 +47,9 @@ function languageBand({ meta, path }) {
     <h2>${meta.name}</h2><p>${lesson ? t('home.lesson', { level: lesson.level.name, name: lesson.name }) : meta.tagline}</p>${progressBar(percent(seen, ids.length))}<p>${status}</p></button>`;
 }
 
-/** Thứ tiếng không nằm trong kế hoạch chỉ chiếm một dòng nhỏ, bấm vào vẫn học được. */
-const otherLanguages = languages => (languages.length ? page(`<h2>${t('home.others')}</h2><div>${languages.map(({ meta }) => row({ data: { go: meta.id }, title: meta.name, detail: meta.tagline, side: '' })).join('')}</div>`) : '');
-
 export const homeScreen = {
   render: () => page(`${planPanel()}${shouldRemindBackup() ? backupReminder() : ''}${canInstall() ? button(t('home.install'), { act: 'install' }, { style: 'outline' }) : ''}`)
-    + allLanguages().filter(({ meta }) => isEnabled(meta.id)).map(languageBand).join('') + otherLanguages(allLanguages().filter(({ meta }) => !isEnabled(meta.id))),
+    + allLanguages().map(languageBand).join(''),
   actions: {
     step: ({ value }) => startPlanStep(value),
     restartDay: () => { restartDay(); refresh(); scrollTo(0, 0); },
