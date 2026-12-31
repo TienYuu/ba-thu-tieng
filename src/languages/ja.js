@@ -78,7 +78,8 @@ export async function createJapanese() {
     if (skill === 'draw') return { ...base, type: 'draw', character: entry.char, prompt: t('ask.kana.draw', { script }), text: entry.sound };
     const near = kana.filter(other => other.group === entry.group && other.sound !== entry.sound);
     const twins = data.kana.alike.filter(group => group.includes(entry.char)).flatMap(group => [...group]);
-    const rivals = [...shuffle(near.filter(other => twins.includes(other.char))).slice(0, 2), ...shuffle(near.filter(other => other.set === entry.set)), ...shuffle(near)];
+    const ranked = [...shuffle(near.filter(other => twins.includes(other.char))).slice(0, 2), ...shuffle(near.filter(other => other.set === entry.set)), ...shuffle(near)];
+    const rivals = ranked.filter((other, at) => ranked.findIndex(one => one.sound === other.sound) === at);
     const chars = rivals.map(other => other.char);
     if (listen) return choice(entry.char, chars, { ...base, layout: 'glyph', audio: entry.say, prompt: t('ask.kana.listen') });
     return pick([

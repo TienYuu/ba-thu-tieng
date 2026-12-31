@@ -7,7 +7,6 @@
   "color": "#0b7257",
   "onColor": "#ffffff",
   "isUnspaced": true,
-  "isGrowing": true,
   "groups": [
     { "id": "hiragana", "name": "Hiragana" },
     { "id": "katakana", "name": "Katakana" },

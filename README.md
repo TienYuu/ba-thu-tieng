@@ -6,9 +6,9 @@ App tự học tiếng Trung, Nga, Anh, Pháp và Nhật cho người Việt, ch
 - **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 652 từ từ nhập môn tới C2, các cách và thể động từ, hội thoại và bài đọc
 - **Tiếng Anh:** 462 từ từ nhập môn tới C2, 12 thì, hội thoại, ngữ pháp và từ TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
 - **Tiếng Pháp:** phát âm, 624 từ kèm mạo từ từ nhập môn tới C2, tám thì với bảng chia động từ, ngữ pháp, bàn phím chữ có dấu, hội thoại và bài đọc
-- **Tiếng Nhật (đang thêm, có tới A2/N4):** hiragana, katakana, kanji kèm âm Hán Việt, tập viết theo thứ tự nét, 240 từ, bảy thể động từ, bàn phím kana, hội thoại, bài đọc có furigana
-- **Kinh điển:** 87 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare, Maupassant, Proust...), có bản dịch, chú giải từng từ và câu hỏi
-- **Chung:** lộ trình bài học theo mức độ (Trung, Nga, Anh, Pháp đủ bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
+- **Tiếng Nhật:** hiragana, katakana, 445 kanji kèm âm Hán Việt, tập viết theo thứ tự nét, 624 từ từ nhập môn tới C2 (N5 tới N1 và hơn), mười một thể động từ, bàn phím kana, ngữ pháp, hội thoại, bài đọc có furigana
+- **Kinh điển:** 94 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare, Maupassant, Proust, Akutagawa, Sōseki...), có bản dịch, chú giải từng từ và câu hỏi
+- **Chung:** lộ trình bài học theo mức độ (cả năm thứ tiếng đủ bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
 
@@ -65,5 +65,6 @@ Giấy phép nằm trong `licenses/`.
 
 - Hanzi Writer (MIT), dữ liệu nét chữ từ Make Me a Hanzi (Arphic Public License)
 - Nét kana và kanji trong `data/ja/strokes.json` lấy từ [AnimCJK](https://github.com/parsimonhi/animCJK) qua gói `@k1low/hanzi-writer-data-jp` (Arphic Public License, LGPL 3), đã đổi định dạng và gộp các đoạn thuộc cùng một nét kana
+- Nguyên văn và furigana các tác phẩm Nhật (đã hết bản quyền) lấy từ [Aozora Bunko](https://www.aozora.gr.jp/)
 - Font Unbounded (đã rút gọn còn một độ đậm) và Marck Script (SIL Open Font License)
 - Thứ tự nét chữ Nga trong `data/ru/strokes.json` tự dựng trên hình chữ của Marck Script, đối chiếu với mô tả của [BYU Script Tutorial](https://script.byu.edu/russian-handwriting/alphabet/letters)

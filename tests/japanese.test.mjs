@@ -30,7 +30,7 @@ test('bàn phím kana gõ được mọi câu trả lời, chữ có dấu ghép
 
 test('câu nghe kana không có hai đáp án đọc giống nhau', () => {
   const soundOf = Object.fromEntries(japanese.kana.map(entry => [entry.char, entry.sound]));
-  for (const { id } of japanese.kana) for (let i = 0; i < 5; i++) {
+  for (const { id } of japanese.kana) for (let i = 0; i < 40; i++) {
     const { options } = createQuestion(id, { listen: true });
     assert.equal(new Set(options.map(option => soundOf[option])).size, options.length, id);
   }

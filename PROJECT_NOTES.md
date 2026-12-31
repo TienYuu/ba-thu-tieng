@@ -18,13 +18,13 @@ Mỗi ô: số từ (và cụm), chủ điểm ngữ pháp, hội thoại, bài 
 | Nhập môn | 62, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 |
 | A1 (HSK 1) | 96, 3, 2, 2, 2 | 114, 3, 2, 2, 1 | 96, 3, 2, 2, 2 | 96, 4, 2, 2, 1 | 96, 4, 2, 2, 1 |
 | A2 (HSK 2) | 138, 3, 4, 4, 3 | 103, 3, 4, 3, 3 | 105, 4, 2, 3, 4 | 96, 3, 2, 2, 2 | 96, 3, 2, 2, 2 |
-| B1 (HSK 3) | 139, 6, 3, 4, 5 | 99, 6, 3, 4, 8 | 100, 6, 2, 6, 6 | 96, 3, 2, 2, 3 | đang làm |
-| B2 (HSK 4) | 96, 3, 2, 2, 4 | 96, 3, 2, 2, 9 | 116, 4, 2, 2, 11 | 96, 3, 2, 2, 3 | đang làm |
-| C1 (HSK 5) | 96, 3, 2, 2, 11 | 96, 3, 2, 2, 5 | 96, 6, 2, 2, 3 | 96, 3, 2, 2, 2 | đang làm |
-| C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 | 96, 3, 2, 2, 3 | đang làm |
-| **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 | 624, 20, 13, 13, 14 | 240, 8, 5, 5, 3 |
+| B1 (HSK 3) | 139, 6, 3, 4, 5 | 99, 6, 3, 4, 8 | 100, 6, 2, 6, 6 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 2 |
+| B2 (HSK 4) | 96, 3, 2, 2, 4 | 96, 3, 2, 2, 9 | 116, 4, 2, 2, 11 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 5 |
+| C1 (HSK 5) | 96, 3, 2, 2, 11 | 96, 3, 2, 2, 5 | 96, 6, 2, 2, 3 | 96, 3, 2, 2, 2 | 96, 3, 2, 2, 4 |
+| C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 4 |
+| **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 | 624, 20, 13, 13, 14 | 624, 20, 13, 13, 18 |
 
-Ngoài ra: Nhật có 208 kana, 161 kanji, 7 thể với 16 động từ mẫu; Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
+Ngoài ra: Nhật có 208 kana, 445 kanji, 11 thể với 16 động từ mẫu; Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
 
 **Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ngôn ngữ chưa đủ bậc phải có `"isGrowing": true` trong `language.json`, đủ bảy bậc thì bỏ dòng đó. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
 
@@ -139,11 +139,19 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 - **Tiếng Trung:** pinyin của từ so với CC-CEDICT (gói npm `cedict-json`), câu so với `pypinyin`, mức từ so với danh sách HSK 2.0 (`@leonsilicon/hsk2.0`).
 - **Tiếng Nga:** chính tả, trọng âm, giống và dạng biến đổi so với OpenRussian (gói npm `russian-word-mcp`).
 - **Tiếng Pháp:** chính tả so với `dictionary-fr` (đọc bằng `nspell`), giống so với `french-words-gender-lefff`, dạng chia lấy từ `french-verbs-lefff`, âm so với eSpeak (`phonemizer-fork`, `espeakng-loader` trên PyPI).
-- **Tiếng Nhật:** từ và cách đọc so với JMdict, âm on kun so với KANJIDIC (`jamdict-data` trên PyPI), câu tách bằng `fugashi` với `unidic-lite` rồi đọc soát lại.
+- **Tiếng Nhật:** từ và cách đọc so với JMdict, âm on kun so với KANJIDIC (`jamdict-data` trên PyPI), câu tách bằng `fugashi` với `unidic-lite` rồi đọc soát lại. Tác phẩm lấy từ Aozora Bunko (mã thẻ: 蜘蛛の糸 92, 羅生門 127, 坊っちゃん 752, 吾輩は猫である 789, 夢十夜 799, 注文の多い料理店 43754, 方丈記 975), furigana của nguyên tác thắng cách đọc của bộ tách từ.
 - Chỉ dùng từ điển để đối chiếu, không chép dữ liệu của họ vào repo.
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-31: Tiếng Nhật B1 tới C2, đủ bảy bậc
+- **Nội dung thêm:** 384 từ, 284 kanji, chủ điểm `jg8` tới `jg19`, hội thoại `jd5` tới `jd12`, bài đọc `jr5` tới `jr12`, bốn thể `passive`, `causative`, `causativepassive`, `imperative`. Bỏ `isGrowing` của tiếng Nhật.
+- **Tác phẩm `c3` tới `c17`:** B1 注文の多い料理店 (trích, 2 phần); B2 蜘蛛の糸 (trọn vẹn, 5 phần); C1 坊っちゃん, 吾輩は猫である (mở đầu), 羅生門 (mở đầu và kết); C2 夢十夜 第一夜 (trọn vẹn cả đêm, 3 phần), 方丈記 (mở đầu, văn cổ, tách từ bằng tay).
+- **Sửa lỗi:** câu nghe kana đôi khi có hai lựa chọn đọc giống nhau (じ và ぢ, ず và づ). `askKana` trong `src/languages/ja.js` giờ lọc theo âm.
+- **Một từ có hai cách đọc trong cùng bài** (下 là した và もと): chú giải ghi cả hai, furigana trong bài ghi đúng chỗ đó.
+- **Dấu ゝ ゞ** hiện trống nếu máy chỉ có font WenQuanYi (máy ảo Linux). Thử với IPAGothic thì hiện đủ; điện thoại dùng font CJK riêng, chưa kiểm tra trên máy thật.
+- **Công cụ soạn** (`cong-cu-nhat/`): thêm `w2.txt`, `w3.txt`, `c2.py`, `c3.py`, `g2.txt`, `cut.py` (chọn đoạn trích), `patch.txt` và `fix.txt` (sửa cách đọc), `src/*.txt` (nguyên văn có furigana), `show.py` (in ra để soát).
 
 ### 2026-12-31: Tiếng Nhật, đợt 1 (Nhập môn tới A2)
 - **Nội dung:** `data/ja/`: 208 kana, 161 kanji, 240 từ, 8 chủ điểm (`jg0` tới `jg7`), 5 hội thoại, 5 bài đọc, 3 tác phẩm: 桃太郎 và 浦島太郎 (kể lại), ba bài haiku. Đợt 2 là B1 tới C2 (N3 tới N1), khi đó bỏ `isGrowing`.
@@ -258,6 +266,6 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 
 ## Việc còn lại
 - Chưa thử trên điện thoại thật: viết bằng ngón tay, giọng đọc Trung và Nga.
-- Tiếng Nhật B1 tới C2, theo [kế hoạch](https://claude.ai/artifact/F5R1J76iGUGXwSgDRCcxHq).
+- Tiếng Nhật và tiếng Pháp chưa thử giọng đọc và micro trên điện thoại thật.
 - Luyện nói chưa thử với giọng người thật trên điện thoại.
 - Ý tưởng chưa làm: ghi âm rồi nghe lại, tự thêm từ của riêng mình.
