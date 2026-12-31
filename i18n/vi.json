@@ -19,7 +19,7 @@
     "parts": "Phần muốn học", "partsDetail": "Phần tắt đi sẽ không có mục mới. Mục đã học vẫn được nhắc ôn.",
     "done": "Xong", "review": "Ôn lại", "reviewDetail": "{count} mục đến hạn", "write": "Tập viết", "writeDetail": "{count} chữ",
     "listen": "Nghe", "listenDetail": "{count} câu từ mục đã học", "speak": "Nói", "speakDetail": "{count} câu", "listenTooEarly": "Học vài mục mới trước, rồi quay lại phần nghe.",
-    "zhDetail": "{count} bộ thủ và từ mới", "ruLetters": "{count} chữ cái mới", "ruWords": "{count} từ mới", "withGrammar": "{count} mục, {extra} câu ngữ pháp", "newWords": "{count} từ mới", "frSounds": "{count} âm mới", "enDetail": "{count} từ và cụm, {extra} câu ngữ pháp"
+    "zhDetail": "{count} bộ thủ và từ mới", "ruLetters": "{count} chữ cái mới", "ruWords": "{count} từ mới", "withGrammar": "{count} mục, {extra} câu ngữ pháp", "newWords": "{count} từ mới", "frSounds": "{count} âm mới", "newKanji": "{count} kanji mới", "enDetail": "{count} từ và cụm, {extra} câu ngữ pháp"
   },
   "backup": {
     "title": "Sao lưu", "reminder": "Đã {days} ngày chưa sao lưu.", "onlyHere": "Tiến độ chỉ nằm trên máy này.", "now": "Sao lưu ngay", "later": "Để sau",
@@ -66,7 +66,11 @@
     "phrase": { "meaning": "Cụm này nghĩa là gì?", "text": "Chọn cụm đúng nghĩa", "blank": "Cụm nào hợp với chỗ trống?", "listenSentence": "Câu vừa nghe nghĩa là gì?" },
     "verb": "{infinitive} ({meaning}), {tense}", "tense": { "use": "Đây là cách dùng của thì nào?" }, "blank": "Chọn từ đúng cho chỗ trống",
     "sentence": { "order": "Xếp các từ thành câu", "withExtra": "Xếp thành câu, có một từ thừa" }, "speech": { "read": "Đọc to câu này", "recall": "Nói câu này, không nhìn mẫu" }, "reply": "Bạn trả lời thế nào?", "gap": "Chỗ trống số {number}",
-    "sound": { "sound": "Cách viết này đọc thế nào?", "example": "Như trong {example}", "spelling": "Âm này viết thế nào?", "listen": "Từ nào vừa được đọc?", "type": "Gõ từ này bằng tiếng Pháp, kèm mạo từ nếu là danh từ" }
+    "sound": { "sound": "Cách viết này đọc thế nào?", "example": "Như trong {example}", "spelling": "Âm này viết thế nào?", "listen": "Từ nào vừa được đọc?", "type": "Gõ từ này bằng tiếng Pháp, kèm mạo từ nếu là danh từ" },
+    "kana": { "sound": "Chữ này đọc thế nào?", "char": "Chọn chữ {script} đúng âm", "listen": "Chữ nào vừa được đọc?", "draw": "Viết chữ {script} cho âm này", "pair": { "hiragana": "Chữ katakana cùng âm là chữ nào?", "katakana": "Chữ hiragana cùng âm là chữ nào?" } },
+    "kanji": { "meaning": "Chữ này nghĩa là gì?", "char": "Chọn đúng kanji", "byMeaning": "{meaning} ({hanviet})", "reading": "Âm on và âm kun là gì?", "hanviet": "Âm Hán Việt là gì?", "draw": "Viết kanji: {hanviet}" },
+    "jaWord": { "meaning": "Từ này nghĩa là gì?", "text": "Chọn từ đúng nghĩa", "pinyin": "Từ này đọc thế nào?", "blank": "Từ nào hợp với chỗ trống?", "listenText": "Từ nào vừa được đọc?", "listenMeaning": "Từ vừa nghe nghĩa là gì?", "type": "Gõ từ này bằng kana", "typeReading": "Gõ cách đọc bằng kana" },
+    "verbForm": { "choose": "Chọn {form} của động từ này ({meaning})", "type": "Gõ {form} bằng kana ({meaning})" }
   },
   "explain": {
     "radical": "**{char}** {pinyin}, bộ {hanviet}: {meaning}.", "examples": "Ví dụ: {list}.", "pinyin": "**{char}** {pinyin}: {meaning}. Thanh {tone}.",
@@ -74,6 +78,8 @@
     "letter": "**{char}** đọc là {sound}. Ví dụ: {example} ({meaning}).", "handwriting": "**{char}** viết tay là ^{char}^.",
     "verb": "{subject} **{answer}**: {reason}.", "conjugation": "động từ nhóm {number}", "past": "{reason}, đuôi -{ending}", "future": "быть chia theo ngôi, động từ chính giữ nguyên thể",
     "sound": "**{spelling}**: {sound}. Ví dụ: {example} ({meaning}).",
+    "kana": "**{char}** đọc là {sound}. Ví dụ: {example} ({meaning}).", "kanji": "**{char}** ({hanviet}): {meaning}. {reading}.",
+    "verbForm": "**{text}** ({sound}): {meaning}, {form}. {rule}", "verbGroup": { "1": "Nhóm 2 (ichidan): bỏ る rồi thêm đuôi.", "3": "Nhóm 3: bất quy tắc, phải nhớ riêng.", "5": "Nhóm 1 (godan): đổi âm cuối của gốc theo hàng kana." },
     "frenchVerb": "**{text}**: {reason}.",
     "frenchTense": { "present": "{infinitive} ở hiện tại, đổi đuôi theo ngôi", "futurproche": "aller ở hiện tại + nguyên thể {infinitive}", "passecompose": "{auxiliary} ở hiện tại + phân từ {participle}", "imparfait": "gốc của dạng nous + đuôi -ais, -ais, -ait, -ions, -iez, -aient",
       "futursimple": "gốc tương lai của {infinitive} + đuôi -ai, -as, -a, -ons, -ez, -ont", "conditionnel": "gốc tương lai của {infinitive} + đuôi -ais, -ais, -ait, -ions, -iez, -aient", "subjonctif": "sau que, đuôi thường là -e, -es, -e, -ions, -iez, -ent", "plusqueparfait": "{auxiliary} ở imparfait + phân từ {participle}" },
@@ -115,7 +121,7 @@
     "yourTurn": "Bạn trả lời thế nào?", "finished": "Xong hội thoại, đúng {correct}/{total} câu", "again": "Nghe lại từ đầu", "speak": "Hoặc nói to một câu trả lời", "noMatch": "Máy nghe được \"{heard}\", chưa giống câu nào. Hãy nói lại."
   },
   "reading": {
-    "tapHint": "Chạm từ có gạch chân để xem nghĩa.", "questions": "Câu hỏi", "gap": "({number}) ____", "help": { "none": "Chỉ bài đọc", "pinyin": "Pinyin", "translation": "Bản dịch" },
+    "tapHint": "Chạm từ có gạch chân để xem nghĩa.", "questions": "Câu hỏi", "gap": "({number}) ____", "help": { "none": "Chỉ bài đọc", "pinyin": "Pinyin", "furigana": "Furigana", "translation": "Bản dịch" },
     "known": "Đã học {seen}/{total} từ", "unread": "Chưa đọc", "finished": "Đúng {correct}/{total} câu", "again": "Làm lại bài này"
   },
   "exam": {
@@ -163,5 +169,17 @@
     "tenses": { "verbs": "{count} động từ mẫu", "type": "Tập gõ dạng đúng" },
     "typing": "Gõ lại từ đã học",
     "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: maison, nhà" } }
+  },
+  "ja": {
+    "scripts": { "hiragana": "hiragana", "katakana": "katakana" },
+    "sections": { "path": "Lộ trình", "kana": "Kana", "kanji": "Kanji", "writing": "Tập viết", "verbs": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
+    "subtitles": { "kana": "Hiragana và katakana, kèm âm đục và âm ghép", "kanji": "{kanji} chữ, có âm on, âm kun và Hán Việt", "writing": "Viết từng nét, app chấm thứ tự nét", "verbs": "{forms} thể, {verbs} động từ mẫu", "words": "{words} từ, có cách đọc và Hán Việt", "grammar": "{topics} chủ điểm, từ câu với です" },
+    "kana": { "name": "Kana", "intro": "Mỗi chữ là một nhịp đọc. Học hiragana trước, rồi tới katakana dùng cho từ mượn. Chạm một ô để nghe.", "learn": "Học: {name}", "quiz": "Quiz nghe kana", "pair": "Cùng âm" },
+    "kanji": { "name": "Kanji", "learn": "Học {count} kanji mới", "on": "Âm on", "kun": "Âm kun", "hanviet": "Hán Việt", "words": "Có trong từ" },
+    "writing": { "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết theo trí nhớ", "kanaTitle": "{char}, đọc là {sound}", "kanaRecall": "{script}: {sound}", "kanjiTitle": "Kanji {hanviet}: {meaning}", "label": "Tập viết {char}" },
+    "verbs": { "models": "{count} động từ mẫu", "quiz": "Quiz thể này", "type": "Tập gõ bằng kana", "group": { "1": "nhóm 2", "3": "nhóm 3", "5": "nhóm 1" } },
+    "typing": "Gõ lại từ đã học",
+    "words": { "hanviet": "Hán Việt" },
+    "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: 水, みず, nước" } }
   }
 }

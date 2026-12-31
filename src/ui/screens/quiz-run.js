@@ -2,7 +2,7 @@ import { createQuestion, getLanguage } from '../../core/catalog.js';
 import { t } from '../../core/i18n.js';
 import { nextStep } from '../../core/plan.js';
 import { comparable, percent, shuffle, stripStress } from '../../core/util.js';
-import { button, bullets, dock, iconButton, link, listenIcon, page, progressBar, sayData } from '../components.js';
+import { button, bullets, dock, fontOf, iconButton, link, listenIcon, page, progressBar, sayData } from '../components.js';
 import { buzz, guardTaps, isGuarded } from '../feedback.js';
 import { padFor } from '../languages/index.js';
 import { startQuiz } from '../launch.js';
@@ -53,10 +53,12 @@ const drawBody = lang => ({ body: padBox(), panel: dock(padFor(lang).isAutomatic
 
 function typeBody(lang) {
   const key = (label, value, wide) => `<button class="${wide ? 'wide' : ''}"${dataset({ act: 'key', value })}>${escape(label)}</button>`;
-  const rows = getLanguage(lang).keyboard.map(letters => [...letters].map(letter => key(letter, letter)).join(''));
+  const { keyboard: layout, meta } = getLanguage(lang);
+  const rows = layout.map(letters => [...letters].map(letter => key(letter, letter)).join(''));
   rows[rows.length - 1] += key(t('typing.erase'), '', true);
+  if (!meta.isUnspaced) rows.push(key(t('typing.space'), ' ', true));
   const input = `<input id="typed" lang="${lang}" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('typing.label')}">`;
-  const keyboard = `<div class="keyboard" id="keyboard">${rows.map(row => `<div>${row}</div>`).join('')}<div>${key(t('typing.space'), ' ', true)}</div></div>`;
+  const keyboard = `<div class="keyboard" id="keyboard">${rows.map(row => `<div>${row}</div>`).join('')}</div>`;
   return { body: input, panel: dock(button(t('typing.hint'), { act: 'hint' }, { style: 'outline' }) + button(t('typing.check'), { act: 'checkTyped' }, { style: 'lang' }), { lang, feedback: keyboard }) };
 }
 function buildBody(session, lang) {
@@ -77,7 +79,7 @@ function speakBody({ question, speech, pending, isRevealed, item }) {
       panel: dock((question.fromMemory && !isRevealed ? '' : listenIcon(question.say, item.lang)) + button(t('speaking.skip'), { act: 'skipQuestion' }, { style: 'outline' }), { lang: item.lang }),
     };
   }
-  const gap = item.lang === 'zh' ? '' : ' ';
+  const gap = getLanguage(item.lang).meta.isUnspaced ? '' : ' ';
   const words = speech.words.map(({ text, isRight }) => `<span class="${isRight ? 'right' : 'wrong'}">${escape(text)}</span>`).join(gap);
   const feedback = `<h3>${t(speech.isPassed ? 'speaking.passed' : 'speaking.tryAgain', { percent: Math.round(speech.score * 100) })}</h3><p>${rich(question.explanation)}</p>`;
   return {
@@ -90,7 +92,7 @@ const bodies = { speak: speakBody, build: buildBody, choice: optionsBody, draw: 
 function questionView(session) {
   const { question, chosen, index, total, isRetry, back, item: { lang } } = session;
   const { body, panel } = bodies[question.type](session, lang);
-  return `<div class="lesson ${question.type}"><div class="ask ${lang}"><div class="lesson-top">${iconButton('close', t('quiz.exit'), { go: back })}<div class="grow">${progressBar(percent(Math.min(index, total), total))}</div>
+  return `<div class="lesson ${question.type}"><div class="ask ${lang}"${fontOf(lang)}><div class="lesson-top">${iconButton('close', t('quiz.exit'), { go: back })}<div class="grow">${progressBar(percent(Math.min(index, total), total))}</div>
     <span>${isRetry ? t('quiz.retrying') : `${index + 1}/${total}`}</span></div>
     <div class="center"><p>${escape(question.prompt)}</p>${promptBody(question, lang, chosen !== undefined)}${question.hint ? `<p>${escape(question.hint)}</p>` : ''}</div></div>
     ${page(body, lang)}</div>${panel}`;
@@ -107,8 +109,16 @@ function settleLater(correct, { title, text, canAppeal = false }) {
       + button(t('common.next'), { act: 'nextQuestion' }, { id: 'next' }),
   });
 }
+/** Dấu đục và bán đục của kana, gõ sau chữ gốc. */
+const KANA_MARKS = { '\u309b': '\u3099', '\u309c': '\u309a' };
 function insertKey(value) {
   const input = field();
+  if (KANA_MARKS[value]) {
+    const before = input.value.slice(0, input.selectionStart);
+    const marked = (before + KANA_MARKS[value]).normalize('NFC');
+    if (marked.length === before.length) input.setRangeText(marked, 0, before.length, 'end');
+    return;
+  }
   const { selectionStart: start, selectionEnd: end } = input;
   if (value) input.setRangeText(value, start, end, 'end');
   else if (start !== end) input.setRangeText('', start, end, 'end');

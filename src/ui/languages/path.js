@@ -56,7 +56,7 @@ export function pathPages(language, { dialogues, readings }) {
   const itemRow = id => {
     const item = getItem(id);
     const { title, detail } = describe(item);
-    return row({ data: { act: 'showItem', value: id }, title, extra: item.data.pinyin && item.kind === 'word' ? item.data.pinyin : '', detail, side: stageName[stage(id)], large: lang === 'zh' });
+    return row({ data: { act: 'showItem', value: id }, title, extra: item.data.pinyin && item.kind === 'word' ? item.data.pinyin : '', detail, side: stageName[stage(id)], large: Boolean(language.meta.isUnspaced) });
   };
   function lessonPage(lesson) {
     const waiting = Math.min(CONFIG.batch.vocabulary, unseen(lesson.cards).length);

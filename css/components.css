@@ -78,6 +78,7 @@ nav a[aria-current] i { background: var(--ink); color: var(--bg); }
 
 /* Ô và danh sách. content-visibility: trình duyệt chỉ vẽ phần đang nhìn thấy. */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
+.grid.kana { grid-template-columns: repeat(5, 1fr); }
 .cell { border-radius: 12px; background: var(--soft); padding: 8px 2px 6px; text-align: center; font-size: 13px; line-height: 1.25; border-bottom: 5px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 76px; }
 .cell b { display: block; font-size: 30px; line-height: 1.25; font-weight: 500; }
 .cell b.hand { font-size: 38px; line-height: 1.45; }

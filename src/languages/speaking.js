@@ -94,16 +94,17 @@ export const splitWords = text => (HAN.test(text) ? text.match(/\p{Script=Han}[^
 
 /**
  * Bài nói lấy từ câu ví dụ của một bộ từ. Lúc đầu nhìn câu rồi đọc to, khi đã quen thì chỉ thấy nghĩa và phải tự nói.
+ * split: cách tách câu mẫu thành từ, tiếng Nhật đã tách sẵn trong dữ liệu.
  * Không nằm trong lịch ôn chung (isReviewable: false), vì không phải lúc nào cũng nói to được.
  */
-export function createSpeaking(vocabulary) {
+export function createSpeaking(vocabulary, { split = word => splitWords(word.example.plain) } = {}) {
   const items = vocabulary.words.map(word => ({ id: speechIdOf(word.id), baseId: word.id, group: vocabulary.group, kind: 'speech', skill: 'speak', isReviewable: false, data: word }));
   function question({ id, data: word }) {
     const fromMemory = (score(id)?.box ?? 0) > 1;
     return {
       type: 'speak', prompt: t(fromMemory ? 'ask.speech.recall' : 'ask.speech.read'), text: fromMemory ? word.translation : word.example.plain,
       ...(!fromMemory && { hint: word.examplePinyin ?? word.translation }), answer: word.example.plain, fromMemory, say: word.example.plain,
-      words: splitWords(word.example.plain), explanation: vocabulary.explain(word),
+      words: split(word), explanation: vocabulary.explain(word),
     };
   }
   return { items, question };

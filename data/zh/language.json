@@ -6,6 +6,7 @@
   "speech": "zh-CN",
   "color": "#d42a1c",
   "onColor": "#ffffff",
+  "isUnspaced": true,
   "groups": [
     {
       "id": "radical-common",

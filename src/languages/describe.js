@@ -5,6 +5,9 @@ const word = data => ({ title: data.text, detail: data.meaning });
 const byKind = {
   radical: data => ({ title: `${data.char} ${data.pinyin}`, detail: data.meaning }),
   pinyin: data => ({ title: `${data.char} ${data.pinyin}`, detail: data.meaning }),
+  kana: data => ({ title: data.char, detail: data.sound }),
+  kanji: data => ({ title: data.char, detail: `${data.meaning} (${data.hanviet})` }),
+  verbForm: ({ verb, form }) => ({ title: verb.text, detail: form.name }),
   letter: data => ({ title: `${data.upper} ${data.lower}`, detail: data.sound }),
   sound: data => ({ title: data.spelling, detail: data.sound }),
   verb: ({ verb, tense }) => ({ title: verb.infinitive, detail: tense.name }),

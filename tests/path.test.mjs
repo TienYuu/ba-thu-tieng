@@ -65,10 +65,11 @@ const FLOOR = { first: { words: 48, grammar: 1, dialogues: 1, readings: 1, class
 
 test('các ngôn ngữ có cùng số bậc, và bậc nào cũng đủ từ, ngữ pháp, hội thoại, bài đọc, tác phẩm', () => {
   // Ngôn ngữ đang được thêm dần (meta.isGrowing) có thể chưa đủ bậc, nhưng phải đúng thứ tự từ bậc đầu.
-  const names = getLanguage('ru').path.levels.map(level => level.name);
+  const shortNames = path => path.levels.map(level => level.name.split(' (')[0]);
+  const names = shortNames(getLanguage('ru').path);
   for (const { meta, path } of allLanguages()) {
     assert.equal(path.levels.length < names.length, Boolean(meta.isGrowing), `số bậc: ${meta.id} ${path.levels.length}`);
-    if (meta.isGrowing) assert.deepEqual(path.levels.map(level => level.name), names.slice(0, path.levels.length));
+    if (meta.isGrowing) assert.deepEqual(shortNames(path), names.slice(0, path.levels.length));
   }
   for (const { meta, path, topics } of allLanguages()) {
     path.levels.forEach((level, i) => {

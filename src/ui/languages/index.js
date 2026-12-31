@@ -5,9 +5,10 @@ import { escape, rich } from '../markup.js';
 import { createChineseScreen } from './zh.js';
 import { createEnglishScreen } from './en.js';
 import { createFrenchScreen } from './fr.js';
+import { createJapaneseScreen } from './ja.js';
 import { createRussianScreen } from './ru.js';
 
-const FACTORIES = { zh: createChineseScreen, ru: createRussianScreen, en: createEnglishScreen, fr: createFrenchScreen };
+const FACTORIES = { zh: createChineseScreen, ru: createRussianScreen, en: createEnglishScreen, fr: createFrenchScreen, ja: createJapaneseScreen };
 const screens = {};
 
 export function createLanguageScreens() {

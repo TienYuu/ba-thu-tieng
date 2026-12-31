@@ -54,7 +54,7 @@ test('câu mẫu nào đọc đúng nguyên văn cũng đạt tuyệt đối', (
     const { words, answer } = createQuestion(id);
     const { score } = getLanguage(getItem(id).lang).checkSpeech(words, [answer.toLowerCase()]);
     assert.equal(score, 1, id);
-    assert.equal(words.join(words.length && getItem(id).lang === 'zh' ? '' : ' '), answer);
+    assert.equal(words.join(getLanguage(getItem(id).lang).meta.isUnspaced ? '' : ' '), answer);
   }
 });
 

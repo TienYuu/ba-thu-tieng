@@ -1,0 +1,22 @@
+{
+  "id": "ja",
+  "name": "Tiếng Nhật",
+  "tagline": "Kana, kanji, từ vựng, chia động từ",
+  "glyph": "あ",
+  "speech": "ja-JP",
+  "color": "#0b7257",
+  "onColor": "#ffffff",
+  "isUnspaced": true,
+  "isGrowing": true,
+  "groups": [
+    { "id": "hiragana", "name": "Hiragana" },
+    { "id": "katakana", "name": "Katakana" },
+    { "id": "kanji", "name": "Kanji" },
+    { "id": "verb", "name": "Chia động từ" },
+    { "id": "word", "name": "Từ vựng" },
+    { "id": "grammar", "name": "Ngữ pháp" },
+    { "id": "dialogue", "name": "Hội thoại" },
+    { "id": "reading", "name": "Đọc hiểu" }
+  ],
+  "keyboard": ["あいうえおはひふへほ", "かきくけこまみむめも", "さしすせそらりるれろ", "たちつてとやゆよわを", "なにぬねのんっゃゅょ", "ー゛゜"]
+}

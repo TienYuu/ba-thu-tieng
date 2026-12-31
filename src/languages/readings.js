@@ -7,7 +7,8 @@ const GAP = /(\[\d+\])/;
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
- * Bài đọc: { readings: [{ id, name, summary, part?, paragraphs: [{ text, translation?, pinyin? }], questions }], glossary }.
+ * Bài đọc: { readings: [{ id, name, summary, part?, paragraphs: [{ text, translation?, pinyin?, furigana? }], questions }], glossary }.
+ * furigana: như text, sau mỗi cụm kanji có cách đọc trong [ ].
  * glossary: dạng trong bài thành { word: mã từ vựng } hoặc { base?, pinyin?, meaning }.
  * classics: { works: [{ ...như một bài đọc, author, year, about, isRetold?, glossary }] }, mỗi tác phẩm có chú giải riêng.
  * Câu hỏi cần có bài đọc bên cạnh nên không nằm trong lịch ôn (isReviewable: false).
@@ -42,7 +43,11 @@ export function createReadings(file, classics, words = []) {
 
   const list = readings.map(reading => {
     const pattern = patternOf(reading.glossary);
-    return { ...reading, paragraphs: reading.paragraphs.map(paragraph => ({ ...paragraph, plain: paragraph.text.replaceAll(TILE, ''), pieces: pieces(paragraph.text, reading.glossary, pattern) })) };
+    const withRuby = ({ text, furigana }) => {
+      const rubies = furigana?.split(TILE);
+      return pieces(text, reading.glossary, pattern).map((piece, i) => (rubies && rubies[i] !== piece.text ? { ...piece, ruby: rubies[i] } : piece));
+    };
+    return { ...reading, paragraphs: reading.paragraphs.map(paragraph => ({ ...paragraph, plain: paragraph.text.replaceAll(TILE, ''), pieces: withRuby(paragraph) })) };
   });
   /** Mã các từ vựng của app có trong bài, để biết người học đã học bao nhiêu từ. */
   const wordIdsIn = reading => unique(reading.paragraphs.flatMap(paragraph => paragraph.pieces.map(piece => piece.form && reading.glossary[piece.form].word).filter(Boolean)));

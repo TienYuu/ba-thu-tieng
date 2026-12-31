@@ -1,0 +1,48 @@
+{ "levels": [
+  {"id": "a0", "name": "Nhập môn", "summary": "Hiragana, katakana, chào hỏi và câu với です", "lessons": [
+    {"id": "a0-hiragana1", "name": "Hiragana: a, ka, sa, ta, na", "items": ["jh-あ", "jh-い", "jh-う", "jh-え", "jh-お", "jh-か", "jh-き", "jh-く", "jh-け", "jh-こ", "jh-さ", "jh-し", "jh-す", "jh-せ", "jh-そ", "jh-た", "jh-ち", "jh-つ", "jh-て", "jh-と", "jh-な", "jh-に", "jh-ぬ", "jh-ね", "jh-の"]},
+    {"id": "a0-hiragana2", "name": "Hiragana: ha, ma, ya, ra, wa", "items": ["jh-は", "jh-ひ", "jh-ふ", "jh-へ", "jh-ほ", "jh-ま", "jh-み", "jh-む", "jh-め", "jh-も", "jh-や", "jh-ゆ", "jh-よ", "jh-ら", "jh-り", "jh-る", "jh-れ", "jh-ろ", "jh-わ", "jh-を", "jh-ん"]},
+    {"id": "a0-hiragana3", "name": "Hiragana: âm đục và âm ghép", "items": ["jh-が", "jh-ぎ", "jh-ぐ", "jh-げ", "jh-ご", "jh-ざ", "jh-じ", "jh-ず", "jh-ぜ", "jh-ぞ", "jh-だ", "jh-ぢ", "jh-づ", "jh-で", "jh-ど", "jh-ば", "jh-び", "jh-ぶ", "jh-べ", "jh-ぼ", "jh-ぱ", "jh-ぴ", "jh-ぷ", "jh-ぺ", "jh-ぽ", "jh-きゃ", "jh-きゅ", "jh-きょ", "jh-しゃ", "jh-しゅ", "jh-しょ", "jh-ちゃ", "jh-ちゅ", "jh-ちょ", "jh-にゃ", "jh-にゅ", "jh-にょ", "jh-ひゃ", "jh-ひゅ", "jh-ひょ", "jh-みゃ", "jh-みゅ", "jh-みょ", "jh-りゃ", "jh-りゅ", "jh-りょ", "jh-ぎゃ", "jh-ぎゅ", "jh-ぎょ", "jh-じゃ", "jh-じゅ", "jh-じょ", "jh-びゃ", "jh-びゅ", "jh-びょ", "jh-ぴゃ", "jh-ぴゅ", "jh-ぴょ"]},
+    {"id": "a0-1", "name": "Chào hỏi", "items": ["jw-こんにちは", "jw-おはようございます", "jw-こんばんは", "jw-さようなら", "jw-ありがとう", "jw-すみません", "jw-はい", "jw-いいえ", "jw-お願いします", "jw-どうぞ", "jw-はじめまして", "jw-いただきます"]},
+    {"id": "a0-2", "name": "Tôi và bạn", "items": ["jw-私", "jw-あなた", "jw-先生", "jw-学生", "jw-友達", "jw-人", "jw-名前", "jw-日本人", "jw-会社員", "jw-医者", "jw-国", "jw-子供"], "grammar": ["0"]},
+    {"id": "a0-3", "name": "Đồ vật quanh ta", "items": ["jw-これ", "jw-それ", "jw-あれ", "jw-本", "jw-水", "jw-お茶", "jw-電話", "jw-かばん", "jw-かさ", "jw-時計", "jw-車", "jw-家"], "dialogues": ["0"]},
+    {"id": "a0-4", "name": "Số đếm và câu hỏi", "items": ["jw-一", "jw-二", "jw-三", "jw-十", "jw-百", "jw-いくら", "jw-何", "jw-だれ", "jw-どこ", "jw-いつ", "jw-今日", "jw-明日"], "readings": ["0"]},
+    {"id": "a0-katakana1", "name": "Katakana: a, ka, sa, ta, na", "items": ["jk-ア", "jk-イ", "jk-ウ", "jk-エ", "jk-オ", "jk-カ", "jk-キ", "jk-ク", "jk-ケ", "jk-コ", "jk-サ", "jk-シ", "jk-ス", "jk-セ", "jk-ソ", "jk-タ", "jk-チ", "jk-ツ", "jk-テ", "jk-ト", "jk-ナ", "jk-ニ", "jk-ヌ", "jk-ネ", "jk-ノ"]},
+    {"id": "a0-katakana2", "name": "Katakana: ha, ma, ya, ra, wa", "items": ["jk-ハ", "jk-ヒ", "jk-フ", "jk-ヘ", "jk-ホ", "jk-マ", "jk-ミ", "jk-ム", "jk-メ", "jk-モ", "jk-ヤ", "jk-ユ", "jk-ヨ", "jk-ラ", "jk-リ", "jk-ル", "jk-レ", "jk-ロ", "jk-ワ", "jk-ヲ", "jk-ン"]},
+    {"id": "a0-katakana3", "name": "Katakana: âm đục và âm ghép", "items": ["jk-ガ", "jk-ギ", "jk-グ", "jk-ゲ", "jk-ゴ", "jk-ザ", "jk-ジ", "jk-ズ", "jk-ゼ", "jk-ゾ", "jk-ダ", "jk-ヂ", "jk-ヅ", "jk-デ", "jk-ド", "jk-バ", "jk-ビ", "jk-ブ", "jk-ベ", "jk-ボ", "jk-パ", "jk-ピ", "jk-プ", "jk-ペ", "jk-ポ", "jk-キャ", "jk-キュ", "jk-キョ", "jk-シャ", "jk-シュ", "jk-ショ", "jk-チャ", "jk-チュ", "jk-チョ", "jk-ニャ", "jk-ニュ", "jk-ニョ", "jk-ヒャ", "jk-ヒュ", "jk-ヒョ", "jk-ミャ", "jk-ミュ", "jk-ミョ", "jk-リャ", "jk-リュ", "jk-リョ", "jk-ギャ", "jk-ギュ", "jk-ギョ", "jk-ジャ", "jk-ジュ", "jk-ジョ", "jk-ビャ", "jk-ビュ", "jk-ビョ", "jk-ピャ", "jk-ピュ", "jk-ピョ"]}
+  ] },
+  {"id": "a1", "name": "A1 (N5)", "summary": "Trợ từ, thể て, kanji cơ bản, chuyện hằng ngày", "lessons": [
+    {"id": "a1-1", "name": "Gia đình", "items": ["jw-家族", "jw-父", "jw-母", "jw-兄", "jw-姉", "jw-弟", "jw-妹", "jw-お母さん", "jw-男の人", "jw-女の人", "jw-犬", "jw-猫"], "readings": ["1"]},
+    {"id": "a1-kanji1", "name": "Kanji 1: 日 月 火 水...", "items": ["jk-日", "jk-月", "jk-火", "jk-水", "jk-木", "jk-金", "jk-土", "jk-一", "jk-二", "jk-三", "jk-四", "jk-五", "jk-六", "jk-七"]},
+    {"id": "a1-2", "name": "Thời gian", "items": ["jw-今", "jw-昨日", "jw-朝", "jw-昼", "jw-夜", "jw-毎日", "jw-月曜日", "jw-日曜日", "jw-週末", "jw-時間", "jw-来年", "jw-誕生日"]},
+    {"id": "a1-kanji2", "name": "Kanji 2: 八 九 十 百...", "items": ["jk-八", "jk-九", "jk-十", "jk-百", "jk-千", "jk-万", "jk-円", "jk-年", "jk-時", "jk-分", "jk-半", "jk-今", "jk-人", "jk-男"]},
+    {"id": "a1-3", "name": "Ăn uống", "items": ["jw-食べる", "jw-飲む", "jw-ご飯", "jw-パン", "jw-肉", "jw-魚", "jw-野菜", "jw-果物", "jw-コーヒー", "jw-おいしい", "jw-レストラン", "jw-牛乳"], "grammar": ["1"], "dialogues": ["1"]},
+    {"id": "a1-kanji3", "name": "Kanji 3: 女 子 父 母...", "items": ["jk-女", "jk-子", "jk-父", "jk-母", "jk-友", "jk-先", "jk-生", "jk-学", "jk-校", "jk-本", "jk-名", "jk-何", "jk-国", "jk-語"]},
+    {"id": "a1-4", "name": "Việc hằng ngày", "items": ["jw-起きる", "jw-寝る", "jw-行く", "jw-来る", "jw-帰る", "jw-する", "jw-見る", "jw-聞く", "jw-読む", "jw-書く", "jw-話す", "jw-買う"], "tenses": ["masu"]},
+    {"id": "a1-kanji4", "name": "Kanji 4: 大 小 中 上...", "items": ["jk-大", "jk-小", "jk-中", "jk-上", "jk-下", "jk-左", "jk-右", "jk-前", "jk-後", "jk-外", "jk-東", "jk-西", "jk-南", "jk-北"]},
+    {"id": "a1-5", "name": "Nơi chốn", "items": ["jw-駅", "jw-学校", "jw-会社", "jw-病院", "jw-銀行", "jw-店", "jw-公園", "jw-図書館", "jw-部屋", "jw-トイレ", "jw-町", "jw-空港"], "grammar": ["2"], "tenses": ["nai"]},
+    {"id": "a1-kanji5", "name": "Kanji 5: 山 川 天 気...", "items": ["jk-山", "jk-川", "jk-天", "jk-気", "jk-雨", "jk-花", "jk-車", "jk-電", "jk-駅", "jk-店", "jk-行", "jk-来", "jk-食", "jk-飲"]},
+    {"id": "a1-6", "name": "Tính từ", "items": ["jw-大きい", "jw-小さい", "jw-新しい", "jw-古い", "jw-高い", "jw-安い", "jw-暑い", "jw-寒い", "jw-いい", "jw-楽しい", "jw-静か", "jw-元気"], "grammar": ["3"]},
+    {"id": "a1-kanji6", "name": "Kanji 6: 見 聞 読 書...", "items": ["jk-見", "jk-聞", "jk-読", "jk-書", "jk-話", "jk-買", "jk-休", "jk-高", "jk-安", "jk-新"]},
+    {"id": "a1-7", "name": "Đi lại", "items": ["jw-電車", "jw-バス", "jw-自転車", "jw-飛行機", "jw-切符", "jw-歩く", "jw-乗る", "jw-降りる", "jw-右", "jw-左", "jw-近い", "jw-遠い"], "dialogues": ["2"], "tenses": ["ta"]},
+    {"id": "a1-8", "name": "Sở thích", "items": ["jw-好き", "jw-音楽", "jw-映画", "jw-写真", "jw-歌", "jw-泳ぐ", "jw-遊ぶ", "jw-上手", "jw-旅行", "jw-海", "jw-山", "jw-花"], "grammar": ["4"], "readings": ["2"], "tenses": ["te"]},
+    {"id": "a1-classics", "name": "Truyện cổ: Momotarō", "readings": ["c0"]}
+  ] },
+  {"id": "a2", "name": "A2 (N4)", "summary": "Thể ngắn, cho và nhận, công việc, sức khỏe", "lessons": [
+    {"id": "a2-1", "name": "Trường học và học tập", "items": ["jw-授業", "jw-宿題", "jw-試験", "jw-練習", "jw-質問", "jw-答える", "jw-教える", "jw-習う", "jw-覚える", "jw-忘れる", "jw-漢字", "jw-意味"]},
+    {"id": "a2-kanji1", "name": "Kanji 1: 家 族 兄 姉...", "items": ["jk-家", "jk-族", "jk-兄", "jk-姉", "jk-弟", "jk-妹", "jk-犬", "jk-朝", "jk-昼", "jk-夜", "jk-春", "jk-夏", "jk-秋", "jk-冬"]},
+    {"id": "a2-2", "name": "Công việc", "items": ["jw-仕事", "jw-会議", "jw-電話番号", "jw-働く", "jw-休む", "jw-忙しい", "jw-始まる", "jw-終わる", "jw-手伝う", "jw-送る", "jw-使う", "jw-作る"], "readings": ["3"], "tenses": ["potential"]},
+    {"id": "a2-kanji2", "name": "Kanji 2: 海 空 風 雪...", "items": ["jk-海", "jk-空", "jk-風", "jk-雪", "jk-色", "jk-赤", "jk-青", "jk-白", "jk-黒", "jk-手", "jk-足", "jk-目", "jk-口", "jk-耳"]},
+    {"id": "a2-3", "name": "Sức khỏe", "items": ["jw-体", "jw-頭", "jw-目", "jw-手", "jw-足", "jw-薬", "jw-熱", "jw-病気", "jw-痛い", "jw-疲れる", "jw-大丈夫", "jw-気をつける"], "dialogues": ["3"]},
+    {"id": "a2-kanji3", "name": "Kanji 3: 頭 体 心 薬...", "items": ["jk-頭", "jk-体", "jk-心", "jk-薬", "jk-病", "jk-院", "jk-医", "jk-者", "jk-起", "jk-寝", "jk-帰", "jk-歩", "jk-乗", "jk-開"]},
+    {"id": "a2-4", "name": "Mua sắm", "items": ["jw-買い物", "jw-お金", "jw-服", "jw-靴", "jw-着る", "jw-売る", "jw-払う", "jw-軽い", "jw-重い", "jw-色", "jw-赤い", "jw-青い"]},
+    {"id": "a2-kanji4", "name": "Kanji 4: 閉 入 出 住...", "items": ["jk-閉", "jk-入", "jk-出", "jk-住", "jk-会", "jk-社", "jk-員", "jk-仕", "jk-事", "jk-働", "jk-待", "jk-持", "jk-使", "jk-作"]},
+    {"id": "a2-5", "name": "Nhà cửa", "items": ["jw-住む", "jw-部長", "jw-窓", "jw-電気", "jw-台所", "jw-掃除", "jw-洗濯", "jw-開ける", "jw-閉める", "jw-入る", "jw-出る", "jw-置く"]},
+    {"id": "a2-kanji5", "name": "Kanji 5: 送 教 習 勉...", "items": ["jk-送", "jk-教", "jk-習", "jk-勉", "jk-強", "jk-試", "jk-験", "jk-題", "jk-質", "jk-問", "jk-答", "jk-意", "jk-味", "jk-思"]},
+    {"id": "a2-6", "name": "Thời tiết và mùa", "items": ["jw-天気", "jw-雨", "jw-雪", "jw-風", "jw-空", "jw-春", "jw-夏", "jw-秋", "jw-冬", "jw-降る", "jw-涼しい", "jw-暖かい"], "grammar": ["7"], "readings": ["4"]},
+    {"id": "a2-kanji6", "name": "Kanji 6: 考 知 近 遠...", "items": ["jk-考", "jk-知", "jk-近", "jk-遠", "jk-長", "jk-早", "jk-明", "jk-暑", "jk-寒", "jk-楽", "jk-古"]},
+    {"id": "a2-7", "name": "Cảm xúc và suy nghĩ", "items": ["jw-思う", "jw-考える", "jw-分かる", "jw-知る", "jw-嬉しい", "jw-悲しい", "jw-心配", "jw-笑う", "jw-泣く", "jw-難しい", "jw-簡単", "jw-大切"], "grammar": ["5"], "tenses": ["ba"]},
+    {"id": "a2-8", "name": "Gặp gỡ và hẹn hò", "items": ["jw-会う", "jw-待つ", "jw-約束", "jw-手紙", "jw-予定", "jw-招待", "jw-結婚", "jw-あげる", "jw-もらう", "jw-くれる", "jw-一緒に", "jw-遅れる"], "grammar": ["6"], "dialogues": ["4"], "tenses": ["volitional"]},
+    {"id": "a2-classics", "name": "Haiku và Urashima Tarō", "readings": ["c1", "c2"]}
+  ] }
+] }

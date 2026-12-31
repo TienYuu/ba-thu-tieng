@@ -1,13 +1,14 @@
 # Muôn Tiếng
 
-App tự học tiếng Trung, Nga, Anh và Pháp cho người Việt, chạy offline trên điện thoại (PWA), không cần máy chủ.
+App tự học tiếng Trung, Nga, Anh, Pháp và Nhật cho người Việt, chạy offline trên điện thoại (PWA), không cần máy chủ.
 
 - **Tiếng Trung:** pinyin, 214 bộ thủ, tập viết theo thứ tự nét, 723 từ HSK 1 đến 6, ngữ pháp, hội thoại và bài đọc
 - **Tiếng Nga:** chữ cái, viết tay có thứ tự nét, gõ từ, ba thì, 652 từ từ nhập môn tới C2, các cách và thể động từ, hội thoại và bài đọc
 - **Tiếng Anh:** 462 từ từ nhập môn tới C2, 12 thì, hội thoại, ngữ pháp và từ TOEIC, phrasal verb, idiom, đề Part 5 có tính giờ, bài đọc Part 6 và 7
 - **Tiếng Pháp:** phát âm, 624 từ kèm mạo từ từ nhập môn tới C2, tám thì với bảng chia động từ, ngữ pháp, bàn phím chữ có dấu, hội thoại và bài đọc
-- **Kinh điển:** 84 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare, Maupassant, Proust...), có bản dịch, chú giải từng từ và câu hỏi
-- **Chung:** lộ trình bài học theo mức độ (cả bốn thứ tiếng đủ bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
+- **Tiếng Nhật (đang thêm, có tới A2/N4):** hiragana, katakana, kanji kèm âm Hán Việt, tập viết theo thứ tự nét, 240 từ, bảy thể động từ, bàn phím kana, hội thoại, bài đọc có furigana
+- **Kinh điển:** 87 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare, Maupassant, Proust...), có bản dịch, chú giải từng từ và câu hỏi
+- **Chung:** lộ trình bài học theo mức độ (Trung, Nga, Anh, Pháp đủ bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).
 
@@ -48,7 +49,7 @@ Trong dữ liệu: `{ }` đánh dấu cụm đang học trong câu ví dụ, `**
 
 ```
 npm run build   # cập nhật danh sách file tải trước, file offline và mã phiên bản
-npm test        # 44 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
+npm test        # 51 kiểm tra: nội dung, lộ trình, thứ tự nét, tiến độ, cấu trúc
 npm start       # mở thử ở http://localhost:8000
 ```
 
@@ -63,5 +64,6 @@ Cần Node.js 22 trở lên, không phải cài thêm thư viện nào. Quên ch
 Giấy phép nằm trong `licenses/`.
 
 - Hanzi Writer (MIT), dữ liệu nét chữ từ Make Me a Hanzi (Arphic Public License)
+- Nét kana và kanji trong `data/ja/strokes.json` lấy từ [AnimCJK](https://github.com/parsimonhi/animCJK) qua gói `@k1low/hanzi-writer-data-jp` (Arphic Public License, LGPL 3), đã đổi định dạng và gộp các đoạn thuộc cùng một nét kana
 - Font Unbounded (đã rút gọn còn một độ đậm) và Marck Script (SIL Open Font License)
 - Thứ tự nét chữ Nga trong `data/ru/strokes.json` tự dựng trên hình chữ của Marck Script, đối chiếu với mô tả của [BYU Script Tutorial](https://script.byu.edu/russian-handwriting/alphabet/letters)

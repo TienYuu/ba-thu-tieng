@@ -4,7 +4,7 @@ import { fitPad } from './pad-size.js';
 
 const { hanzi, pad } = CONFIG;
 const GRID_PATH = 'M0 0H100V100H0ZM50 0V100M0 50H100M0 0L100 100M100 0L0 100';
-let resources = null;
+const resources = new Map();
 
 const loadScript = path => new Promise((resolve, reject) => {
   const script = document.createElement('script');
@@ -13,11 +13,13 @@ const loadScript = path => new Promise((resolve, reject) => {
 });
 
 /** Thư viện và dữ liệu nét khá nặng nên chỉ tải khi cần viết. Tải hỏng thì lần sau thử lại. */
-function loadResources() {
-  resources ??= Promise.all([loadText(`${CONFIG.paths.data}zh/strokes.json`), globalThis.HanziWriter ?? loadScript(CONFIG.paths.hanziWriter)])
-    .then(([text]) => text)
-    .catch(error => { resources = null; throw error; });
-  return resources;
+function loadResources(lang) {
+  if (!resources.has(lang)) {
+    resources.set(lang, Promise.all([loadText(`${CONFIG.paths.data}${lang}/strokes.json`), globalThis.HanziWriter ?? loadScript(CONFIG.paths.hanziWriter)])
+      .then(([text]) => text)
+      .catch(error => { resources.delete(lang); throw error; }));
+  }
+  return resources.get(lang);
 }
 
 /** File nét chữ có mỗi chữ một dòng. Chỉ đọc dòng cần dùng, vì đọc cả file làm máy yếu bị khựng. */
@@ -29,11 +31,12 @@ function findCharacter(text, character) {
 }
 
 /**
- * Khung viết chữ Hán, chấm từng nét. mode: 'watch' | 'trace' | 'recall'.
+ * Khung viết chữ Hán và kana, chấm từng nét. mode: 'watch' | 'trace' | 'recall'.
+ * strokesOf: mã ngôn ngữ có file nét chữ, vì cùng một chữ mà nét của Trung và Nhật có thể khác nhau.
  * onDone nhận { correct, misses, strokes }.
  */
-export async function createHanziPad(box, { character, mode, accent, isPart = false, onDone }) {
-  const text = await loadResources();
+export async function createHanziPad(box, { character, mode, accent, isPart = false, strokesOf = 'zh', onDone }) {
+  const text = await loadResources(strokesOf);
   if (!box.isConnected) return null;
   const data = findCharacter(text, character);
   const size = fitPad(box);

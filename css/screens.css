@@ -18,13 +18,14 @@
 .steps .next i { box-shadow: inset 0 0 0 2px currentColor; }
 
 .band { display: block; position: relative; overflow: hidden; width: 100%; text-align: left; background: var(--lang); color: var(--on-lang); padding: 16px; min-height: 124px; }
-.band .glyph { position: absolute; right: -4px; top: 50%; translate: 0 -50%; font: 700 calc(140px * var(--scale, 1))/1 Unbounded, "Noto Sans SC", sans-serif; opacity: .24; pointer-events: none; }
+.band .glyph { position: absolute; right: -4px; top: 50%; translate: 0 -50%; font: 700 calc(140px * var(--scale, 1))/1 Unbounded, "Noto Sans SC", "Noto Sans JP", sans-serif; opacity: .24; pointer-events: none; }
 .band p { max-width: 66%; }
 .band .bar { width: 66%; margin: 10px 0 4px; }
 
 /* Bài học: đề ở trên, câu trả lời ở giữa, hành động ở dưới */
 .lesson { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; padding-bottom: 196px; }
 .lesson.type { padding-bottom: 350px; }
+.lesson.type:has(> .ja) { padding-bottom: 376px; }
 .lesson.draw { padding-bottom: 96px; }
 .ask { background: var(--lang); color: var(--on-lang); padding: 8px 16px 24px 8px; min-height: 236px; display: grid; grid-template-rows: auto 1fr; gap: 12px; }
 .lesson.draw .ask, .lesson.type .ask { min-height: 150px; padding-bottom: 16px; }
@@ -55,6 +56,7 @@ main:has(> .lesson) { padding-bottom: 0; }
 .keyboard div { display: flex; gap: 4px; justify-content: center; }
 .keyboard button { flex: 1 1 0; max-width: 52px; min-height: 48px; padding: 0; border-radius: 8px; background: var(--soft); box-shadow: inset 0 -2px var(--line); font-size: 20px; }
 .keyboard button:active { background: var(--line); }
+.keyboard:has(> div:nth-child(6)) button { min-height: 40px; }
 .keyboard .wide { flex: 2.4; max-width: 220px; font-size: 15px; }
 
 /* Khung viết */
@@ -85,7 +87,7 @@ main:has(> .lesson) { padding-bottom: 0; }
 .tray.wrong { box-shadow: inset 0 0 0 3px var(--bad); }
 .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .tile { min-height: 46px; padding: 8px 14px; border-radius: 12px; background: var(--soft); box-shadow: inset 0 0 0 2px var(--line); font-size: 18px; font-weight: 600; line-height: 30px; }
-.tile:lang(zh) { font-size: 22px; font-weight: 500; }
+.tile:is(:lang(zh), :lang(ja)) { font-size: 22px; font-weight: 500; }
 .tile.placed { background: var(--lang); color: var(--on-lang); box-shadow: none; }
 .tile.used { opacity: .25; color: transparent; }
 
@@ -104,12 +106,14 @@ main:has(> .lesson) { padding-bottom: 0; }
 .bubble.mine { justify-self: end; flex-direction: row-reverse; background: var(--lang); color: var(--on-lang); border-radius: 18px 4px 18px 18px; padding: 8px 4px 8px 16px; }
 .bubble.mine .dim { color: inherit; opacity: .85; }
 .bubble .line { font-size: 18px; font-weight: 600; }
-.bubble .line:lang(zh) { font-size: 21px; }
+.bubble .line:is(:lang(zh), :lang(ja)) { font-size: 21px; }
 
 /* Bài đọc */
 .passage { display: grid; grid-template-columns: 1fr auto; gap: 4px 6px; align-items: start; }
 .passage p { font-size: 18px; line-height: 1.75; white-space: pre-line; }
 .passage p:lang(zh) { font-size: 22px; line-height: 1.7; }
+.passage p[lang=ja] { font-size: 21px; line-height: 2.1; }
+.passage rt { font-size: .5em; user-select: none; }
 .passage .help { grid-column: 1 / -1; font-size: 16px; line-height: 1.45; color: var(--dim); }
 .passage button:not(.icon-btn) { display: inline; min-height: 0; padding: 0; font: inherit; color: inherit; text-align: left; }
 /* Giữ dấu câu đi liền với từ đứng trước */
@@ -132,6 +136,6 @@ summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
 .mic.small .icon { width: 26px; height: 26px; }
 @keyframes listening { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--bad) 22%, transparent); } }
 .spoken { font-size: 24px; font-weight: 600; line-height: 1.5; text-align: center; }
-.spoken:lang(zh) { font-size: 28px; }
+.spoken:lang(zh), .spoken:lang(ja) { font-size: 28px; }
 .spoken .right { color: var(--good); }
 .spoken .wrong { color: var(--bad); text-decoration: underline wavy 2px; text-underline-offset: 6px; }

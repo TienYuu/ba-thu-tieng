@@ -27,5 +27,7 @@ export const dayToDate = day => new Date(day * DAY);
 export const stripStress = text => text.replace(STRESS, '').toLowerCase();
 /** Bỏ mọi dấu, để tìm kiếm không cần gõ dấu. */
 export const searchable = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/gi, 'd').toLowerCase();
-/** So câu gõ: không phân biệt hoa thường, trọng âm, ё và е, dấu nháy thẳng hay cong. */
-export const comparable = text => stripStress(text).replace(/\u0451/g, '\u0435').replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim();
+/** Katakana thành hiragana. */
+const toHiragana = text => text.replace(/[\u30a1-\u30f6]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60));
+/** So câu gõ: không phân biệt hoa thường, trọng âm, ё và е, dấu nháy thẳng hay cong, hiragana và katakana. */
+export const comparable = text => toHiragana(stripStress(text)).replace(/\u0451/g, '\u0435').replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim();

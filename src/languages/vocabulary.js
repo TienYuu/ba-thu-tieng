@@ -13,9 +13,11 @@ const TWINS = 2; // số phương án sai giống mặt chữ được đưa lê
  *   texts:       nhánh i18n chứa lời hỏi
  *   listenTo:    'word' hoặc 'sentence'
  *   layout:      cách xếp các phương án là từ
+ *   voiceOf:     chữ đưa cho máy đọc, tiếng Nhật dùng kana để máy không đọc nhầm kanji
+ *   soundsLike:  (từ, từ khác) => cách đọc của từ kia có dễ nhầm không, để ưu tiên làm phương án sai của câu hỏi cách đọc
  *   canDictate, showInflected, soundOf: xem bên dưới
  */
-export function createVocabulary({ kind, group, file, confusable, tokens, texts, listenTo = 'word', layout = 'pair', canDictate = false, showInflected = false, soundOf = null }) {
+export function createVocabulary({ kind, group, file, confusable, tokens, texts, listenTo = 'word', layout = 'pair', canDictate = false, showInflected = false, soundOf = null, voiceOf = word => word.text, soundsLike = () => true }) {
   const words = file.topics.flatMap((topic, index) => topic.words.map(word => ({ ...word, topic: index, example: parseExample(word.example) })));
   const keyOf = word => stripStress(word.text);
   const similar = new Map();
@@ -38,13 +40,17 @@ export function createVocabulary({ kind, group, file, confusable, tokens, texts,
   );
 
   const ask = key => t(`${texts}.${key}`);
+  function soundRivals(word) {
+    const others = rivals(word).filter(other => other.pinyin);
+    return [...others.filter(other => soundsLike(word, other)), ...others.filter(other => !soundsLike(word, other))].map(other => other.pinyin);
+  }
   const askMeaning = (word, rest) => choice(word.meaning, rivals(word).map(other => other.meaning), rest);
   const askText = (word, rest) => choice(word.text, rivals(word).map(other => other.text), { layout, ...rest });
 
   const reading = {
     meaning: (word, base) => askMeaning(word, { ...base, prompt: ask('meaning'), text: word.text }),
     text: (word, base) => askText(word, { ...base, prompt: ask('text'), text: word.meaning }),
-    pinyin: (word, base) => choice(word.pinyin, rivals(word).map(other => other.pinyin), { ...base, layout: 'pair', prompt: ask('pinyin'), text: word.text }),
+    pinyin: (word, base) => choice(word.pinyin, soundRivals(word), { ...base, layout: 'pair', prompt: ask('pinyin'), text: word.text }),
     blank: (word, base) => {
       const rest = { ...base, prompt: ask('blank'), text: word.example.gap, hint: word.translation };
       return showInflected ? askText(word, rest)
@@ -58,7 +64,7 @@ export function createVocabulary({ kind, group, file, confusable, tokens, texts,
     if (listenTo === 'sentence') {
       return choice(word.translation, rivals(word).map(other => other.translation), { ...base, audio: word.example.plain, prompt: ask('listenSentence') });
     }
-    const heard = { ...base, audio: word.text, say: word.text };
+    const heard = { ...base, audio: voiceOf(word), say: voiceOf(word) };
     if (canDictate && chance(CONFIG.quiz.dictationShare)) return { ...heard, type: 'type', answer: word.text, prompt: ask('dictation') };
     return pick([
       () => askText(word, { ...heard, prompt: ask('listenText') }),

@@ -22,10 +22,13 @@ export const sectionTabs = (key, options, selected) => choices('tabs scroller', 
 export const segments = (options, selected, data) => choices('segments', options, selected, data);
 export const progressBar = value => `<div class="bar"><i style="transform:scaleX(${value / 100})"></i></div>`;
 
+/** Chữ Hán của Nhật có hình hơi khác chữ Trung, nên phải ghi rõ ngôn ngữ để máy chọn đúng font. */
+export const fontOf = lang => (lang === 'ja' ? ' lang="ja"' : '');
+
 /** Thanh tiêu đề dính trên cùng, gọn để dành chỗ cho nội dung. */
-export const header = ({ lang = 'neutral', title, subtitle, back, tabs = '' }) => `<header class="top ${lang}"><div class="top-row">${iconButton('back', t('common.back'), { go: back })}
+export const header = ({ lang = 'neutral', title, subtitle, back, tabs = '' }) => `<header class="top ${lang}"${fontOf(lang)}><div class="top-row">${iconButton('back', t('common.back'), { go: back })}
   <div><h1>${escape(title)}</h1>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div></div>${tabs}</header>`;
-export const page = (body, lang = '') => `<div class="pad stack ${lang}">${body}</div>`;
+export const page = (body, lang = '') => `<div class="pad stack ${lang}"${fontOf(lang)}>${body}</div>`;
 
 /** Bảng dính dưới cùng, trong tầm ngón cái: lời nhận xét và các nút chính. */
 export const dock = (actions, { feedback = '', tone = '', lang = '' } = {}) => `<footer class="dock ${lang} ${tone}" id="dock"><div class="dock-inner"><div id="feedback" role="status">${feedback}</div><div class="row" id="actions">${actions}</div></div></footer>`;

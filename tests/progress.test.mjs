@@ -64,7 +64,7 @@ test('bỏ qua câu không ghi kết quả, phiên lưu lại thì mở tiếp �
 
 test('kế hoạch: đủ các phần, đánh dấu xong, tắt được, và dừng mục mới khi tồn nhiều', () => {
   const keys = () => dailyPlan().steps.map(step => step.key);
-  assert.deepEqual(keys(), ['py', 'zh', 'ru', 'en', 'fr', 'write', 'listen']);
+  assert.deepEqual(keys(), ['py', 'zh', 'ru', 'en', 'fr', 'kana', 'ja', 'write', 'listen']);
   completeStep('py');
   assert.equal(dailyPlan().steps[0].done, true);
   togglePart('ru');

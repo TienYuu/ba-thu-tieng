@@ -12,8 +12,11 @@ export const isPlain = reading => !reading.isClassic;
 
 const PREFIX = 'reading-';
 const APOSTROPHE = '\u2019';
-const CLOSING_MARKS = /^[.,:;!?\u2026\u3001\u3002\uff0c\uff01\uff1a\uff1f]+/;
-const HELP = ['none', 'pinyin', 'translation'];
+const CLOSING_MARKS = /^[.,:;!?\u2026\u3001\u3002\u300d\uff0c\uff01\uff1a\uff1f]+/;
+const HELP = ['none', 'pinyin', 'furigana', 'translation'];
+const RUBY = /([^[\]\u3040-\u30ff]+)\[(.+?)\]/g;
+/** Chữ có furigana: cách đọc trong [ ] đứng trên cụm kanji ngay trước nó. */
+const rubyHtml = text => escape(text).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>');
 
 /** Bài đọc: chạm vào từ để xem nghĩa, trả lời câu hỏi ngay dưới bài. */
 export function readingPages(language) {
@@ -24,14 +27,14 @@ export function readingPages(language) {
   let current = null;
 
   /** state: { questions, chosen: [], help } */
-  const stateOf = reading => (ui.lessons[`${lang}.${PREFIX}${reading.id}`] ??= { questions: questionIds(reading).map(id => createQuestion(id)), chosen: reading.questions.map(() => null), help: HELP[0] });
+  const stateOf = reading => (ui.lessons[`${lang}.${PREFIX}${reading.id}`] ??= { questions: questionIds(reading).map(id => createQuestion(id)), chosen: reading.questions.map(() => null), help: reading.paragraphs.some(paragraph => paragraph.furigana) ? 'furigana' : HELP[0] });
 
-  function piece({ text, form, gap }, state) {
+  function piece({ text, form, gap, ruby }, state) {
     if (gap) {
       const isAnswered = state.chosen[gap - 1] !== null;
       return `<button class="gap"${dataset({ act: `${lang}.goToQuestion`, value: gap })}>${isAnswered ? escape(state.questions[gap - 1].answer) : t('reading.gap', { number: gap })}</button>`;
     }
-    return form ? `<button class="gloss"${dataset({ act: `${lang}.gloss`, value: form })}>${escape(text)}</button>` : escape(text);
+    return form ? `<button class="gloss"${dataset({ act: `${lang}.gloss`, value: form })}>${ruby && state.help !== 'none' ? rubyHtml(ruby) : escape(text)}</button>` : escape(text);
   }
   /** Dấu câu ngay sau một từ được giữ cùng dòng với từ đó. */
   /** Từ rút gọn như j' hay l' trong tiếng Pháp, phải đi liền với từ sau. */
@@ -46,7 +49,7 @@ export function readingPages(language) {
     return `${opens ? '<span class="keep">' : ''}${kept}${closes ? '</span>' : ''}`;
   }).join('');
   const paragraphHtml = (paragraph, state) => {
-    const help = state.help === 'none' ? null : paragraph[state.help];
+    const help = ['none', 'furigana'].includes(state.help) ? null : paragraph[state.help];
     const canListen = !paragraph.pieces.some(({ gap }) => gap);
     return `<div class="passage"><p lang="${lang}">${piecesHtml(paragraph.pieces, state)}</p>${canListen ? listenIcon(paragraph.plain, lang) : ''}${help ? `<p class="help">${escape(help)}</p>` : ''}</div>`;
   };

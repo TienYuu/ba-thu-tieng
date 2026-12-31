@@ -13,18 +13,18 @@ Tên cũ là "Ba thứ tiếng". Địa chỉ trang, tên repo, khóa lưu trong
 
 Mỗi ô: số từ (và cụm), chủ điểm ngữ pháp, hội thoại, bài đọc thường, bài đọc kinh điển.
 
-| Bậc | Trung `zh` | Nga `ru` | Anh `en` | Pháp `fr` |
-|---|---|---|---|---|
-| Nhập môn | 62, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 |
-| A1 (HSK 1) | 96, 3, 2, 2, 2 | 114, 3, 2, 2, 1 | 96, 3, 2, 2, 2 | 96, 4, 2, 2, 1 |
-| A2 (HSK 2) | 138, 3, 4, 4, 3 | 103, 3, 4, 3, 3 | 105, 4, 2, 3, 4 | 96, 3, 2, 2, 2 |
-| B1 (HSK 3) | 139, 6, 3, 4, 5 | 99, 6, 3, 4, 8 | 100, 6, 2, 6, 6 | 96, 3, 2, 2, 3 |
-| B2 (HSK 4) | 96, 3, 2, 2, 4 | 96, 3, 2, 2, 9 | 116, 4, 2, 2, 11 | 96, 3, 2, 2, 3 |
-| C1 (HSK 5) | 96, 3, 2, 2, 11 | 96, 3, 2, 2, 5 | 96, 6, 2, 2, 3 | 96, 3, 2, 2, 2 |
-| C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 | 96, 3, 2, 2, 3 |
-| **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 | 624, 20, 13, 13, 14 |
+| Bậc | Trung `zh` | Nga `ru` | Anh `en` | Pháp `fr` | Nhật `ja` |
+|---|---|---|---|---|---|
+| Nhập môn | 62, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 |
+| A1 (HSK 1) | 96, 3, 2, 2, 2 | 114, 3, 2, 2, 1 | 96, 3, 2, 2, 2 | 96, 4, 2, 2, 1 | 96, 4, 2, 2, 1 |
+| A2 (HSK 2) | 138, 3, 4, 4, 3 | 103, 3, 4, 3, 3 | 105, 4, 2, 3, 4 | 96, 3, 2, 2, 2 | 96, 3, 2, 2, 2 |
+| B1 (HSK 3) | 139, 6, 3, 4, 5 | 99, 6, 3, 4, 8 | 100, 6, 2, 6, 6 | 96, 3, 2, 2, 3 | đang làm |
+| B2 (HSK 4) | 96, 3, 2, 2, 4 | 96, 3, 2, 2, 9 | 116, 4, 2, 2, 11 | 96, 3, 2, 2, 3 | đang làm |
+| C1 (HSK 5) | 96, 3, 2, 2, 11 | 96, 3, 2, 2, 5 | 96, 6, 2, 2, 3 | 96, 3, 2, 2, 2 | đang làm |
+| C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 | 96, 3, 2, 2, 3 | đang làm |
+| **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 | 624, 20, 13, 13, 14 | 240, 8, 5, 5, 3 |
 
-Ngoài ra: Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
+Ngoài ra: Nhật có 208 kana, 161 kanji, 7 thể với 16 động từ mẫu; Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
 
 **Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ngôn ngữ chưa đủ bậc phải có `"isGrowing": true` trong `language.json`, đủ bảy bậc thì bỏ dòng đó. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
 
@@ -40,13 +40,14 @@ Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 | Thêm hội thoại, bài đọc | `data/<mã>/dialogues.json`, `readings.json` | bài đọc Trung và Nga phải có đủ từ trong `glossary` |
 | Thêm tác phẩm kinh điển | `data/<mã>/classics.json` | thêm `id` vào bài `<mức>-classics` trong `levels.json`; trang danh sách ở `src/ui/languages/classics.js` |
 | Tiếng Pháp: âm, động từ, thì | `data/fr/sounds.json`, `data/fr/verbs.json` | dạng chia lấy từ Lefff. passé composé, plus-que-parfait, futur proche do `src/languages/fr.js` ghép ra (`table`). Thêm thì: `tenses` trong `verbs.json`, `table`, nhóm trong `language.json`, `explain.frenchTense` trong `i18n/vi.json` |
+| Tiếng Nhật: kana, kanji, thể động từ | `data/ja/{kana,kanji,verbs}.json` | thêm chữ để viết thì phải có dòng nét trong `strokes.json`; thêm thể: `forms` trong `verbs.json` rồi `tenses` của một bài trong `levels.json` |
 | Hai từ gần nghĩa làm phương án sai của nhau | `data/<mã>/confusable.json` | thêm một nhóm |
 | Chữ trên giao diện | `i18n/vi.json` | gọi bằng `t('khóa', { biến })` |
 | Tên và ảnh app | `manifest.webmanifest`, `index.html`, `assets/icons/muon-tieng*` | đổi ảnh thì phải đổi cả tên file, vì Chrome so địa chỉ ảnh chứ không so nội dung |
 | Lịch ôn, số mục mỗi ngày, cỡ quiz | `src/config.js` | `CONFIG` |
 | Luyện nói: cách chấm, ngưỡng đạt | `src/languages/speaking.js`, `CONFIG.speaking` | `createSpeechCheck` |
 | Luyện nói: micro, lỗi quyền, mạng | `src/core/listen.js`, `src/ui/mic.js` | `listen`, `micPanel` |
-| Luyện nói: chữ đồng âm, số, viết tắt | `data/zh/sounds.json`, `data/fr/homophones.json`, `numbers` và `contractions` trong `data/<mã>/language.json` | không phải sửa code |
+| Luyện nói: chữ đồng âm, số, viết tắt | `data/zh/sounds.json`, `data/ja/sounds.json` (cách đọc kana của chữ có kanji), `data/fr/homophones.json`, `numbers` và `contractions` trong `data/<mã>/language.json` | không phải sửa code |
 | Cách tính lộ trình | `src/languages/path.js` | `createPath` |
 | Màn hình lộ trình và trang bài học | `src/ui/languages/path.js` | `pathPages` |
 | Kế hoạch mỗi ngày | `src/core/plan.js` | `dailyPlan`, `planSteps` trong từng ngôn ngữ |
@@ -75,6 +76,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | `path.js` | `createPath(file, content)`, xem mục Lộ trình |
 | `vocabulary.js`, `sentences.js`, `grammar.js`, `dialogues.js`, `readings.js` | `createVocabulary`, `createSentences`, `blankItems` và `askBlank`, `createDialogues`, `createReadings`: dùng chung cho mọi ngôn ngữ |
 | `speaking.js` | `createSpeaking(vocabulary)`, `speechFor(wordIds)`, `createSpeechCheck(meta, sounds)`: so lời nói với câu mẫu từng từ |
+| `ja.js`, `speaking-ja.js` | `createJapanese`; `createJapaneseSpeechCheck(readings)`: so cả mặt chữ lẫn cách đọc kana, khớp một trong hai là đúng |
 | `practice.js` | `grammarFor(path, topics, wordItems)`: câu ngữ pháp kèm trong kế hoạch |
 | `describe.js` | `describe(item)` trả về `{ title, detail }`, `sectionOf` |
 | `shared.js` | `choice`, `distractors`, `parseExample`, và mô tả dạng dữ liệu của câu hỏi |
@@ -114,13 +116,15 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | Từ Trung | `text, pinyin, hanviet, meaning, example, examplePinyin, translation, radicals` (mỗi chữ một mã bộ), `tiles` (các ô ghép câu, bỏ dấu câu) | `hz-<chữ>` |
 | Từ Nga | `text` (có trọng âm U+0301), `meaning, gender?, example` (không trọng âm), `translation, note?` | `rw-<từ không trọng âm>` |
 | Từ Pháp | `text` kèm mạo từ, `meaning, gender?, example, translation, note?`. Dấu nháy cong `’`, dấu cách không ngắt trước `? ! : ;` | `fw-<cả cụm, dấu cách và dấu nháy thành ->` |
+| Từ Nhật | `text`, `pinyin` là cách đọc kana (chỉ khi có kanji), `hanviet, meaning, example, examplePinyin, translation, tiles` | `jw-<từ>` |
+| Kana, kanji | `kana.json`: `char, sound, pair, say, example`; `kanji.json`: `char, hanviet, meaning, on, kun, level, examples` | `jh-` hiragana, `jk-` katakana và kanji |
 | Từ Anh | `text, meaning, example, translation, note?` | `eb-` từ, `ep-` phrasal verb, `ei-` idiom |
 | Câu ngữ pháp | `sentence` có `___`, `answer, distractors` (3), `explanation, translation?, pinyin?` | `zg`, `rg`, `eg` + `<chủ điểm>-<số>` |
 | Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd`, `ed` |
 | Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
 | Tác phẩm kinh điển | như bài đọc, thêm `author, year, about, isRetold?` và `glossary` riêng; `\n` trong `text` là xuống dòng thơ | bài `c0`, `c1`...; câu hỏi `zc`, `rc`, `ec` + `<số>-<số>` |
 
-Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv-`/`ff-<thì>-<số>` chọn/gõ dạng chia, `fs-` âm tiếng Pháp, `sp-` luyện nói (không vào lịch ôn chung), `w` + mã là bài viết tay.
+Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv-`/`ff-<thì>-<số>` chọn/gõ dạng chia, `fs-` âm tiếng Pháp, `jtw-` gõ từ Nhật, `jv-`/`jf-<thể>-<số>` chọn/gõ thể động từ Nhật, `sp-` luyện nói (không vào lịch ôn chung), `w` + mã là bài viết tay.
 
 ## Quy tắc không được phá
 
@@ -135,10 +139,22 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 - **Tiếng Trung:** pinyin của từ so với CC-CEDICT (gói npm `cedict-json`), câu so với `pypinyin`, mức từ so với danh sách HSK 2.0 (`@leonsilicon/hsk2.0`).
 - **Tiếng Nga:** chính tả, trọng âm, giống và dạng biến đổi so với OpenRussian (gói npm `russian-word-mcp`).
 - **Tiếng Pháp:** chính tả so với `dictionary-fr` (đọc bằng `nspell`), giống so với `french-words-gender-lefff`, dạng chia lấy từ `french-verbs-lefff`, âm so với eSpeak (`phonemizer-fork`, `espeakng-loader` trên PyPI).
+- **Tiếng Nhật:** từ và cách đọc so với JMdict, âm on kun so với KANJIDIC (`jamdict-data` trên PyPI), câu tách bằng `fugashi` với `unidic-lite` rồi đọc soát lại.
 - Chỉ dùng từ điển để đối chiếu, không chép dữ liệu của họ vào repo.
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2026-12-31: Tiếng Nhật, đợt 1 (Nhập môn tới A2)
+- **Nội dung:** `data/ja/`: 208 kana, 161 kanji, 240 từ, 8 chủ điểm (`jg0` tới `jg7`), 5 hội thoại, 5 bài đọc, 3 tác phẩm: 桃太郎 và 浦島太郎 (kể lại), ba bài haiku. Đợt 2 là B1 tới C2 (N3 tới N1), khi đó bỏ `isGrowing`.
+- **`isUnspaced`** trong `language.json` của Trung và Nhật: chữ viết liền, ghép câu không có dấu cách, bàn phím không có phím cách, danh sách dùng cỡ chữ lớn. Dùng cờ này thay cho so sánh `lang === 'zh'`.
+- **Furigana:** `paragraph.furigana` chép lại `text`, sau mỗi cụm kanji có `[cách đọc]`. `createReadings` gắn vào từng mảnh (`ruby`), `reading.js` vẽ bằng `<ruby>`, tắt được bằng nút "Chỉ bài đọc".
+- **Giọng đọc** nhận kana (`say`, `voiceOf`) để máy không đọc nhầm kanji. Câu ví dụ và bài đọc thì đưa nguyên câu.
+- **Tập viết:** `hanzi-pad.js` nhận `strokesOf` để lấy nét của Nhật, vì một số chữ khác nét chữ Trung.
+- **Bàn phím kana:** phím ゛ và ゜ đổi chữ ngay trước con trỏ (`KANA_MARKS` trong `quiz-run.js`). Gõ hiragana hay katakana đều được chấp nhận (`comparable`).
+- **Kế hoạch mỗi ngày** có bước Kana riêng, học hết kana thì chuyển sang kanji.
+- **Công cụ soạn:** `/mnt/project-files/ba-thu-tieng/cong-cu-nhat/` (ngoài repo): `w1.txt`, `kanji.txt`, `c1.py`, `g1.txt` là nguồn, `build.py` tạo `data/ja/*.json`. Đường dẫn trỏ tới `/tmp/ja`.
+- **Test mới:** `tests/japanese.test.mjs`.
 
 ### 2026-12-31: Tiếng Pháp B1 tới C2, đủ bảy bậc
 - **Nội dung thêm:** 384 từ; ngữ pháp `8` tới `19`; hội thoại `5` tới `12`; bài đọc `5` tới `12`; 11 bài kinh điển `c3` tới `c13`; bốn thì `futursimple`, `conditionnel` (B1), `subjonctif`, `plusqueparfait` (B2). Passé simple là chủ điểm ngữ pháp ở C1, không có bảng chia.
@@ -242,6 +258,6 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 
 ## Việc còn lại
 - Chưa thử trên điện thoại thật: viết bằng ngón tay, giọng đọc Trung và Nga.
-- Tiếng Nhật, theo [kế hoạch](https://claude.ai/artifact/F5R1J76iGUGXwSgDRCcxHq).
+- Tiếng Nhật B1 tới C2, theo [kế hoạch](https://claude.ai/artifact/F5R1J76iGUGXwSgDRCcxHq).
 - Luyện nói chưa thử với giọng người thật trên điện thoại.
 - Ý tưởng chưa làm: ghi âm rồi nghe lại, tự thêm từ của riêng mình.
