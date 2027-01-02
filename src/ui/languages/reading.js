@@ -3,7 +3,7 @@ import { t } from '../../core/i18n.js';
 import { accuracy, countSeen, recordAnswer } from '../../core/progress.js';
 import { accuracyText, button, header, iconButton, listenIcon, page, row, segments } from '../components.js';
 import { buzz } from '../feedback.js';
-import { dataset, escape, rich } from '../markup.js';
+import { dataset, escape, rich, rubyHtml } from '../markup.js';
 import { refresh } from '../navigation.js';
 import { backOf, ui } from '../ui-state.js';
 
@@ -14,9 +14,6 @@ const PREFIX = 'reading-';
 const APOSTROPHE = '\u2019';
 const CLOSING_MARKS = /^[.,:;!?\u2026\u3001\u3002\u300d\uff0c\uff01\uff1a\uff1f]+/;
 const HELP = ['none', 'pinyin', 'furigana', 'translation'];
-const RUBY = /([^[\]\u3040-\u30ff]+)\[(.+?)\]/g;
-/** Chữ có furigana: cách đọc trong [ ] đứng trên cụm kanji ngay trước nó. */
-const rubyHtml = text => escape(text).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>');
 
 /** Bài đọc: chạm vào từ để xem nghĩa, trả lời câu hỏi ngay dưới bài. */
 export function readingPages(language) {

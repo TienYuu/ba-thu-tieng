@@ -17,7 +17,7 @@ test('mỗi mục học thuộc đúng một mức, mỗi thẻ thuộc đúng m
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], meta.id);
     assert.deepEqual(findItems({ lang: meta.id }).filter(id => !getItem(id).level), [], meta.id);
     assert.equal(new Set(path.lessons.map(lesson => lesson.id)).size, path.lessons.length);
-    for (const lesson of path.lessons) assert.ok((lesson.cards.length || lesson.readings.length) && lesson.name, lesson.id);
+    for (const lesson of path.lessons) assert.ok((lesson.cards.length || lesson.readings.length || lesson.listenings.length) && lesson.name, lesson.id);
   }
 });
 
@@ -61,9 +61,9 @@ test('ngữ pháp trong kế hoạch không vượt mức của từ đang học
 });
 
 /** Mức tối thiểu của mỗi bậc. Thêm ngôn ngữ mới cũng phải đạt. */
-const FLOOR = { first: { words: 48, grammar: 1, dialogues: 1, readings: 1, classics: 0 }, other: { words: 96, grammar: 3, dialogues: 2, readings: 2, classics: 1 } };
+const FLOOR = { first: { words: 48, grammar: 1, dialogues: 1, readings: 1, classics: 0, listenings: 3 }, other: { words: 96, grammar: 3, dialogues: 2, readings: 2, classics: 1, listenings: 3 } };
 
-test('các ngôn ngữ có cùng số bậc, và bậc nào cũng đủ từ, ngữ pháp, hội thoại, bài đọc, tác phẩm', () => {
+test('các ngôn ngữ có cùng số bậc, và bậc nào cũng đủ từ, ngữ pháp, hội thoại, bài đọc, tác phẩm, bài nghe', () => {
   // Ngôn ngữ đang được thêm dần (meta.isGrowing) có thể chưa đủ bậc, nhưng phải đúng thứ tự từ bậc đầu.
   const shortNames = path => path.levels.map(level => level.name.split(' (')[0]);
   const names = shortNames(getLanguage('ru').path);
@@ -82,6 +82,7 @@ test('các ngôn ngữ có cùng số bậc, và bậc nào cũng đủ từ, ng
         dialogues: lessons.flatMap(lesson => lesson.dialogues).length,
         readings: readings.filter(reading => !reading.isClassic).length,
         classics: readings.filter(reading => reading.isClassic).length,
+        listenings: lessons.flatMap(lesson => lesson.listenings).length,
       };
       for (const [part, least] of Object.entries(FLOOR[i ? 'other' : 'first'])) assert.ok(found[part] >= least, `${meta.id} ${level.name}: ${part} ${found[part]}, cần ${least}`);
     });

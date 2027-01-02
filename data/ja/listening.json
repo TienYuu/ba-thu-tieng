@@ -1,0 +1,355 @@
+{
+  "listenings": [
+    {"id": "0", "name": "Gia đình của Tanaka", "summary": "Một người tự giới thiệu",
+      "lines": [
+        {"translation": "Rất vui được gặp bạn. Mình là Tanaka. Mình là học sinh.", "furigana": "はじめまして。田中[たなか]です。学生[がくせい]です。"},
+        {"translation": "Gia đình mình có bốn người: bố, mẹ, em gái và mình.", "furigana": "私[わたし]の家族[かぞく]は四人[よにん]です。父[ちち]と母[はは]と妹[いもうと]と私[わたし]です。"},
+        {"translation": "Bố mình là bác sĩ. Mẹ mình là giáo viên.", "furigana": "父[ちち]は医者[いしゃ]です。母[はは]は先生[せんせい]です。"},
+        {"translation": "Em gái mình tên là Yui. Em bảy tuổi.", "furigana": "妹[いもうと]の名前[なまえ]はゆいです。七歳[ななさい]です。"},
+        {"translation": "Rất mong được bạn giúp đỡ.", "furigana": "どうぞよろしくお願[ねが]いします。"}
+      ],
+      "questions": [
+        {"id": "jn0-0", "prompt": "Gia đình Tanaka có mấy người?", "answer": "Bốn người", "distractors": ["Ba người", "Năm người", "Bảy người"], "explanation": "私の家族は四人です."},
+        {"id": "jn0-1", "prompt": "Mẹ của Tanaka làm nghề gì?", "answer": "Giáo viên", "distractors": ["Bác sĩ", "Học sinh", "Nhân viên công ty"], "explanation": "母は先生です. Bố là bác sĩ (医者)."},
+        {"id": "jn0-2", "prompt": "Yui là ai?", "answer": "Em gái", "distractors": ["Chị gái", "Bạn", "Mẹ"], "explanation": "妹の名前はゆいです."}
+      ] },
+    {"id": "1", "name": "Gặp nhau ở lớp học", "summary": "Hai người làm quen", "speakers": ["Yamada", "Nam"],
+      "lines": [
+        {"who": 0, "translation": "Xin chào. Mình là Yamada. Bạn tên là gì?", "furigana": "こんにちは。山田[やまだ]です。お名前[なまえ]は？"},
+        {"who": 1, "translation": "Xin chào. Mình là Nam.", "furigana": "こんにちは。ナムです。"},
+        {"who": 0, "translation": "Nam là người Trung Quốc à?", "furigana": "ナムさんは中国[ちゅうごく]の人[ひと]ですか。"},
+        {"who": 1, "translation": "Không, mình là người Việt Nam. Yamada là sinh viên à?", "furigana": "いいえ、ベトナム人[じん]です。山田[やまだ]さんは学生[がくせい]ですか。"},
+        {"who": 0, "translation": "Vâng, mình là sinh viên. Đây là sách của Nam à?", "furigana": "はい、学生[がくせい]です。これはナムさんの本[ほん]ですか。"},
+        {"who": 1, "translation": "Vâng, sách của mình. Cảm ơn bạn.", "furigana": "はい、私[わたし]の本[ほん]です。ありがとうございます。"},
+        {"who": 0, "translation": "Vậy hẹn mai gặp nhé.", "furigana": "では、また明日[あした]。"}
+      ],
+      "questions": [
+        {"id": "jn1-0", "prompt": "Nam là người nước nào?", "answer": "Việt Nam", "distractors": ["Trung Quốc", "Nhật Bản", "Hàn Quốc"], "explanation": "いいえ、ベトナム人です."},
+        {"id": "jn1-1", "prompt": "Yamada làm gì?", "answer": "Là sinh viên", "distractors": ["Là giáo viên", "Là bác sĩ", "Là nhân viên cửa hàng"], "explanation": "はい、学生です."},
+        {"id": "jn1-2", "prompt": "Quyển sách là của ai?", "answer": "Nam", "distractors": ["Yamada", "Thầy giáo", "Bạn của Yamada"], "explanation": "はい、私の本です, người nói là Nam."}
+      ] },
+    {"id": "2", "name": "Ở cửa hàng nhỏ", "summary": "Khách hỏi mua đồ", "speakers": ["Khách", "Người bán"],
+      "lines": [
+        {"who": 0, "translation": "Xin lỗi, đây là cái gì ạ?", "furigana": "すみません。これは何[なん]ですか。"},
+        {"who": 1, "translation": "Đó là trà.", "furigana": "それはお茶[ちゃ]です。"},
+        {"who": 0, "translation": "Bao nhiêu tiền ạ?", "furigana": "いくらですか。"},
+        {"who": 1, "translation": "Một trăm yên.", "furigana": "百円[ひゃくえん]です。"},
+        {"who": 0, "translation": "Kia cũng là trà à?", "furigana": "あれもお茶[ちゃ]ですか。"},
+        {"who": 1, "translation": "Không, kia là cà phê. Hai trăm yên.", "furigana": "いいえ、あれはコーヒーです。二百円[にひゃくえん]です。"},
+        {"who": 0, "translation": "Vậy cho tôi trà.", "furigana": "じゃあ、お茶[ちゃ]をください。"},
+        {"who": 1, "translation": "Vâng, xin cảm ơn.", "furigana": "はい、ありがとうございます。"},
+        {"who": 0, "translation": "Nhà vệ sinh ở đâu ạ?", "furigana": "トイレはどこですか。"},
+        {"who": 1, "translation": "Ở đằng kia.", "furigana": "あそこです。"}
+      ],
+      "questions": [
+        {"id": "jn2-0", "prompt": "Trà giá bao nhiêu?", "answer": "100 yên", "distractors": ["200 yên", "300 yên", "500 yên"], "explanation": "百円です. Hai trăm yên là giá cà phê."},
+        {"id": "jn2-1", "prompt": "Khách mua gì?", "answer": "Trà", "distractors": ["Cà phê", "Nước", "Bánh mì"], "explanation": "お茶をください."},
+        {"id": "jn2-2", "prompt": "Cuối cùng khách hỏi về chỗ nào?", "answer": "Nhà vệ sinh", "distractors": ["Nhà ga", "Lối ra", "Quầy tính tiền"], "explanation": "トイレはどこですか."}
+      ] },
+    {"id": "3", "name": "Tin nhắn của chị", "summary": "Tin nhắn thoại trong gia đình",
+      "lines": [
+        {"translation": "Alô, Kenta à? Chị đây. Chị đang ở nhà ga.", "furigana": "もしもし、けんた？お姉[ねえ]ちゃんです。今[いま]、駅[えき]にいます。"},
+        {"translation": "Hôm nay công việc bận lắm. Bảy giờ chị về nhà.", "furigana": "今日[きょう]は仕事[しごと]が忙[いそが]しかったです。七時[しちじ]に家[いえ]に帰[かえ]ります。"},
+        {"translation": "Trong tủ lạnh có trứng nhưng hết sữa rồi.", "furigana": "冷蔵庫[れいぞうこ]に卵[たまご]がありますが、牛乳[ぎゅうにゅう]がありません。"},
+        {"translation": "Em mua sữa và bánh mì ở siêu thị nhé.", "furigana": "スーパーで牛乳[ぎゅうにゅう]とパンを買[か]ってください。"},
+        {"translation": "Bữa tối là cà ri. Hai chị em mình cùng ăn nhé.", "furigana": "晩[ばん]ご飯[はん]はカレーです。一緒[いっしょ]に食[た]べましょう。"},
+        {"translation": "Ngoài trời đang mưa. Đừng quên ô nhé. Chào em.", "furigana": "外[そと]は雨[あめ]です。傘[かさ]を忘[わす]れないでください。じゃあね。"}
+      ],
+      "questions": [
+        {"id": "jn3-0", "prompt": "Chị gọi từ đâu?", "answer": "Nhà ga", "distractors": ["Siêu thị", "Công ty", "Ở nhà"], "explanation": "今、駅にいます."},
+        {"id": "jn3-1", "prompt": "Kenta cần mua gì?", "answer": "Sữa và bánh mì", "distractors": ["Trứng và sữa", "Cà ri và trứng", "Bánh mì và trứng"], "explanation": "牛乳とパンを買ってください. Trứng thì còn trong tủ lạnh."},
+        {"id": "jn3-2", "prompt": "Chị nhắc Kenta mang gì?", "answer": "Ô", "distractors": ["Tiền", "Áo khoác", "Chìa khóa"], "explanation": "傘を忘れないでください."}
+      ] },
+    {"id": "4", "name": "Một ngày nghỉ của Mai", "summary": "Kể về ngày chủ nhật",
+      "lines": [
+        {"translation": "Tôi là Mai. Tôi làm việc ở Tokyo.", "furigana": "私[わたし]はマイです。東京[とうきょう]で働[はたら]いています。"},
+        {"translation": "Chủ nhật tôi được nghỉ. Chín giờ sáng tôi dậy.", "furigana": "日曜日[にちようひ]は仕事[しごと]が休[やす]みです。朝九時[あさくじ]に起[お]きます。"},
+        {"translation": "Ăn sáng xong, tôi dọn phòng.", "furigana": "朝[あさ]ご飯[はん]を食[た]べてから、部屋[へや]を掃除[そうじ]します。"},
+        {"translation": "Buổi trưa tôi đi công viên với bạn. Công viên gần nhà, đi bộ năm phút.", "furigana": "昼[ひる]は友達[ともだち]と公園[こうえん]へ行[い]きます。公園[こうえん]は家[いえ]から近[ちか]いです。歩[ある]いて五分[ごふん]です。"},
+        {"translation": "Hôm nào trời đẹp, chúng tôi ăn cơm hộp ở công viên. Ngon lắm.", "furigana": "天気[てんき]がいい日[ひ]は、公園[こうえん]でお弁当[べんとう]を食[た]べます。とてもおいしいです。"},
+        {"translation": "Buổi tối tôi học tiếng Nhật. Chữ Hán khó nhưng thú vị.", "furigana": "夜[よる]は日本語[にほんご]を勉強[べんきょう]します。漢字[かんじ]は難[むずか]しいですが、面白[おもしろ]いです。"},
+        {"translation": "Mười một giờ tôi đi ngủ.", "furigana": "十一時[じゅういちじ]に寝[ね]ます。"}
+      ],
+      "questions": [
+        {"id": "jn4-0", "prompt": "Ăn sáng xong Mai làm gì?", "answer": "Dọn phòng", "distractors": ["Đi công viên", "Học tiếng Nhật", "Đi làm"], "explanation": "朝ご飯を食べてから、部屋を掃除します."},
+        {"id": "jn4-1", "prompt": "Công viên ở đâu?", "answer": "Cách nhà năm phút đi bộ", "distractors": ["Cách nhà mười lăm phút đi bộ", "Gần công ty", "Phải đi tàu điện"], "explanation": "歩いて五分です."},
+        {"id": "jn4-2", "prompt": "Mai thấy chữ Hán thế nào?", "answer": "Khó nhưng thú vị", "distractors": ["Dễ và vui", "Khó và chán", "Dễ nhưng chán"], "explanation": "漢字は難しいですが、面白いです."}
+      ] },
+    {"id": "5", "name": "Ở quầy bán vé tàu", "summary": "Khách hỏi nhân viên nhà ga", "speakers": ["Khách", "Nhân viên"],
+      "lines": [
+        {"who": 0, "translation": "Xin lỗi, tôi muốn đi Kyoto. Vé bao nhiêu tiền ạ?", "furigana": "すみません、京都[きょうと]へ行[い]きたいです。切符[きっぷ]はいくらですか。"},
+        {"who": 1, "translation": "Đến Kyoto là năm trăm tám mươi yên.", "furigana": "京都[きょうと]まで五百八十円[ごひゃくはちじゅうえん]です。"},
+        {"who": 0, "translation": "Chuyến tàu tới lúc mấy giờ ạ?", "furigana": "次[つぎ]の電車[でんしゃ]は何時[なんじ]ですか。"},
+        {"who": 1, "translation": "Mười giờ hai mươi. Đường ray số ba.", "furigana": "十時二十分[じゅうじにじゅっぷん]です。三番線[さんばんせん]です。"},
+        {"who": 0, "translation": "Đến Kyoto mất bao lâu ạ?", "furigana": "京都[きょうと]までどのくらいかかりますか。"},
+        {"who": 1, "translation": "Khoảng ba mươi phút.", "furigana": "三十分[さんじゅっぷん]ぐらいです。"},
+        {"who": 0, "translation": "Thế ạ. Gần đây có cửa hàng tiện lợi không ạ?", "furigana": "そうですか。この近[ちか]くにコンビニがありますか。"},
+        {"who": 1, "translation": "Có, ở trước ga. Cạnh ngân hàng.", "furigana": "はい、駅[えき]の前[まえ]にあります。銀行[ぎんこう]の隣[となり]です。"},
+        {"who": 0, "translation": "Tôi hiểu rồi. Cảm ơn anh.", "furigana": "わかりました。ありがとうございました。"}
+      ],
+      "questions": [
+        {"id": "jn5-0", "prompt": "Vé đi Kyoto giá bao nhiêu?", "answer": "580 yên", "distractors": ["850 yên", "508 yên", "380 yên"], "explanation": "五百八十円です."},
+        {"id": "jn5-1", "prompt": "Chuyến tàu tới lúc mấy giờ?", "answer": "10 giờ 20", "distractors": ["10 giờ 30", "3 giờ 20", "10 giờ 03"], "explanation": "十時二十分です. Ba mươi phút là thời gian đi."},
+        {"id": "jn5-2", "prompt": "Cửa hàng tiện lợi ở đâu?", "answer": "Cạnh ngân hàng, trước ga", "distractors": ["Trong ga", "Sau ngân hàng", "Gần đường ray số ba, trong ga"], "explanation": "駅の前にあります。銀行の隣です."}
+      ] },
+    {"id": "6", "name": "Thông báo trong cửa hàng bách hóa", "summary": "Loa báo cho khách",
+      "lines": [
+        {"translation": "Xin cảm ơn quý khách đã đến cửa hàng hôm nay.", "furigana": "本日[ほんじつ]もご来店[らいてん]いただき、ありがとうございます。"},
+        {"translation": "Hiện nay quầy quần áo trẻ em ở tầng ba đang giảm giá. Tất cả đều nửa giá.", "furigana": "ただいま、三階[さんかい]の子[こ]ども服[ふく]売[う]り場[ば]で、セールを行[おこな]っています。全部半額[ぜんぶはんがく]です。"},
+        {"translation": "Chương trình chỉ đến năm giờ chiều nay, xin mời quý khách đến sớm.", "furigana": "セールは今日[きょう]の午後五時[ごごごじ]までですから、ぜひ早[はや]めにお越[こ]しください。"},
+        {"translation": "Tiếp theo là thông báo trẻ lạc. Một bé trai khoảng bốn tuổi đội mũ đỏ đang đợi ở quầy tiếp tân tầng một.", "furigana": "次[つぎ]に、迷子[まいご]のお知[し]らせです。赤[あか]い帽子[ぼうし]をかぶった四歳[よんさい]ぐらいの男[おとこ]の子[こ]が、一階[いちかい]の受付[うけつけ]で待[ま]っています。"},
+        {"translation": "Tên bé là Sota. Mời người nhà đến quầy tiếp tân.", "furigana": "名前[なまえ]は「そうた」くんです。お家[うち]の方[かた]は、受付[うけつけ]まで来[き]てください。"},
+        {"translation": "Ngoài ra, hôm nay trời mưa nên sàn dễ trơn. Xin quý khách chú ý bước chân.", "furigana": "それから、今日[きょう]は雨[あめ]が降[ふ]っているので、床[ゆか]が滑[すべ]りやすくなっています。足元[あしもと]に気[き]をつけてください。"},
+        {"translation": "Nhà hàng ở tầng bảy mở đến chín giờ tối.", "furigana": "七階[ななかい]のレストランは、夜九時[よるくじ]まで開[あ]いています。"}
+      ],
+      "questions": [
+        {"id": "jn6-0", "prompt": "Món gì đang giảm giá?", "answer": "Quần áo trẻ em", "distractors": ["Mũ", "Đồ ăn ở nhà hàng", "Ô"], "explanation": "子ども服売り場で、セールを行っています."},
+        {"id": "jn6-1", "prompt": "Bé trai đang đợi ở đâu?", "answer": "Quầy tiếp tân tầng một", "distractors": ["Tầng ba", "Trước nhà hàng ở tầng bảy", "Cửa ra vào"], "explanation": "一階の受付で待っています."},
+        {"id": "jn6-2", "prompt": "Vì sao khách cần cẩn thận?", "answer": "Sàn trơn vì mưa", "distractors": ["Thang máy hỏng", "Đông người", "Đang sửa chữa"], "explanation": "雨が降っているので、床が滑りやすくなっています."}
+      ] },
+    {"id": "7", "name": "Chuyến leo núi", "summary": "Một người kể về chuyến đi",
+      "lines": [
+        {"translation": "Thứ bảy tuần trước, tôi leo núi cùng bạn ở công ty.", "furigana": "先週[せんしゅう]の土曜日[どようひ]、会社[かいしゃ]の友達[ともだち]と山[やま]に登[のぼ]りました。"},
+        {"translation": "Chúng tôi hẹn gặp ở ga lúc sáu giờ sáng, nhưng tôi ngủ quên và đến muộn tận ba mươi phút.", "furigana": "朝六時[あさろくじ]に駅[えき]で会[あ]う約束[やくそく]でしたが、私[わたし]は寝坊[ねぼう]して、三十分[さんじゅっぷん]も遅[おく]れてしまいました。"},
+        {"translation": "Bạn tôi không giận mà bảo: “Không sao, núi có chạy mất đâu.”", "furigana": "友達[ともだち]は怒[おこ]らないで、「大丈夫[だいじょうぶ]、山[やま]は逃[に]げないよ」と言[い]いました。"},
+        {"translation": "Giữa đường trời đột nhiên lạnh, nên chúng tôi vừa uống trà nóng mang theo vừa nghỉ.", "furigana": "途中[とちゅう]で急[きゅう]に寒[さむ]くなったので、持[も]っていた熱[あつ]いお茶[ちゃ]を飲[の]みながら休[やす]みました。"},
+        {"translation": "Khi lên tới đỉnh, mây nhiều quá nên không nhìn thấy núi Phú Sĩ.", "furigana": "上[うえ]に着[つ]いたとき、雲[くも]が多[おお]くて、富士山[ふじさん]は見[み]えませんでした。"},
+        {"translation": "Nhưng cơm nắm mọi người cùng ăn là ngon nhất từ trước đến giờ.", "furigana": "でも、みんなで食[た]べたおにぎりは、今[いま]まででいちばんおいしかったです。"},
+        {"translation": "Trên đường về chúng tôi tắm suối nước nóng, hết cả mệt.", "furigana": "帰[かえ]りに温泉[おんせん]に入[はい]って、疲[つか]れがなくなりました。"},
+        {"translation": "Tháng sau tôi định leo lại ngọn núi đó lần nữa.", "furigana": "来月[らいげつ]、もう一度[いちど]同[おな]じ山[やま]に登[のぼ]るつもりです。"}
+      ],
+      "questions": [
+        {"id": "jn7-0", "prompt": "Vì sao người kể đến muộn?", "answer": "Ngủ quên", "distractors": ["Lỡ tàu", "Trời mưa", "Nhầm ga"], "explanation": "私は寝坊して、三十分も遅れてしまいました."},
+        {"id": "jn7-1", "prompt": "Trên đỉnh núi thế nào?", "answer": "Nhiều mây, không thấy núi Phú Sĩ", "distractors": ["Trời quang, nhìn rõ núi Phú Sĩ", "Có tuyết", "Rất đông người"], "explanation": "雲が多くて、富士山は見えませんでした."},
+        {"id": "jn7-2", "prompt": "Trên đường về họ làm gì?", "answer": "Tắm suối nước nóng", "distractors": ["Ăn cơm nắm", "Uống trà nóng ở quán ven đường", "Mua quà"], "explanation": "帰りに温泉に入って. Cơm nắm ăn trên đỉnh, trà uống lúc đi lên."}
+      ] },
+    {"id": "8", "name": "Quên đồ trên tàu", "summary": "Gọi đến phòng đồ thất lạc", "speakers": ["Nhân viên", "Khách"],
+      "lines": [
+        {"who": 0, "translation": "Vâng, trung tâm đồ bỏ quên ga Chuo xin nghe.", "furigana": "はい、中央駅[ちゅうおうえき]の忘[わす]れ物[もの]センターです。"},
+        {"who": 1, "translation": "Dạ, tôi để quên túi trên tàu.", "furigana": "あの、電車[でんしゃ]の中[なか]にかばんを忘[わす]れてしまったんですが。"},
+        {"who": 0, "translation": "Túi như thế nào ạ?", "furigana": "どんなかばんですか。"},
+        {"who": 1, "translation": "Túi nhỏ màu đen. Bên trong có ví và từ điển.", "furigana": "黒[くろ]くて小[ちい]さいかばんです。中[なか]に財布[さいふ]と辞書[じしょ]が入[はい]っています。"},
+        {"who": 0, "translation": "Anh đi chuyến tàu khoảng mấy giờ?", "furigana": "何時[なんじ]ごろの電車[でんしゃ]に乗[の]りましたか。"},
+        {"who": 1, "translation": "Khoảng tám giờ rưỡi. Tôi ở toa cuối cùng.", "furigana": "八時半[はちじはん]ごろです。いちばん後[うし]ろの車両[しゃりょう]でした。"},
+        {"who": 0, "translation": "Xin chờ một chút. À, có đây rồi. Có cả từ điển nữa.", "furigana": "少々[しょうしょう]お待[ま]ちください。ああ、ありました。辞書[じしょ]も入[はい]っていますね。"},
+        {"who": 1, "translation": "May quá! Hôm nay tôi đến lấy được không?", "furigana": "よかった！今日[きょう]取[と]りに行[い]ってもいいですか。"},
+        {"who": 0, "translation": "Được ạ. Nhưng trung tâm đóng cửa lúc sáu giờ. Anh nhớ mang theo giấy tờ có ghi tên.", "furigana": "はい。でも、センターは六時[ろくじ]に閉[し]まります。何[なに]か名前[なまえ]がわかるものを持[も]ってきてください。"},
+        {"who": 1, "translation": "Bảy giờ tôi mới xong việc, nên sáng mai tôi sẽ đến.", "furigana": "仕事[しごと]が七時[しちじ]に終[お]わるので、明日[あした]の朝[あさ]行[い]きます。"},
+        {"who": 0, "translation": "Vâng. Buổi sáng mở cửa từ chín giờ.", "furigana": "わかりました。朝[あさ]は九時[くじ]からです。"}
+      ],
+      "questions": [
+        {"id": "jn8-0", "prompt": "Trong túi có gì?", "answer": "Ví và từ điển", "distractors": ["Ví và điện thoại", "Chìa khóa và sách", "Từ điển và vé tàu"], "explanation": "中に財布と辞書が入っています."},
+        {"id": "jn8-1", "prompt": "Vì sao hôm nay khách không đến lấy được?", "answer": "Xong việc sau giờ đóng cửa", "distractors": ["Trung tâm nghỉ hôm nay", "Nhà ở quá xa", "Chưa có giấy tờ"], "explanation": "仕事が七時に終わる, còn trung tâm đóng cửa lúc sáu giờ."},
+        {"id": "jn8-2", "prompt": "Khách cần mang theo gì?", "answer": "Giấy tờ có tên", "distractors": ["Vé tàu", "Tiền phí", "Ảnh cái túi"], "explanation": "名前がわかるものを持ってきてください."}
+      ] },
+    {"id": "9", "name": "Dự báo thời tiết và bão", "summary": "Bản tin buổi sáng",
+      "lines": [
+        {"translation": "Chào buổi sáng. Tôi xin đưa tin thời tiết hôm nay.", "furigana": "おはようございます。今日[きょう]の天気[てんき]をお伝[つた]えします。"},
+        {"translation": "Cơn bão lớn số tám đang tiến gần Kyushu.", "furigana": "大型[おおがた]の台風八号[たいふうはちごう]が、九州[きゅうしゅう]に近[ちか]づいています。"},
+        {"translation": "Ở Kyushu, gió sẽ mạnh lên từ đầu giờ chiều, và tối có thể mưa rất to.", "furigana": "九州[きゅうしゅう]では昼過[ひるす]ぎから風[かぜ]が強[つよ]くなり、夜[よる]には激[はげ]しい雨[あめ]が降[ふ]るでしょう。"},
+        {"translation": "Tuyệt đối đừng đến gần sông và biển.", "furigana": "川[かわ]や海[うみ]の近[ちか]くには、絶対[ぜったい]に行[い]かないようにしてください。"},
+        {"translation": "Tàu Shinkansen dự kiến ngừng chạy ở một số đoạn từ sau ba giờ chiều.", "furigana": "新幹線[しんかんせん]は、午後三時以降[ごごさんじいこう]、一部[いちぶ]の区間[くかん]で運転[うんてん]を止[と]める予定[よてい]です。"},
+        {"translation": "Ai có kế hoạch đi lại nên sớm kiểm tra thông tin.", "furigana": "お出[で]かけの予定[よてい]がある方[かた]は、早[はや]めに情報[じょうほう]を確認[かくにん]したほうがいいでしょう。"},
+        {"translation": "Trong khi đó, Tokyo nắng cả ngày, nhiệt độ có thể lên tới ba mươi lăm độ.", "furigana": "一方[いっぽう]、東京[とうきょう]は一日中[いちにちじゅう]晴[は]れて、気温[きおん]は三十五度[さんじゅうごど]まで上[あ]がりそうです。"},
+        {"translation": "Những người làm việc ngoài trời hãy uống nước thường xuyên dù không khát.", "furigana": "外[そと]で働[はたら]く方[かた]は、のどが渇[かわ]いていなくても、こまめに水[みず]を飲[の]んでください。"},
+        {"translation": "Dự kiến tối mai bão sẽ ra biển Nhật Bản.", "furigana": "台風[たいふう]は明日[あす]の夜[よる]、日本海[にほんかい]に抜[ぬ]ける見込[みこ]みです。"}
+      ],
+      "questions": [
+        {"id": "jn9-0", "prompt": "Shinkansen dự kiến thế nào?", "answer": "Ngừng một số đoạn từ sau 3 giờ chiều", "distractors": ["Ngừng hoàn toàn cả ngày", "Chạy bình thường", "Chạy chậm hơn nhưng vẫn đủ chuyến cả ngày"], "explanation": "午後三時以降、一部の区間で運転を止める予定です."},
+        {"id": "jn9-1", "prompt": "Thời tiết ở Tokyo ra sao?", "answer": "Nắng và nóng 35 độ", "distractors": ["Mưa to gió lớn", "Nhiều mây, mát", "Lạnh"], "explanation": "東京は一日中晴れて、気温は三十五度まで上がりそうです."},
+        {"id": "jn9-2", "prompt": "Người làm việc ngoài trời được khuyên gì?", "answer": "Uống nước dù không khát", "distractors": ["Nghỉ làm", "Nghỉ làm vào buổi chiều", "Mang ô"], "explanation": "のどが渇いていなくても、こまめに水を飲んでください."}
+      ] },
+    {"id": "10", "name": "Robot phục vụ trong quán ăn", "summary": "Tin nhắn của chủ quán gửi nhân viên",
+      "lines": [
+        {"translation": "Chào mọi người, cảm ơn mọi người đã vất vả. Tôi là Mori, quản lý quán. Có thông báo quan trọng từ tháng sau.", "furigana": "皆[みな]さん、お疲[つか]れさまです。店長[てんちょう]の森[もり]です。来月[らいげつ]からの大事[だいじ]なお知[し]らせがあります。"},
+        {"translation": "Gần đây thiếu người nên tôi đã để mọi người làm quá sức. Tôi xin lỗi.", "furigana": "最近[さいきん]、人[ひと]が足[た]りなくて、皆[みな]さんに無理[むり]をさせてしまいました。申[もう]し訳[わけ]ありません。"},
+        {"translation": "Vì vậy tôi quyết định đưa vào hai con robot bưng món.", "furigana": "そこで、料理[りょうり]を運[はこ]ぶロボットを二台[にだい]入[い]れることにしました。"},
+        {"translation": "Có thể có người lo lắng, nhưng không phải mọi người sẽ mất việc.", "furigana": "心配[しんぱい]している人[ひと]もいるかもしれませんが、皆[みな]さんの仕事[しごと]がなくなるわけではありません。"},
+        {"translation": "Đĩa nặng cứ giao cho robot, còn tôi muốn mọi người chú trọng trò chuyện với khách.", "furigana": "重[おも]い皿[さら]はロボットに任[まか]せて、皆[みな]さんにはお客様[きゃくさま]との会話[かいわ]を大切[たいせつ]にしてほしいんです。"},
+        {"translation": "Cách dùng đơn giản, nhưng chiều ngày hai mươi lăm ta sẽ tập khoảng một tiếng.", "furigana": "使[つか]い方[かた]は簡単[かんたん]ですが、二十五日[にじゅうごにち]の午後[ごご]に一時間[いちじかん]ほど練習[れんしゅう]をします。"},
+        {"translation": "Ai không tham gia được thì báo cho tôi chậm nhất vào hôm trước.", "furigana": "参加[さんか]できない人[ひと]は、前[まえ]の日[ひ]までに私[わたし]に連絡[れんらく]してください。"},
+        {"translation": "Ngoài ra, robot vẫn chưa có tên. Ai có ý hay thì cho tôi biết nhé.", "furigana": "それから、ロボットの名前[なまえ]をまだ決[き]めていません。いいアイデアがあったら、ぜひ教[おし]えてください。"}
+      ],
+      "questions": [
+        {"id": "jn10-0", "prompt": "Vì sao quán đưa robot vào?", "answer": "Thiếu người làm", "distractors": ["Muốn thu hút khách", "Để giảm lương", "Nhân viên yêu cầu"], "explanation": "人が足りなくて、皆さんに無理をさせてしまいました."},
+        {"id": "jn10-1", "prompt": "Quản lý muốn nhân viên chú trọng việc gì?", "answer": "Trò chuyện với khách", "distractors": ["Bưng đĩa nặng cho nhanh hơn", "Sửa robot", "Nấu ăn"], "explanation": "お客様との会話を大切にしてほしいんです."},
+        {"id": "jn10-2", "prompt": "Ai không dự buổi tập thì phải làm gì?", "answer": "Báo chậm nhất ngày 24", "distractors": ["Báo đúng ngày 25", "Tự tập với robot vào hôm khác", "Không cần làm gì"], "explanation": "Buổi tập ngày 25, báo 前の日までに, tức là chậm nhất ngày 24."}
+      ] },
+    {"id": "11", "name": "Bàn về chuyện chuyển việc", "summary": "Hai người bạn ở quán cà phê", "speakers": ["Yuki", "Ken"],
+      "lines": [
+        {"who": 0, "translation": "Ken, trông cậu không được vui. Có chuyện gì à?", "furigana": "けん、なんだか元気[げんき]がないね。何[なに]かあった？"},
+        {"who": 1, "translation": "Thật ra có công ty khác rủ tớ sang làm.", "furigana": "実[じつ]は、別[べつ]の会社[かいしゃ]から、うちに来[こ]ないかって誘[さそ]われてるんだ。"},
+        {"who": 0, "translation": "Tuyệt quá còn gì! Sao lại phân vân?", "furigana": "すごいじゃない！どうして悩[なや]んでるの？"},
+        {"who": 1, "translation": "Lương cao hơn bây giờ nhiều, nhưng phải chuyển đến Osaka.", "furigana": "給料[きゅうりょう]は今[いま]よりずっといいんだけど、大阪[おおさか]に引[ひ]っ越[こ]さなきゃいけないんだ。"},
+        {"who": 0, "translation": "Ra vậy. Bạn gái cậu nói sao?", "furigana": "そうか。彼女[かのじょ]はなんて言[い]ってるの？"},
+        {"who": 1, "translation": "Tớ chưa nói. Tớ sợ cô ấy phản đối.", "furigana": "まだ話[はな]してない。反対[はんたい]されるのが怖[こわ]くて。"},
+        {"who": 0, "translation": "Chuyện đó nên nói sớm đi. Sau này mới biết, cô ấy sẽ còn buồn hơn.", "furigana": "それは早[はや]く話[はな]したほうがいいよ。あとで知[し]ったら、もっと悲[かな]しむと思[おも]う。"},
+        {"who": 1, "translation": "Đúng nhỉ. Nghe nói họ đợi câu trả lời đến cuối tháng này.", "furigana": "そうだよね。返事[へんじ]は今月[こんげつ]の終[お]わりまで待[ま]ってくれるらしい。"},
+        {"who": 0, "translation": "Với lại, thử đến Osaka một lần xem? Nhìn thấy nơi mình sẽ sống, có khi lòng cậu rõ ràng hơn.", "furigana": "それに、大阪[おおさか]に一度[いちど]行[い]ってみたら？住[す]む町[まち]を見[み]れば、気持[きも]ちがはっきりするかもしれないよ。"},
+        {"who": 1, "translation": "Ý hay đấy. Cuối tuần này tớ sẽ rủ cô ấy đi thử.", "furigana": "いい考[かんが]えだね。今度[こんど]の週末[しゅうまつ]、彼女[かのじょ]を誘[さそ]って行[い]ってみるよ。"}
+      ],
+      "questions": [
+        {"id": "jn11-0", "prompt": "Vì sao Ken phân vân?", "answer": "Phải chuyển đến Osaka", "distractors": ["Lương thấp hơn", "Không thích công việc mới", "Sếp không cho nghỉ"], "explanation": "大阪に引っ越さなきゃいけないんだ."},
+        {"id": "jn11-1", "prompt": "Yuki khuyên điều gì trước tiên?", "answer": "Sớm nói với bạn gái", "distractors": ["Từ chối ngay", "Xin tăng lương", "Hỏi ý kiến sếp hiện tại"], "explanation": "早く話したほうがいいよ."},
+        {"id": "jn11-2", "prompt": "Cuối tuần này Ken định làm gì?", "answer": "Cùng bạn gái đến Osaka xem", "distractors": ["Gọi điện trả lời công ty mới", "Chuyển nhà", "Đi phỏng vấn"], "explanation": "今度の週末、彼女を誘って行ってみるよ."}
+      ] },
+    {"id": "12", "name": "Vì sao trẻ cần thời gian rảnh", "summary": "Bài nói của chuyên gia giáo dục",
+      "lines": [
+        {"translation": "Người ta nói trẻ em thời nay bận hơn cả người lớn.", "furigana": "最近[さいきん]の子[こ]どもたちは、大人以上[おとないじょう]に忙[いそが]しいと言[い]われています。"},
+        {"translation": "Theo một khảo sát, khoảng bảy mươi phần trăm học sinh tiểu học học thêm từ hai môn năng khiếu trở lên mỗi tuần.", "furigana": "ある調査[ちょうさ]によると、小学生[しょうがくせい]の約七割[やくななわり]が、週[しゅう]に二[ふた]つ以上[いじょう]の習[なら]い事[ごと]をしているそうです。"},
+        {"translation": "Tất nhiên bản thân việc học năng khiếu không xấu.", "furigana": "もちろん、習[なら]い事[ごと]そのものが悪[わる]いわけではありません。"},
+        {"translation": "Vấn đề là hầu như không còn lại khoảng thời gian không có gì để làm.", "furigana": "問題[もんだい]は、何[なに]もすることがない時間[じかん]が、ほとんど残[のこ]っていないことです。"},
+        {"translation": "Đứa trẻ thấy chán lúc đầu sẽ kêu ca, nhưng rồi sẽ bắt đầu tự nghĩ ra trò chơi.", "furigana": "退屈[たいくつ]した子[こ]どもは、最初[さいしょ]は文句[もんく]を言[い]いますが、やがて自分[じぶん]で遊[あそ]びを作[つく]り始[はじ]めます。"},
+        {"translation": "Thật ra chính lúc đó khả năng lập kế hoạch và trí tưởng tượng đang lớn lên.", "furigana": "実[じつ]は、このとき、計画[けいかく]する力[ちから]や想像[そうぞう]する力[ちから]が育[そだ]っているのです。"},
+        {"translation": "Thế nhưng cha mẹ không chịu nổi lời kêu ca đó, liền cho con xem video hoặc thêm lịch mới.", "furigana": "ところが、親[おや]はその文句[もんく]に耐[た]えられず、つい動画[どうが]を見[み]せたり、新[あたら]しい予定[よてい]を入[い]れたりしてしまいます。"},
+        {"translation": "Điều tôi muốn khuyên là mỗi tuần chỉ cần để trống lịch nửa ngày.", "furigana": "私[わたし]がお勧[すす]めしたいのは、週[しゅう]に半日[はんにち]だけ、予定[よてい]を空白[くうはく]にしておくことです。"},
+        {"translation": "Và khi con nói “chán quá”, hãy thử mỉm cười đáp: “Thế thì hay quá.”", "furigana": "そして「つまらない」と言[い]われたら、「それはよかったね」と笑[わら]って答[こた]えてみてください。"}
+      ],
+      "questions": [
+        {"id": "jn12-0", "prompt": "Theo người nói, vấn đề là gì?", "answer": "Trẻ không còn thời gian trống", "distractors": ["Học năng khiếu là xấu", "Trẻ chơi quá nhiều", "Học phí các lớp quá cao"], "explanation": "何もすることがない時間が、ほとんど残っていないことです."},
+        {"id": "jn12-1", "prompt": "Khi trẻ thấy chán thì điều gì xảy ra?", "answer": "Trẻ dần tự nghĩ ra trò chơi", "distractors": ["Trẻ đòi xem video nhiều hơn", "Trẻ đi ngủ", "Trẻ cãi nhau"], "explanation": "やがて自分で遊びを作り始めます."},
+        {"id": "jn12-2", "prompt": "Người nói khuyên cha mẹ làm gì?", "answer": "Để trống lịch nửa ngày mỗi tuần", "distractors": ["Bỏ hết lớp học thêm", "Cho xem video có ích", "Chơi cùng con ít nhất một giờ mỗi tối"], "explanation": "週に半日だけ、予定を空白にしておくことです."}
+      ] },
+    {"id": "13", "name": "Phỏng vấn người cứu nhà tắm công cộng", "summary": "Chuyện làng nghề cũ", "speakers": ["Phóng viên", "Chủ nhà tắm"],
+      "lines": [
+        {"who": 0, "translation": "Nghe nói anh Ohno đã tiếp quản một nhà tắm công cộng sắp đóng cửa.", "furigana": "大野[おおの]さんは、閉店[へいてん]する予定[よてい]だった銭湯[せんとう]を引[ひ]き継[つ]がれたそうですね。"},
+        {"who": 1, "translation": "Vâng. Nghe tin nhà tắm tôi lui tới từ thời sinh viên sắp mất, tôi đứng ngồi không yên.", "furigana": "ええ。学生時代[がくせいじだい]から通[かよ]っていた銭湯[せんとう]がなくなると聞[き]いて、いても立[た]ってもいられなくなったんです。"},
+        {"who": 0, "translation": "Chủ cũ có đồng ý ngay không?", "furigana": "前[まえ]の持[も]ち主[ぬし]の方[かた]は、すぐに賛成[さんせい]してくれましたか。"},
+        {"who": 1, "translation": "Không, tôi bị từ chối ba lần. Bác ấy bảo “không muốn để người trẻ chịu khổ”.", "furigana": "いいえ、三回[さんかい]断[ことわ]られました。「若[わか]い人[ひと]に苦労[くろう]をさせたくない」とおっしゃって。"},
+        {"who": 0, "translation": "Vậy mà anh vẫn không bỏ cuộc.", "furigana": "それでも諦[あきら]めなかったんですね。"},
+        {"who": 1, "translation": "Sáng nào tôi cũng đến giúp dọn dẹp. Được nửa năm, bác ấy lặng lẽ đưa chìa khóa cho tôi.", "furigana": "毎朝[まいあさ]、掃除[そうじ]を手伝[てつだ]いに行[い]ったんです。半年[はんとし]たったころ、黙[だま]って鍵[かぎ]を渡[わた]してくれました。"},
+        {"who": 0, "translation": "Việc kinh doanh có thuận lợi không?", "furigana": "経営[けいえい]は順調[じゅんちょう]ですか。"},
+        {"who": 1, "translation": "Chỉ riêng tắm thì lỗ. Vì thế tôi sửa chỗ cạnh cửa vào thành nơi uống bia địa phương. Giờ nó chiếm bốn mươi phần trăm doanh thu.", "furigana": "お風呂[ふろ]だけでは赤字[あかじ]です。それで、入[い]り口[ぐち]の横[よこ]を改装[かいそう]して、地元[じもと]のビールが飲[の]める場所[ばしょ]を作[つく]りました。今[いま]では売[う]り上[あ]げの四割[よんわり]を占[し]めています。"},
+        {"who": 0, "translation": "Khách cũ phản ứng thế nào?", "furigana": "昔[むかし]からのお客[きゃく]さんの反応[はんのう]はいかがですか。"},
+        {"who": 1, "translation": "Cụ ông lúc đầu hay phàn nàn giờ là khách quen số một.", "furigana": "最初[さいしょ]は文句[もんく]を言[い]っていたおじいさんが、今[いま]はいちばんの常連[じょうれん]です。"}
+      ],
+      "questions": [
+        {"id": "jn13-0", "prompt": "Vì sao chủ cũ từ chối?", "answer": "Không muốn người trẻ vất vả", "distractors": ["Muốn giá cao hơn", "Đã hứa bán cho người khác", "Không tin anh Ohno"], "explanation": "若い人に苦労をさせたくない."},
+        {"id": "jn13-1", "prompt": "Anh Ohno thuyết phục chủ cũ bằng cách nào?", "answer": "Đến giúp dọn dẹp mỗi sáng", "distractors": ["Trả thêm tiền", "Nhờ báo chí", "Viết thư cho ông suốt một năm"], "explanation": "毎朝、掃除を手伝いに行ったんです."},
+        {"id": "jn13-2", "prompt": "Anh làm gì để khỏi lỗ?", "answer": "Mở chỗ uống bia địa phương", "distractors": ["Tăng giá tắm", "Bớt giờ mở cửa buổi sáng", "Bán nhà tắm"], "explanation": "地元のビールが飲める場所を作りました."}
+      ] },
+    {"id": "14", "name": "Khách hàng đổi yêu cầu", "summary": "Hai đồng nghiệp bàn cách xử lý", "speakers": ["Trưởng nhóm", "Nhân viên"],
+      "lines": [
+        {"who": 0, "translation": "Cậu Sato, vụ công ty Sakura thế nào rồi?", "furigana": "佐藤[さとう]さん、桜商事[さくらしょうじ]の件[けん]、どうなっていますか。"},
+        {"who": 1, "translation": "Chuyện là sáng nay họ gọi, bảo muốn làm lại thiết kế từ đầu.", "furigana": "それが、今朝電話[けさでんわ]があって、デザインを最初[さいしょ]からやり直[なお]してほしいと言[い]われたんです。"},
+        {"who": 0, "translation": "Hả, thứ tư tuần sau giao hàng rồi mà. Cậu hỏi lý do chưa?", "furigana": "えっ、納品[のうひん]は来週[らいしゅう]の水曜日[すいようひ]ですよね。理由[りゆう]は聞[き]きましたか。"},
+        {"who": 1, "translation": "Nghe nói giám đốc bên đó đột nhiên bảo muốn màu trầm hơn.", "furigana": "社長[しゃちょう]が急[きゅう]に、もっと落[お]ち着[つ]いた色[いろ]がいいとおっしゃったそうです。"},
+        {"who": 0, "translation": "Tức là vấn đề chỉ ở màu, còn hình và chữ không cần đổi?", "furigana": "つまり、問題[もんだい]は色[いろ]だけで、形[かたち]や文字[もじ]は変[か]えなくてもいいということですか。"},
+        {"who": 1, "translation": "A, tôi chưa xác nhận đến mức đó. Tôi xin lỗi.", "furigana": "あ、そこまでは確認[かくにん]していませんでした。申[もう]し訳[わけ]ありません。"},
+        {"who": 0, "translation": "Không phải xin lỗi, nhưng trước hết hãy làm rõ chỗ đó. Nếu chỉ là màu thì hai ngày là sửa được.", "furigana": "謝[あやま]ることはありませんが、まずそこをはっきりさせましょう。色[いろ]だけなら、二日[ふたか]もあれば直[なお]せます。"},
+        {"who": 1, "translation": "Nếu họ bảo là tất cả thì sao ạ?", "furigana": "もし全部[ぜんぶ]だと言[い]われたら、どうしますか。"},
+        {"who": 0, "translation": "Lúc đó đành để họ chọn: lùi hạn giao hoặc trả thêm phí.", "furigana": "そのときは、納期[のうき]を延[の]ばすか、追加料金[ついかりょうきん]をいただくか、選[えら]んでもらうしかありません。"},
+        {"who": 1, "translation": "Tôi hiểu rồi. Tôi sẽ chuẩn bị ba mẫu màu và chiều nay đến gặp trực tiếp.", "furigana": "わかりました。色[いろ]の見本[みほん]を三[みっ]つ用意[ようい]して、午後[ごご]に直接[ちょくせつ]伺[うかが]ってきます。"},
+        {"who": 0, "translation": "Thế là hay đấy. Tôi nghĩ nhanh hơn gọi điện.", "furigana": "それがいいですね。電話[でんわ]より話[はなし]が早[はや]いと思[おも]います。"}
+      ],
+      "questions": [
+        {"id": "jn14-0", "prompt": "Khách hàng muốn đổi vì lý do gì?", "answer": "Giám đốc muốn màu trầm hơn", "distractors": ["Phát hiện lỗi chữ", "Giá in cao hơn dự tính", "Giao hàng chậm"], "explanation": "社長が急に、もっと落ち着いた色がいいとおっしゃったそうです."},
+        {"id": "jn14-1", "prompt": "Trưởng nhóm bảo làm gì trước?", "answer": "Hỏi rõ có phải chỉ đổi màu không", "distractors": ["Làm lại toàn bộ thiết kế trong hôm nay", "Từ chối yêu cầu", "Tính thêm phí ngay"], "explanation": "まずそこをはっきりさせましょう."},
+        {"id": "jn14-2", "prompt": "Chiều nay nhân viên sẽ làm gì?", "answer": "Mang mẫu màu đến gặp khách", "distractors": ["Gọi điện cho khách", "Ở lại công ty sửa thiết kế", "Gửi hàng"], "explanation": "色の見本を三つ用意して、午後に直接伺ってきます."}
+      ] },
+    {"id": "15", "name": "Bài giảng về dịch vụ miễn phí", "summary": "Góc nhìn kinh tế học hành vi",
+      "lines": [
+        {"translation": "Đứng trước chữ “miễn phí”, con người mất bình tĩnh đến mức đáng ngạc nhiên.", "furigana": "人[ひと]は「無料[むりょう]」という言葉[ことば]を前[まえ]にすると、驚[おどろ]くほど冷静[れいせい]さを失[うしな]います。"},
+        {"translation": "Tôi xin giới thiệu một thí nghiệm nổi tiếng.", "furigana": "有名[ゆうめい]な実験[じっけん]を一[ひと]つご紹介[しょうかい]しましょう。"},
+        {"translation": "Khi bán sô cô la cao cấp giá mười lăm xu và sô cô la bình thường giá một xu, hơn bảy mươi phần trăm người chọn loại cao cấp.", "furigana": "高級[こうきゅう]なチョコレートを十五[じゅうご]セント、ごく普通[ふつう]のチョコレートを一[いち]セントで売[う]ったところ、七割以上[ななわりいじょう]の人[ひと]が高級[こうきゅう]なほうを選[えら]びました。"},
+        {"translation": "Thế nhưng vừa giảm cả hai loại một xu, tức loại thường thành miễn phí, kết quả liền đảo ngược.", "furigana": "ところが、両方[りょうほう]を一[いち]セントずつ値下[ねさ]げして、普通[ふつう]のほうを無料[むりょう]にした途端[とたん]、結果[けっか]は逆転[ぎゃくてん]したのです。"},
+        {"translation": "Dù chênh lệch giá không hề thay đổi.", "furigana": "価格[かかく]の差[さ]はまったく変[か]わっていないにもかかわらず、です。"},
+        {"translation": "Các nhà nghiên cứu giải thích là vì miễn phí đi kèm cảm giác yên tâm “không có khả năng bị lỗ”.", "furigana": "研究者[けんきゅうしゃ]たちは、無料[むりょう]には「損[そん]をする可能性[かのうせい]がない」という安心感[あんしんかん]が伴[ともな]うからだと説明[せつめい]しています。"},
+        {"translation": "Nhưng có thật là ta chẳng mất gì không?", "furigana": "しかし、本当[ほんとう]に何[なに]も失[うしな]っていないのでしょうか。"},
+        {"translation": "Ta mua cả thứ không cần để được miễn phí vận chuyển, và tiêu hàng giờ cho ứng dụng miễn phí.", "furigana": "送料[そうりょう]を無料[むりょう]にするために要[い]らない物[もの]まで買[か]い、無料[むりょう]のアプリに何時間[なんじかん]も費[つい]やす。"},
+        {"translation": "Chẳng qua ta đang trả bằng đồng tiền khác là thời gian và thông tin cá nhân, thay cho tiền.", "furigana": "私[わたし]たちは、お金[かね]の代[か]わりに、時間[じかん]や個人情報[こじんじょうほう]という別[べつ]の通貨[つうか]で支払[しはら]っているにすぎません。"},
+        {"translation": "Khi nghe chữ miễn phí, có lẽ ta nên hỏi không phải về giá mà là mình đang đưa ra thứ gì.", "furigana": "無料[むりょう]と聞[き]いたら、値段[ねだん]ではなく、自分[じぶん]が何[なに]を差[さ]し出[だ]しているのかを問[と]うべきでしょう。"}
+      ],
+      "questions": [
+        {"id": "jn15-0", "prompt": "Trong thí nghiệm, khi loại thường thành miễn phí thì sao?", "answer": "Đa số chuyển sang loại thường", "distractors": ["Đa số vẫn chọn loại cao cấp", "Không ai mua nữa", "Người ta lấy cả hai"], "explanation": "普通のほうを無料にした途端、結果は逆転したのです."},
+        {"id": "jn15-1", "prompt": "Các nhà nghiên cứu giải thích thế nào?", "answer": "Miễn phí cho cảm giác không thể bị lỗ", "distractors": ["Loại thường ngon hơn", "Người ta thường không để ý giá khi chọn đồ ngọt", "Loại cao cấp quá ngọt"], "explanation": "損をする可能性がないという安心感が伴うから."},
+        {"id": "jn15-2", "prompt": "Người giảng khuyên nên tự hỏi điều gì?", "answer": "Mình đang đưa ra thứ gì", "distractors": ["Giá gốc là bao nhiêu", "Ai là người bán", "Khi nào hết miễn phí"], "explanation": "自分が何を差し出しているのかを問うべきでしょう."}
+      ] },
+    {"id": "16", "name": "Tranh luận về trường học vùng quê", "summary": "Gộp trường hay giữ trường", "speakers": ["Cán bộ thành phố", "Đại diện cư dân"],
+      "lines": [
+        {"who": 0, "translation": "Học sinh đã giảm còn mười hai em, chúng tôi cho rằng việc sáp nhập với trường tiểu học thị trấn bên là không tránh khỏi.", "furigana": "児童[じどう]が十二人[じゅうににん]まで減[へ]った以上[いじょう]、隣町[となりまち]の小学校[しょうがっこう]との統合[とうごう]は避[さ]けられないと考[かんが]えております。"},
+        {"who": 1, "translation": "Về con số thì có lẽ vậy. Nhưng trường mất đi thì các gia đình trẻ càng không tìm đến nữa.", "furigana": "数字[すうじ]の上[うえ]ではそうでしょう。しかし、学校[がっこう]がなくなれば、若[わか]い家族[かぞく]はますます寄[よ]りつかなくなります。"},
+        {"who": 0, "translation": "Tôi hiểu tâm trạng của bà, nhưng cũng có phụ huynh nói rằng lớp ghép nhiều khối làm hạn chế quan hệ bạn bè và phạm vi giáo dục.", "furigana": "お気持[きも]ちは理解[りかい]できますが、複式学級[ふくしきがっきゅう]では、友人関係[ゆうじんかんけい]や教育[きょういく]の幅[はば]が限[かぎ]られるという声[こえ]も保護者[ほごしゃ]から上[あ]がっています。"},
+        {"who": 1, "translation": "Điều đó tôi không phủ nhận. Chỉ mong các ông cân nhắc với cùng sức nặng rằng năm mươi phút xe buýt một chiều cũng là gánh nặng cho trẻ.", "furigana": "それは否定[ひてい]しません。ただ、片道五十分[かたみちごじゅっぷん]のバス通学[つうがく]が子[こ]どもの負担[ふたん]になることも、同[おな]じ重[おも]さで考[かんが]えていただきたいのです。"},
+        {"who": 0, "translation": "Vậy bà có phương án thay thế không?", "furigana": "では、代案[だいあん]をお持[も]ちでしょうか。"},
+        {"who": 1, "translation": "Mỗi tuần hai ngày học chung ở trường thị trấn bên, ba ngày còn lại học ở đây. Phòng trống cho mượn làm nơi sinh hoạt của người cao tuổi. Như vậy cũng giảm được chi phí duy trì.", "furigana": "週[しゅう]に二日[ふたか]は隣町[となりまち]の学校[がっこう]で合同授業[ごうどうじゅぎょう]を行[おこな]い、残[のこ]りの三日[みっか]はここで学[まな]ぶ。校舎[こうしゃ]の空[あ]き教室[きょうしつ]は、高齢者[こうれいしゃ]の集[つど]いの場[ば]として貸[か]し出[だ]す。そうすれば維持費[いじひ]も抑[おさ]えられます。"},
+        {"who": 0, "translation": "Lớp học chung đáng xem xét đấy. Tuy nhiên còn bài toán xử lý thời gian đi lại của giáo viên thế nào.", "furigana": "合同授業[ごうどうじゅぎょう]は検討[けんとう]に値[あたい]しますね。ただし、教員[きょういん]の移動時間[いどうじかん]をどう扱[あつか]うかという課題[かだい]が残[のこ]ります。"},
+        {"who": 1, "translation": "Hãy thử một năm, nếu không ổn thì lúc đó chúng tôi cũng chấp nhận sáp nhập.", "furigana": "一年間[いちねんかん]試[ため]してみて、うまくいかなければ、そのときは私[わたし]たちも統合[とうごう]を受[う]け入[い]れます。"},
+        {"who": 0, "translation": "Bà đã nói đến mức đó thì tôi sẽ đưa thành đề mục chính thức trong cuộc họp tới.", "furigana": "そこまでおっしゃるなら、次[つぎ]の会議[かいぎ]に正式[せいしき]な議題[ぎだい]として提出[ていしゅつ]しましょう。"}
+      ],
+      "questions": [
+        {"id": "jn16-0", "prompt": "Cư dân lo điều gì nếu trường mất đi?", "answer": "Gia đình trẻ không đến nữa", "distractors": ["Giáo viên trong làng mất việc", "Tòa nhà bị phá", "Thuế tăng"], "explanation": "若い家族はますます寄りつかなくなります."},
+        {"id": "jn16-1", "prompt": "Phương án thay thế gồm điều gì?", "answer": "Hai ngày mỗi tuần học chung ở trường bên", "distractors": ["Học qua mạng", "Thuê thêm giáo viên", "Chuyển hết trẻ lớn vào ký túc xá của tỉnh"], "explanation": "週に二日は隣町の学校で合同授業を行い."},
+        {"id": "jn16-2", "prompt": "Cán bộ thành phố kết luận thế nào?", "answer": "Đưa phương án ra cuộc họp tới", "distractors": ["Bác bỏ phương án", "Sáp nhập ngay", "Đợi thêm một năm mới bàn"], "explanation": "次の会議に正式な議題として提出しましょう."}
+      ] },
+    {"id": "17", "name": "Người viết thư thuê", "summary": "Phóng sự phát thanh",
+      "lines": [
+        {"translation": "Trên tầng hai tòa nhà cũ trước ga có một cửa tiệm nhỏ chẳng treo biển.", "furigana": "駅前[えきまえ]の古[ふる]いビルの二階[にかい]に、看板[かんばん]も出[だ]していない小[ちい]さな店[みせ]がある。"},
+        {"translation": "Công việc của chủ tiệm, ông Ogawa, là viết thư thuê.", "furigana": "店主[てんしゅ]の小川[おがわ]さんの仕事[しごと]は、手紙[てがみ]の代筆[だいひつ]だ。"},
+        {"translation": "Hỏi rằng thời việc gì cũng xong bằng email thì có khách không, ông bảo ngược lại còn tăng.", "furigana": "メールで何[なん]でも済[す]む時代[じだい]に客[きゃく]が来[く]るのかと尋[たず]ねると、むしろ増[ふ]えているという。"},
+        {"translation": "Phần lớn yêu cầu là thư xin lỗi và thư gửi người lâu không gặp.", "furigana": "依頼[いらい]の多[おお]くは、謝罪[しゃざい]と、長[なが]く会[あ]っていない相手[あいて]への便[たよ]りである。"},
+        {"translation": "Ông Ogawa không viết ngay. Trước hết ông nghe khoảng một tiếng xem người nhận là người thế nào.", "furigana": "小川[おがわ]さんは、すぐには書[か]き始[はじ]めない。まず一時間[いちじかん]ほど、相手[あいて]がどんな人[ひと]だったかを聞[き]く。"},
+        {"translation": "Rồi trong lúc kể, không ít khi chính người khách nhận ra lòng thật của mình.", "furigana": "すると、話[はな]しているうちに、客[きゃく]のほうが自分[じぶん]の本当[ほんとう]の気持[きも]ちに気[き]づくことが少[すく]なくない。"},
+        {"translation": "“Cứ ba người lại có một người bảo thôi để tôi tự viết rồi ra về”, ông Ogawa cười.", "furigana": "「三人[さんにん]に一人[ひとり]は、やっぱり自分[じぶん]で書[か]きますと言[い]って帰[かえ]るんですよ」と小川[おがわ]さんは笑[わら]う。"},
+        {"translation": "Về buôn bán thì lỗ, nhưng những lúc ấy ông luôn tặng không một tờ giấy viết thư.", "furigana": "商売[しょうばい]としては損[そん]だが、そのときは便箋[びんせん]を一枚[いちまい]、ただで持[も]たせることにしている。"},
+        {"translation": "Hôm trước, một lá thư cảm ơn viết trên chính tờ giấy ấy được gửi đến tiệm.", "furigana": "先日[せんじつ]、その便箋[びんせん]で書[か]いたという礼状[れいじょう]が、店[みせ]に届[とど]いた。"},
+        {"translation": "Chữ nghĩa xiêu vẹo, nhưng ông Ogawa cất nó trong ngăn kéo, quý hơn mọi áng văn hay.", "furigana": "字[じ]は不[ふ]ぞろいだったが、小川[おがわ]さんはそれを、どんな名文[めいぶん]よりも大切[たいせつ]に引[ひ]き出[だ]しにしまっている。"}
+      ],
+      "questions": [
+        {"id": "jn17-0", "prompt": "Trước khi viết, ông Ogawa làm gì?", "answer": "Nghe kể về người nhận", "distractors": ["Xem chữ của khách", "Nhận tiền trước", "Chọn mẫu thư có sẵn"], "explanation": "相手がどんな人だったかを聞く."},
+        {"id": "jn17-1", "prompt": "Một phần ba số khách làm gì?", "answer": "Quyết định tự viết", "distractors": ["Đòi viết lại", "Không quay lại trả tiền", "Trở thành khách quen"], "explanation": "三人に一人は、やっぱり自分で書きますと言って帰る."},
+        {"id": "jn17-2", "prompt": "Vì sao ông giữ lá thư cảm ơn?", "answer": "Nó do chính người khách tự tay viết", "distractors": ["Chữ rất đẹp", "Nó là của một người rất nổi tiếng", "Để quảng cáo cho tiệm"], "explanation": "Thư viết trên tờ giấy ông tặng, 字は不ぞろいだったが……大切に引き出しにしまっている."}
+      ] },
+    {"id": "18", "name": "Về tiếng của mưa", "summary": "Tùy bút đọc trên đài",
+      "lines": [
+        {"translation": "Người ta nói tiếng Nhật có hơn bốn trăm từ chỉ mưa.", "furigana": "日本語[にほんご]には、雨[あめ]を表[あらわ]す言葉[ことば]が四百[よんひゃく]を超[こ]えてあるという。"},
+        {"translation": "Mưa xuân, mưa rào cuối thu, đám cưới cáo. Xếp cạnh nhau thì chẳng khác nào sổ hộ tịch của mưa.", "furigana": "春雨[はるさめ]、時雨[しぐれ]、狐[きつね]の嫁入[よめい]り。並[なら]べてみれば、さながら雨[あめ]の戸籍簿[こせきぼ]である。"},
+        {"translation": "Có điều, hầu hết những từ ấy chúng ta không còn nói nữa.", "furigana": "もっとも、そのほとんどを、私[わたし]たちはもう口[くち]にしない。"},
+        {"translation": "Dự báo thời tiết báo xác suất mưa, và ta chỉ quyết định có mang ô hay không.", "furigana": "天気予報[てんきよほう]は降水確率[こうすいかくりつ]を告[つ]げ、私[わたし]たちは傘[かさ]を持[も]つか否[いな]かだけを決[き]める。"},
+        {"translation": "Chẳng biết tự bao giờ, mưa đã tụt từ thứ để thưởng thức xuống thành thứ để tránh.", "furigana": "雨[あめ]はいつしか、味[あじ]わうものから、避[さ]けるものへと成[な]り下[さ]がってしまった。"},
+        {"translation": "Vì mất từ ngữ nên ta không còn thấy, hay vì không còn nhìn nên từ ngữ thành thừa? Có lẽ là cả hai.", "furigana": "言葉[ことば]が失[うしな]われたから見[み]えなくなったのか、見[み]なくなったから言葉[ことば]が要[い]らなくなったのか。おそらく、そのどちらでもあるのだろう。"},
+        {"translation": "Bà tôi là người ngồi ở hiên, nhắm mắt mà đoán trúng sự đổi thay của nhịp mưa.", "furigana": "祖母[そぼ]は、縁側[えんがわ]で目[め]を閉[と]じたまま、雨脚[あまあし]の変化[へんか]を言[い]い当[あ]てる人[ひと]だった。"},
+        {"translation": "“Đấy, sang cây thông rồi.” Từ rìa vườn sang cành thông, bà phân biệt được tiếng mưa đang di chuyển.", "furigana": "「ほら、松[まつ]に移[うつ]ったよ」。庭[にわ]の端[はし]から松[まつ]の枝[えだ]へ、音[おと]が渡[わた]っていくのを、祖母[そぼ]は聞[き]き分[わ]けていたのである。"},
+        {"translation": "Đôi tai ấy tôi không thừa hưởng. Ngay cả việc mình không thừa hưởng, mãi gần đây tôi cũng không nhận ra.", "furigana": "その耳[みみ]を、私[わたし]は受[う]け継[つ]がなかった。受[う]け継[つ]がなかったことにさえ、つい先[さき]ごろまで気[き]づかずにいた。"},
+        {"translation": "Ít ra ngày mưa tới, trước khi gập ô, tôi định dừng lại thử chỉ một nhịp thở.", "furigana": "せめて次[つぎ]の雨[あめ]の日[ひ]には、傘[かさ]を閉[と]じる前[まえ]に、ひと呼吸[こきゅう]だけ立[た]ち止[ど]まってみようと思[おも]う。"}
+      ],
+      "questions": [
+        {"id": "jn18-0", "prompt": "Theo người viết, ngày nay ta coi mưa là gì?", "answer": "Thứ để tránh", "distractors": ["Thứ để thưởng thức", "Điềm lành", "Đề tài văn chương"], "explanation": "味わうものから、避けるものへと成り下がってしまった."},
+        {"id": "jn18-1", "prompt": "Người bà có khả năng gì?", "answer": "Nghe tiếng mưa mà biết mưa đang chuyển chỗ", "distractors": ["Nhìn mây đoán mưa", "Thuộc bốn trăm từ về mưa", "Nhìn mây buổi sáng mà đoán đúng giờ mưa"], "explanation": "庭の端から松の枝へ、音が渡っていくのを、祖母は聞き分けていた."},
+        {"id": "jn18-2", "prompt": "Người viết định làm gì vào ngày mưa tới?", "answer": "Dừng lại một chút để lắng nghe", "distractors": ["Không mang ô", "Về thăm bà", "Học lại các từ cổ chỉ mưa"], "explanation": "傘を閉じる前に、ひと呼吸だけ立ち止まってみよう."}
+      ] },
+    {"id": "19", "name": "Phỏng vấn nghệ nhân rối", "summary": "Sáu mươi năm trong bóng tối", "speakers": ["Nhà báo", "Nghệ nhân"],
+      "lines": [
+        {"who": 0, "translation": "Thưa nghệ nhân, tôi được biết ông đã làm người điều khiển chân mười năm, tay trái mười lăm năm.", "furigana": "師匠[ししょう]は、足遣[あしづか]いを十年[じゅうねん]、左遣[ひだりづか]いを十五年[じゅうごねん]お務[つと]めになったと伺[うかが]っております。"},
+        {"who": 1, "translation": "Đúng vậy. Với khán giả thì tôi là người đáng lẽ không có mặt. Trùm khăn đen, chỉ hóa thân thành đôi chân con rối.", "furigana": "さようです。お客様[きゃくさま]から見[み]れば、いないはずの人間[にんげん]ですな。黒[くろ]い頭巾[ずきん]をかぶって、ただ人形[にんぎょう]の足[あし]になりきる。"},
+        {"who": 0, "translation": "Với vai trò không lộ tên lẫn mặt, có khi nào ông thấy sốt ruột không?", "furigana": "名前[なまえ]も顔[かお]も出[で]ないお役目[やくめ]に、焦[あせ]りをお感[かん]じになることはございませんでしたか。"},
+        {"who": 1, "translation": "Hồi trẻ thì tất nhiên là tức chứ. Nhưng một đêm, hơi thở của thầy tôi, người điều khiển chính, bỗng truyền vào chân tôi. Ba người cùng thở một nhịp. Biết được điều đó rồi thì tên tuổi mình chẳng còn quan trọng.", "furigana": "若[わか]い時分[じぶん]は、そりゃあ悔[くや]しゅうございましたよ。ところがある晩[ばん]、主遣[おもづか]いの師匠[ししょう]の息[いき]が、ふっと私[わたし]の足[あし]に入[はい]ってきた。三人[さんにん]で一[ひと]つの呼吸[こきゅう]をしておったんです。あれを知[し]ってしまうと、自分[じぶん]の名前[なまえ]など、どうでもよくなる。"},
+        {"who": 0, "translation": "Ông truyền điều đó cho học trò thế nào?", "furigana": "お弟子[でし]さんには、それをどのようにお伝[つた]えになるのですか。"},
+        {"who": 1, "translation": "Không truyền được. Chỉ dạy được khuôn mẫu thôi. Lặp khuôn mẫu cả nghìn lần, chán, phát ghét, mà vẫn không bỏ, chỉ người đó mới tự mình nhận ra.", "furigana": "伝[つた]えられません。教[おし]えられるのは型[かた]だけです。型[かた]を千回[せんかい]なぞって、飽[あ]きて、嫌[いや]になって、それでもやめなんだ者[もの]だけが、勝手[かって]に気[き]づくのでしょう。"},
+        {"who": 0, "translation": "Người ta hay nói linh hồn trú ngụ trong con rối.", "furigana": "人形[にんぎょう]に魂[たましい]が宿[やど]る、とよく申[もう]しますが。"},
+        {"who": 1, "translation": "Không đâu, nó là gỗ mà. Khán giả cho mượn đấy. Diễn xong thì phải trả lại.", "furigana": "宿[やど]りませんよ、木[き]ですから。お客様[きゃくさま]が貸[か]してくださるんです。芝居[しばい]がはねたら、お返[かえ]しせねばなりません。"}
+      ],
+      "questions": [
+        {"id": "jn19-0", "prompt": "Điều gì làm ông không còn bận tâm tới tên tuổi?", "answer": "Trải nghiệm ba người cùng một nhịp thở", "distractors": ["Được lên làm người điều khiển chính", "Lời khen của khán giả", "Tuổi già"], "explanation": "三人で一つの呼吸をしておったんです。あれを知ってしまうと、自分の名前など、どうでもよくなる."},
+        {"id": "jn19-1", "prompt": "Theo ông, có thể dạy cho học trò điều gì?", "answer": "Chỉ khuôn mẫu động tác", "distractors": ["Cách thở cùng nhau", "Linh hồn con rối", "Lòng kiên nhẫn"], "explanation": "教えられるのは型だけです."},
+        {"id": "jn19-2", "prompt": "Theo ông, linh hồn con rối từ đâu ra?", "answer": "Khán giả cho mượn", "distractors": ["Người thợ đẽo gỗ", "Người điều khiển chính", "Có sẵn trong gỗ"], "explanation": "お客様が貸してくださるんです."}
+      ] },
+    {"id": "20", "name": "Lời bạt của một cuộc đời dịch thuật", "summary": "Diễn từ nhận giải",
+      "lines": [
+        {"translation": "Được đứng ở nơi vinh dự thế này, tôi có phần bối rối.", "furigana": "このような晴[は]れがましい席[せき]に立[た]たせていただき、いささか途方[とほう]に暮[く]れております。"},
+        {"translation": "Bởi lẽ người dịch vốn là nghề phải ngờ vực chính khi được khen.", "furigana": "と申[もう]しますのも、翻訳者[ほんやくしゃ]とは本来[ほんらい]、褒[ほ]められたときにこそ疑[うたが]ってかかるべき職業[しょくぎょう]だからでございます。"},
+        {"translation": "“Cứ như được viết bằng tiếng Nhật ngay từ đầu.” Lời khen ấy, đã lâu tôi cài trên ngực như huân chương.", "furigana": "「まるで初[はじ]めから日本語[にほんご]で書[か]かれたようだ」。この賛辞[さんじ]を、私[わたくし]は長[なが]らく勲章[くんしょう]のように胸[むね]に飾[かざ]ってまいりました。"},
+        {"translation": "Thế nhưng khi ngoài năm mươi, tôi nhận được một bức thư ôn hòa của một tác giả nguyên tác.", "furigana": "ところが五十[ごじゅう]を過[す]ぎたころ、原作者[げんさくしゃ]の一人[ひとり]から、穏[おだ]やかな手紙[てがみ]が届[とど]きました。"},
+        {"translation": "“Văn của tôi, với cả độc giả nước tôi, cũng là con đường xấu dễ vấp. Vì sao ông lại trải nhựa nó mất rồi?”", "furigana": "「私[わたし]の文章[ぶんしょう]は、故国[ここく]の読者[どくしゃ]にとっても、つまずきやすい悪路[あくろ]なのです。あなたはなぜ、舗装[ほそう]してしまわれたのですか」と。"},
+        {"translation": "Tôi không có lời nào đáp lại.", "furigana": "返[かえ]す言葉[ことば]もございませんでした。"},
+        {"translation": "Nhân danh sự dễ đọc, tôi đã khâu kín vết thương của người khác mà không xin phép.", "furigana": "私[わたくし]は読[よ]みやすさの名[な]のもとに、他人[たにん]の傷[きず]を、断[ことわ]りもなく縫[ぬ]い合[あ]わせていたのでございます。"},
+        {"translation": "Từ đó, hôm nào dịch trôi chảy, tôi lại càng quay về bàn đọc lại.", "furigana": "以来[いらい]、滑[なめ]らかに訳[やく]せた日[ひ]ほど、机[つくえ]に戻[もど]って読[よ]み返[かえ]すことにしております。"},
+        {"translation": "Giải thưởng hôm nay, tôi xin nhận như lời hồi đáp muộn ba mươi năm cho bức thư ấy.", "furigana": "本日[ほんじつ]の賞[しょう]は、あの手紙[てがみ]への、三十年[さんじゅうねん]遅[おく]れの返事[へんじ]として頂戴[ちょうだい]いたします。"}
+      ],
+      "questions": [
+        {"id": "jn20-0", "prompt": "Lời khen nào từng khiến ông tự hào?", "answer": "Bản dịch như viết bằng tiếng Nhật từ đầu", "distractors": ["Bản dịch trung thành đến từng dấu phẩy", "Bản dịch hay hơn nguyên tác", "Bản dịch nhanh nhất"], "explanation": "まるで初めから日本語で書かれたようだ."},
+        {"id": "jn20-1", "prompt": "Tác giả nguyên tác trách điều gì?", "answer": "Đã làm mượt chỗ vốn gồ ghề", "distractors": ["Dịch sai tên nhân vật", "Cắt bớt chương cuối", "Không xin phép xuất bản"], "explanation": "つまずきやすい悪路なのです。あなたはなぜ、舗装してしまわれたのですか."},
+        {"id": "jn20-2", "prompt": "Từ đó ông thay đổi thế nào?", "answer": "Hôm dịch trôi chảy thì càng đọc lại kỹ", "distractors": ["Bỏ nghề dịch", "Chỉ dịch thơ", "Viết thư hỏi tác giả về từng câu khó"], "explanation": "滑らかに訳せた日ほど、机に戻って読み返すことにしております."}
+      ] }
+  ]
+}

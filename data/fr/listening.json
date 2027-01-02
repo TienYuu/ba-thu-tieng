@@ -1,0 +1,348 @@
+{
+  "listenings": [
+    {"id": "0", "name": "Gia đình của Léa", "summary": "Một người tự giới thiệu",
+      "lines": [
+        {"text": "Bonjour ! Je m’appelle Léa. Je suis étudiante.", "translation": "Xin chào! Mình tên là Léa. Mình là sinh viên."},
+        {"text": "Voici ma famille : mon père, ma mère et mon frère.", "translation": "Đây là gia đình mình: bố, mẹ và em trai."},
+        {"text": "Mon père est médecin. Ma mère est professeure.", "translation": "Bố mình là bác sĩ. Mẹ mình là giáo viên."},
+        {"text": "Mon frère s’appelle Hugo. Il a huit ans.", "translation": "Em trai mình tên là Hugo. Em tám tuổi."},
+        {"text": "Nous avons aussi un chat. Il est petit et noir. Au revoir !", "translation": "Nhà mình còn có một con mèo. Nó nhỏ và màu đen. Tạm biệt!"}
+      ],
+      "questions": [
+        {"id": "fn0-0", "prompt": "Bố của Léa làm nghề gì?", "answer": "Bác sĩ", "distractors": ["Giáo viên", "Sinh viên", "Kỹ sư"], "explanation": "Mon père est médecin. Mẹ là giáo viên."},
+        {"id": "fn0-1", "prompt": "Hugo mấy tuổi?", "answer": "Tám tuổi", "distractors": ["Sáu tuổi", "Mười tuổi", "Mười tám tuổi"], "explanation": "Il a huit ans."},
+        {"id": "fn0-2", "prompt": "Con mèo trông thế nào?", "answer": "Nhỏ và đen", "distractors": ["To và trắng", "Nhỏ và trắng", "To và đen"], "explanation": "Il est petit et noir."}
+      ] },
+    {"id": "1", "name": "Gặp nhau ở trường", "summary": "Hai người làm quen", "speakers": ["Claire", "Nam"],
+      "lines": [
+        {"who": 0, "text": "Bonjour ! Je suis Claire. Et vous ?", "translation": "Xin chào! Tôi là Claire. Còn anh?"},
+        {"who": 1, "text": "Bonjour, Claire. Je m’appelle Nam.", "translation": "Chào Claire. Tôi tên là Nam."},
+        {"who": 0, "text": "Enchantée ! Vous êtes chinois ?", "translation": "Rất hân hạnh! Anh là người Trung Quốc à?"},
+        {"who": 1, "text": "Non, je suis vietnamien. Vous êtes française ?", "translation": "Không, tôi là người Việt Nam. Chị là người Pháp à?"},
+        {"who": 0, "text": "Non, je suis belge. Vous habitez ici ?", "translation": "Không, tôi là người Bỉ. Anh sống ở đây à?"},
+        {"who": 1, "text": "Oui, j’habite à Paris avec ma sœur.", "translation": "Vâng, tôi sống ở Paris với chị gái."},
+        {"who": 0, "text": "Très bien. À demain, Nam !", "translation": "Hay quá. Hẹn mai gặp, Nam!"},
+        {"who": 1, "text": "À demain !", "translation": "Hẹn mai gặp!"}
+      ],
+      "questions": [
+        {"id": "fn1-0", "prompt": "Claire là người nước nào?", "answer": "Bỉ", "distractors": ["Pháp", "Thụy Sĩ", "Canada"], "explanation": "Non, je suis belge."},
+        {"id": "fn1-1", "prompt": "Nam sống ở đâu?", "answer": "Paris", "distractors": ["Lyon", "Hà Nội", "Bruxelles"], "explanation": "J’habite à Paris."},
+        {"id": "fn1-2", "prompt": "Nam sống với ai?", "answer": "Chị gái", "distractors": ["Bố mẹ", "Một mình", "Bạn bè"], "explanation": "Avec ma sœur: với chị gái."}
+      ] },
+    {"id": "2", "name": "Cái này của ai?", "summary": "Hỏi về đồ vật trong lớp", "speakers": ["Paul", "Emma"],
+      "lines": [
+        {"who": 0, "text": "Emma, c’est ton livre ?", "translation": "Emma, đây là sách của bạn à?"},
+        {"who": 1, "text": "Non, ce n’est pas mon livre. C’est le livre de Marie.", "translation": "Không, không phải sách của mình. Đó là sách của Marie."},
+        {"who": 0, "text": "Et le sac rouge ?", "translation": "Thế cái túi đỏ?"},
+        {"who": 1, "text": "Le sac rouge, c’est mon sac.", "translation": "Cái túi đỏ là túi của mình."},
+        {"who": 0, "text": "Où est Marie ?", "translation": "Marie đâu?"},
+        {"who": 1, "text": "Elle est au café, avec Thomas.", "translation": "Bạn ấy ở quán cà phê với Thomas."},
+        {"who": 0, "text": "Merci, Emma !", "translation": "Cảm ơn Emma!"},
+        {"who": 1, "text": "De rien !", "translation": "Không có gì!"}
+      ],
+      "questions": [
+        {"id": "fn2-0", "prompt": "Quyển sách là của ai?", "answer": "Marie", "distractors": ["Emma", "Paul", "Thomas"], "explanation": "C’est le livre de Marie."},
+        {"id": "fn2-1", "prompt": "Cái gì là của Emma?", "answer": "Cái túi đỏ", "distractors": ["Quyển sách", "Cái bút", "Cái cốc"], "explanation": "Le sac rouge, c’est mon sac."},
+        {"id": "fn2-2", "prompt": "Marie đang ở đâu?", "answer": "Ở quán cà phê", "distractors": ["Ở nhà", "Trong lớp", "Ở thư viện"], "explanation": "Elle est au café, avec Thomas."}
+      ] },
+    {"id": "3", "name": "Tin nhắn của mẹ", "summary": "Tin nhắn thoại trong gia đình",
+      "lines": [
+        {"text": "Allô, Lucas ? C’est maman. Je suis encore au travail.", "translation": "Alô, Lucas à? Mẹ đây. Mẹ vẫn đang ở chỗ làm."},
+        {"text": "Ce soir, je rentre à huit heures, et papa rentre à sept heures.", "translation": "Tối nay tám giờ mẹ về, còn bố bảy giờ về."},
+        {"text": "Il n’y a plus de pain à la maison. Est-ce que tu peux aller à la boulangerie ?", "translation": "Nhà hết bánh mì rồi. Con ra tiệm bánh được không?"},
+        {"text": "Achète deux baguettes et une tarte aux pommes, s’il te plaît.", "translation": "Con mua hai ổ bánh mì dài và một cái bánh táo nhé."},
+        {"text": "L’argent est sur la table de la cuisine.", "translation": "Tiền ở trên bàn bếp."},
+        {"text": "Prends ton manteau, il fait froid aujourd’hui. Bisous !", "translation": "Nhớ mặc áo khoác, hôm nay trời lạnh. Hôn con!"}
+      ],
+      "questions": [
+        {"id": "fn3-0", "prompt": "Mẹ về nhà lúc mấy giờ?", "answer": "Tám giờ", "distractors": ["Bảy giờ", "Sáu giờ", "Chín giờ"], "explanation": "Je rentre à huit heures. Bảy giờ là giờ bố về."},
+        {"id": "fn3-1", "prompt": "Lucas cần mua gì?", "answer": "Bánh mì và bánh táo", "distractors": ["Táo và sữa", "Hai cái bánh táo", "Bánh mì và pho mát"], "explanation": "Deux baguettes et une tarte aux pommes."},
+        {"id": "fn3-2", "prompt": "Tiền ở đâu?", "answer": "Trên bàn bếp", "distractors": ["Trong áo khoác", "Trong túi của mẹ", "Ở tiệm bánh"], "explanation": "L’argent est sur la table de la cuisine."}
+      ] },
+    {"id": "4", "name": "Chủ nhật của Camille", "summary": "Một người kể về ngày nghỉ",
+      "lines": [
+        {"text": "Le dimanche, je ne travaille pas. Je dors jusqu’à neuf heures.", "translation": "Chủ nhật tôi không đi làm. Tôi ngủ đến chín giờ."},
+        {"text": "Je prends un grand café et j’écoute la radio.", "translation": "Tôi uống một cốc cà phê to và nghe đài."},
+        {"text": "À dix heures, je vais au marché à pied. J’achète des fruits, des légumes et du poisson.", "translation": "Mười giờ tôi đi bộ ra chợ. Tôi mua hoa quả, rau và cá."},
+        {"text": "À midi, mes parents viennent chez moi et nous mangeons ensemble.", "translation": "Buổi trưa bố mẹ đến nhà tôi và cả nhà cùng ăn."},
+        {"text": "Mon père aime faire la cuisine, et ma mère parle beaucoup !", "translation": "Bố tôi thích nấu ăn, còn mẹ tôi thì nói rất nhiều!"},
+        {"text": "L’après-midi, s’il fait beau, nous allons au parc. S’il pleut, nous regardons un film.", "translation": "Buổi chiều, nếu trời đẹp, chúng tôi ra công viên. Nếu mưa, chúng tôi xem phim."},
+        {"text": "J’adore le dimanche.", "translation": "Tôi rất thích chủ nhật."}
+      ],
+      "questions": [
+        {"id": "fn4-0", "prompt": "Camille đi chợ bằng gì?", "answer": "Đi bộ", "distractors": ["Xe đạp", "Xe buýt", "Ô tô"], "explanation": "Je vais au marché à pied."},
+        {"id": "fn4-1", "prompt": "Buổi trưa ai đến nhà Camille?", "answer": "Bố mẹ", "distractors": ["Bạn bè", "Anh trai", "Hàng xóm"], "explanation": "Mes parents viennent chez moi."},
+        {"id": "fn4-2", "prompt": "Khi trời mưa họ làm gì?", "answer": "Xem phim", "distractors": ["Ra công viên", "Nấu ăn", "Nghe đài"], "explanation": "S’il pleut, nous regardons un film."}
+      ] },
+    {"id": "5", "name": "Ở tiệm bánh", "summary": "Khách mua hàng", "speakers": ["Người bán", "Khách"],
+      "lines": [
+        {"who": 0, "text": "Bonjour, madame. Vous désirez ?", "translation": "Chào bà. Bà dùng gì ạ?"},
+        {"who": 1, "text": "Bonjour. Je voudrais un gâteau pour six personnes, s’il vous plaît.", "translation": "Chào cô. Tôi muốn một cái bánh ngọt cho sáu người."},
+        {"who": 0, "text": "C’est pour un anniversaire ?", "translation": "Để mừng sinh nhật ạ?"},
+        {"who": 1, "text": "Oui, c’est l’anniversaire de mon mari.", "translation": "Vâng, sinh nhật chồng tôi."},
+        {"who": 0, "text": "Il aime le chocolat ?", "translation": "Ông ấy có thích sô cô la không?"},
+        {"who": 1, "text": "Non, il préfère les fraises.", "translation": "Không, ông ấy thích dâu tây hơn."},
+        {"who": 0, "text": "Alors, prenez ce gâteau aux fraises. Il coûte vingt-deux euros.", "translation": "Vậy bà lấy cái bánh dâu này. Giá hai mươi hai euro."},
+        {"who": 1, "text": "Parfait. Et je voudrais aussi quatre croissants.", "translation": "Tuyệt. Tôi muốn thêm bốn cái bánh sừng bò."},
+        {"who": 0, "text": "Ça fait vingt-sept euros, madame.", "translation": "Tất cả hai mươi bảy euro ạ."},
+        {"who": 1, "text": "Voilà. Merci, bonne journée !", "translation": "Tiền đây. Cảm ơn, chúc cô một ngày tốt lành!"}
+      ],
+      "questions": [
+        {"id": "fn5-0", "prompt": "Sinh nhật ai?", "answer": "Chồng của khách", "distractors": ["Con gái của khách", "Người bán", "Mẹ của khách"], "explanation": "C’est l’anniversaire de mon mari."},
+        {"id": "fn5-1", "prompt": "Khách chọn bánh gì?", "answer": "Bánh dâu", "distractors": ["Bánh sô cô la", "Bánh táo", "Bánh chanh"], "explanation": "Il préfère les fraises… ce gâteau aux fraises."},
+        {"id": "fn5-2", "prompt": "Khách trả tất cả bao nhiêu?", "answer": "27 euro", "distractors": ["22 euro", "24 euro", "26 euro"], "explanation": "Ça fait vingt-sept euros. Riêng bánh ngọt là hai mươi hai."}
+      ] },
+    {"id": "6", "name": "Thông báo ở nhà ga", "summary": "Loa báo tàu trễ",
+      "lines": [
+        {"text": "Mesdames et messieurs, votre attention, s’il vous plaît.", "translation": "Kính thưa quý khách, xin chú ý."},
+        {"text": "Le train numéro huit cent douze à destination de Marseille partira avec trente minutes de retard à cause d’un problème technique.", "translation": "Tàu số tám trăm mười hai đi Marseille sẽ khởi hành muộn ba mươi phút vì sự cố kỹ thuật."},
+        {"text": "Le départ est maintenant prévu à quatorze heures vingt, voie neuf, et non voie deux.", "translation": "Giờ khởi hành dự kiến bây giờ là mười bốn giờ hai mươi, đường ray số chín, không phải số hai."},
+        {"text": "Les voyageurs qui vont à Avignon peuvent prendre le train de treize heures cinquante-cinq, voie quatre.", "translation": "Hành khách đi Avignon có thể lên chuyến mười ba giờ năm mươi lăm, đường ray số bốn."},
+        {"text": "Des bouteilles d’eau gratuites vous attendent au bureau d’accueil, à côté des toilettes.", "translation": "Nước uống miễn phí có ở quầy tiếp đón, cạnh nhà vệ sinh."},
+        {"text": "Ne laissez pas vos bagages sans surveillance.", "translation": "Xin đừng để hành lý không người trông."},
+        {"text": "Nous vous prions de nous excuser et nous vous souhaitons un bon voyage.", "translation": "Chúng tôi xin lỗi và chúc quý khách thượng lộ bình an."}
+      ],
+      "questions": [
+        {"id": "fn6-0", "prompt": "Tàu đi Marseille khởi hành ở đường ray nào?", "answer": "Số 9", "distractors": ["Số 2", "Số 4", "Số 8"], "explanation": "Voie neuf, et non voie deux. Số bốn là tàu cho khách đi Avignon."},
+        {"id": "fn6-1", "prompt": "Vì sao tàu bị trễ?", "answer": "Sự cố kỹ thuật", "distractors": ["Thời tiết xấu", "Nhân viên đình công", "Quá đông khách"], "explanation": "À cause d’un problème technique."},
+        {"id": "fn6-2", "prompt": "Ở quầy tiếp đón có gì?", "answer": "Nước uống miễn phí", "distractors": ["Vé giảm giá", "Chỗ gửi hành lý", "Bữa trưa"], "explanation": "Des bouteilles d’eau gratuites vous attendent au bureau d’accueil."}
+      ] },
+    {"id": "7", "name": "Mùa hè ở nhà bà", "summary": "Một kỷ niệm thời thơ ấu",
+      "lines": [
+        {"text": "Quand j’étais petit, je passais toujours l’été chez ma grand-mère, à la campagne.", "translation": "Hồi nhỏ, hè nào tôi cũng ở nhà bà, ở nông thôn."},
+        {"text": "Elle habitait une vieille maison avec un grand jardin. Il n’y avait pas de télévision.", "translation": "Bà sống trong một ngôi nhà cổ có khu vườn lớn. Không có ti vi."},
+        {"text": "Le matin, j’aidais ma grand-mère : je donnais à manger aux poules.", "translation": "Buổi sáng tôi giúp bà: tôi cho gà ăn."},
+        {"text": "L’après-midi, je nageais dans la rivière avec les enfants du village.", "translation": "Buổi chiều tôi bơi ở sông với bọn trẻ trong làng."},
+        {"text": "Un jour, j’ai perdu mes chaussures dans l’eau et je suis rentré pieds nus.", "translation": "Một hôm tôi làm mất giày dưới nước và phải đi chân trần về nhà."},
+        {"text": "J’avais peur, mais ma grand-mère a beaucoup ri.", "translation": "Tôi sợ lắm, nhưng bà cười rất nhiều."},
+        {"text": "Le lendemain, elle m’a acheté des sandales bleues au marché.", "translation": "Hôm sau, bà mua cho tôi đôi xăng đan màu xanh ở chợ."},
+        {"text": "Je les ai encore aujourd’hui, dans une boîte.", "translation": "Đến giờ tôi vẫn giữ chúng trong một chiếc hộp."}
+      ],
+      "questions": [
+        {"id": "fn7-0", "prompt": "Buổi sáng cậu bé làm gì?", "answer": "Cho gà ăn", "distractors": ["Bơi ở sông", "Xem ti vi", "Đi chợ"], "explanation": "Je donnais à manger aux poules."},
+        {"id": "fn7-1", "prompt": "Chuyện gì xảy ra ở dưới nước?", "answer": "Cậu làm mất giày", "distractors": ["Cậu suýt chết đuối", "Cậu bắt được cá", "Cậu gặp một người bạn"], "explanation": "J’ai perdu mes chaussures dans l’eau."},
+        {"id": "fn7-2", "prompt": "Bà phản ứng thế nào?", "answer": "Cười rất nhiều", "distractors": ["Nổi giận", "Khóc", "Gọi cho bố mẹ cậu"], "explanation": "Ma grand-mère a beaucoup ri."}
+      ] },
+    {"id": "8", "name": "Đặt bàn nhà hàng", "summary": "Gọi điện thoại", "speakers": ["Nhà hàng", "Khách"],
+      "lines": [
+        {"who": 0, "text": "Restaurant Le Jardin, bonjour.", "translation": "Nhà hàng Le Jardin xin chào."},
+        {"who": 1, "text": "Bonjour, je voudrais réserver une table pour samedi soir.", "translation": "Chào chị, tôi muốn đặt bàn cho tối thứ bảy."},
+        {"who": 0, "text": "Oui, monsieur. Pour combien de personnes ?", "translation": "Vâng thưa anh. Cho mấy người ạ?"},
+        {"who": 1, "text": "Nous serons cinq, et un bébé.", "translation": "Chúng tôi có năm người và một em bé."},
+        {"who": 0, "text": "À quelle heure ?", "translation": "Lúc mấy giờ ạ?"},
+        {"who": 1, "text": "À dix-neuf heures trente, si c’est possible.", "translation": "Mười chín giờ ba mươi, nếu được."},
+        {"who": 0, "text": "Je suis désolée, à cette heure-là, c’est complet. Il me reste une table à vingt heures quinze.", "translation": "Tôi rất tiếc, giờ đó kín rồi. Tôi còn một bàn lúc hai mươi giờ mười lăm."},
+        {"who": 1, "text": "C’est un peu tard pour le bébé. Et dimanche midi ?", "translation": "Hơi muộn cho em bé. Thế trưa chủ nhật thì sao?"},
+        {"who": 0, "text": "Dimanche midi, il y a de la place, même sur la terrasse.", "translation": "Trưa chủ nhật còn chỗ, cả ngoài sân hiên."},
+        {"who": 1, "text": "Très bien, alors dimanche à midi et demi. C’est au nom de Moreau.", "translation": "Tốt quá, vậy mười hai giờ rưỡi chủ nhật. Đặt tên Moreau."},
+        {"who": 0, "text": "C’est noté, monsieur Moreau. À dimanche !", "translation": "Tôi ghi rồi, anh Moreau. Hẹn chủ nhật!"}
+      ],
+      "questions": [
+        {"id": "fn8-0", "prompt": "Vì sao khách không lấy bàn tối thứ bảy?", "answer": "Giờ còn trống quá muộn cho em bé", "distractors": ["Nhà hàng đóng cửa", "Giá quá đắt", "Nhà hàng không còn ghế cho em bé"], "explanation": "C’est un peu tard pour le bébé."},
+        {"id": "fn8-1", "prompt": "Khách đặt bàn vào lúc nào?", "answer": "12 giờ 30 chủ nhật", "distractors": ["12 giờ chủ nhật", "19 giờ 30 thứ bảy", "20 giờ 15 thứ bảy"], "explanation": "Dimanche à midi et demi: mười hai giờ rưỡi."},
+        {"id": "fn8-2", "prompt": "Có mấy người lớn đi ăn?", "answer": "Năm", "distractors": ["Bốn", "Sáu", "Bảy"], "explanation": "Nous serons cinq, et un bébé."}
+      ] },
+    {"id": "9", "name": "Bản tin địa phương", "summary": "Tin ngắn trên đài",
+      "lines": [
+        {"text": "Bonjour à tous, il est huit heures, voici les informations de votre région.", "translation": "Chào mọi người, tám giờ rồi, đây là tin tức trong vùng."},
+        {"text": "La piscine municipale, fermée depuis deux ans pour travaux, rouvrira enfin ses portes lundi prochain.", "translation": "Bể bơi thành phố, đóng cửa hai năm nay để sửa chữa, cuối cùng sẽ mở lại vào thứ hai tới."},
+        {"text": "Elle sera chauffée grâce à l’énergie solaire, ce qui permettra d’économiser quarante mille euros par an.", "translation": "Bể sẽ được làm ấm nhờ năng lượng mặt trời, giúp tiết kiệm bốn mươi nghìn euro mỗi năm."},
+        {"text": "L’entrée sera gratuite pour les moins de douze ans pendant tout le mois de juin.", "translation": "Trẻ dưới mười hai tuổi được vào miễn phí trong cả tháng sáu."},
+        {"text": "Côté circulation, évitez le pont de la gare ce matin : un camion est tombé en panne et il y a déjà trois kilomètres de bouchons.", "translation": "Về giao thông, sáng nay hãy tránh cây cầu gần ga: một xe tải chết máy và đã tắc ba ki lô mét."},
+        {"text": "Enfin, une bonne nouvelle pour les amateurs de musique : le festival d’été cherche encore une vingtaine de bénévoles.", "translation": "Cuối cùng là tin vui cho người yêu nhạc: lễ hội mùa hè còn cần khoảng hai mươi tình nguyện viên."},
+        {"text": "En échange de quelques heures de travail, vous pourrez assister à tous les concerts.", "translation": "Đổi lấy vài giờ làm việc, bạn sẽ được xem tất cả các buổi hòa nhạc."},
+        {"text": "Pour vous inscrire, rendez-vous sur le site de la mairie avant vendredi.", "translation": "Để đăng ký, hãy vào trang web của tòa thị chính trước thứ sáu."}
+      ],
+      "questions": [
+        {"id": "fn9-0", "prompt": "Bể bơi mới được làm ấm bằng gì?", "answer": "Năng lượng mặt trời", "distractors": ["Khí đốt", "Điện thường", "Nước nóng lấy từ lòng đất"], "explanation": "Grâce à l’énergie solaire."},
+        {"id": "fn9-1", "prompt": "Vì sao nên tránh cây cầu gần ga?", "answer": "Xe tải chết máy gây tắc đường", "distractors": ["Cầu đang sửa", "Lễ hội chặn hết các làn đường", "Cầu bị ngập"], "explanation": "Un camion est tombé en panne."},
+        {"id": "fn9-2", "prompt": "Tình nguyện viên của lễ hội được gì?", "answer": "Xem mọi buổi hòa nhạc", "distractors": ["Tiền công", "Vé bơi miễn phí cả năm", "Bữa ăn miễn phí"], "explanation": "Vous pourrez assister à tous les concerts."}
+      ] },
+    {"id": "10", "name": "Học nấu ăn ở tuổi sáu mươi", "summary": "Một người về hưu kể chuyện",
+      "lines": [
+        {"text": "Pendant quarante ans, c’est ma femme qui a fait la cuisine. Moi, je savais à peine faire cuire un œuf.", "translation": "Suốt bốn mươi năm, vợ tôi là người nấu ăn. Còn tôi, luộc quả trứng còn chẳng xong."},
+        {"text": "Quand j’ai pris ma retraite, elle travaillait encore, et elle m’a dit : « Maintenant, c’est ton tour. »", "translation": "Khi tôi về hưu, bà ấy vẫn còn đi làm, và bà bảo: “Giờ đến lượt ông.”"},
+        {"text": "J’ai d’abord essayé de suivre des vidéos, mais tout allait trop vite.", "translation": "Đầu tiên tôi thử làm theo video, nhưng mọi thứ nhanh quá."},
+        {"text": "Alors je me suis inscrit à un cours dans mon quartier. J’étais le seul homme et le plus âgé.", "translation": "Thế là tôi ghi danh một lớp học trong khu phố. Tôi là người đàn ông duy nhất và lớn tuổi nhất."},
+        {"text": "Le premier jour, j’ai mis du sel à la place du sucre dans un gâteau. Tout le monde s’en souvient encore !", "translation": "Ngày đầu tiên tôi cho muối thay vì đường vào bánh. Đến giờ ai cũng còn nhớ!"},
+        {"text": "Mais peu à peu, j’y ai pris goût.", "translation": "Nhưng dần dần tôi thấy thích."},
+        {"text": "Aujourd’hui, je prépare le dîner quatre soirs par semaine, et le dimanche, mes petits-enfants m’aident.", "translation": "Giờ tôi nấu bữa tối bốn buổi một tuần, và chủ nhật các cháu giúp tôi."},
+        {"text": "Ma femme dit que ma soupe est meilleure que la sienne. Je crois qu’elle le dit surtout pour se reposer.", "translation": "Vợ tôi bảo súp của tôi ngon hơn của bà. Tôi nghĩ bà nói thế chủ yếu để được nghỉ."}
+      ],
+      "questions": [
+        {"id": "fn10-0", "prompt": "Vì sao ông bắt đầu nấu ăn?", "answer": "Ông về hưu còn vợ vẫn đi làm", "distractors": ["Vợ ông bị ốm", "Ông muốn mở nhà hàng cùng với vợ", "Con cháu yêu cầu"], "explanation": "Elle travaillait encore, et elle m’a dit : « Maintenant, c’est ton tour. »"},
+        {"id": "fn10-1", "prompt": "Ông mắc lỗi gì ngày đầu?", "answer": "Cho muối thay đường", "distractors": ["Làm cháy bánh", "Quên cho trứng vào bột", "Đến muộn"], "explanation": "J’ai mis du sel à la place du sucre."},
+        {"id": "fn10-2", "prompt": "Ông đoán vì sao vợ khen súp của mình?", "answer": "Để bà được nghỉ nấu", "distractors": ["Vì súp ngon thật", "Để ông khỏi buồn", "Để các cháu ăn nhiều"], "explanation": "Je crois qu’elle le dit surtout pour se reposer."}
+      ] },
+    {"id": "11", "name": "Chuyện nhà hàng xóm", "summary": "Hai người bàn về tiếng ồn", "speakers": ["Sophie", "Karim"],
+      "lines": [
+        {"who": 0, "text": "Tu as l’air fatigué, Karim. Tu as mal dormi ?", "translation": "Trông anh mệt quá, Karim. Anh ngủ không ngon à?"},
+        {"who": 1, "text": "Ne m’en parle pas ! Mon voisin du dessus joue de la batterie jusqu’à minuit.", "translation": "Đừng nhắc nữa! Ông hàng xóm tầng trên chơi trống đến nửa đêm."},
+        {"who": 0, "text": "De la batterie dans un appartement ? Tu lui as parlé ?", "translation": "Chơi trống trong căn hộ à? Anh nói chuyện với ông ấy chưa?"},
+        {"who": 1, "text": "Pas encore. J’ai peur qu’il se fâche. Je pensais plutôt écrire au propriétaire.", "translation": "Chưa. Tôi sợ ông ấy nổi giận. Tôi định viết cho chủ nhà thì hơn."},
+        {"who": 0, "text": "À ta place, j’irais d’abord le voir. Il ne se rend peut-être pas compte du bruit.", "translation": "Nếu là anh, tôi sẽ sang gặp ông ấy trước. Có thể ông ấy không nhận ra tiếng ồn."},
+        {"who": 1, "text": "Tu crois ? Et qu’est-ce que je lui dirais ?", "translation": "Chị nghĩ thế à? Thế tôi nói gì?"},
+        {"who": 0, "text": "Propose-lui des horaires. Ma sœur avait le même problème avec un pianiste, et ils se sont mis d’accord : rien après vingt heures.", "translation": "Đề nghị khung giờ. Em gái tôi từng gặp chuyện y hệt với một người chơi piano, và họ thống nhất: không đàn sau hai mươi giờ."},
+        {"who": 1, "text": "C’est une bonne idée. Et si ça ne marche pas ?", "translation": "Ý hay đấy. Nếu không được thì sao?"},
+        {"who": 0, "text": "Alors, tu écriras au propriétaire. Mais apporte quelque chose, des biscuits par exemple. Ça aide toujours.", "translation": "Lúc đó hẵng viết cho chủ nhà. Nhưng mang theo thứ gì đó, bánh quy chẳng hạn. Lúc nào cũng có ích."},
+        {"who": 1, "text": "D’accord, j’irai ce soir, avant qu’il commence !", "translation": "Được, tối nay tôi sẽ sang, trước khi ông ấy bắt đầu!"}
+      ],
+      "questions": [
+        {"id": "fn11-0", "prompt": "Vì sao Karim chưa nói chuyện với hàng xóm?", "answer": "Sợ ông ấy nổi giận", "distractors": ["Không có thời gian", "Không biết ông ấy ở phòng nào", "Đã viết cho chủ nhà"], "explanation": "J’ai peur qu’il se fâche."},
+        {"id": "fn11-1", "prompt": "Sophie khuyên đề nghị điều gì?", "answer": "Thống nhất giờ chơi nhạc", "distractors": ["Đổi căn hộ", "Học chơi trống cùng anh ta", "Gọi cảnh sát"], "explanation": "Propose-lui des horaires."},
+        {"id": "fn11-2", "prompt": "Karim sẽ làm gì tối nay?", "answer": "Sang gặp hàng xóm", "distractors": ["Viết cho chủ nhà", "Sang nhà Sophie ngủ", "Mua nút bịt tai"], "explanation": "J’irai ce soir, avant qu’il commence."}
+      ] },
+    {"id": "12", "name": "Thành phố trồng cây sai cách", "summary": "Chuyên mục môi trường",
+      "lines": [
+        {"text": "Face aux canicules, de nombreuses villes promettent de planter des milliers d’arbres. L’intention est excellente, mais les résultats le sont moins.", "translation": "Trước những đợt nóng, nhiều thành phố hứa trồng hàng nghìn cây. Ý định thì tuyệt vời, nhưng kết quả thì không được như thế."},
+        {"text": "Selon une étude récente, près d’un jeune arbre sur trois meurt dans les cinq ans qui suivent sa plantation.", "translation": "Theo một nghiên cứu gần đây, gần một phần ba số cây non chết trong vòng năm năm sau khi trồng."},
+        {"text": "La première cause n’est pas la pollution, contrairement à ce qu’on imagine, mais le manque d’eau pendant les deux premiers étés.", "translation": "Nguyên nhân hàng đầu không phải ô nhiễm như người ta tưởng, mà là thiếu nước trong hai mùa hè đầu."},
+        {"text": "Or, les budgets prévoient souvent la plantation, rarement l’arrosage.", "translation": "Mà ngân sách thường tính tiền trồng, ít khi tính tiền tưới."},
+        {"text": "Autre erreur fréquente : choisir une seule espèce pour toute une avenue, parce que c’est plus joli.", "translation": "Một sai lầm hay gặp khác: chọn duy nhất một loài cho cả đại lộ, vì như thế đẹp hơn."},
+        {"text": "Il suffit alors d’une maladie pour que tous les arbres disparaissent en même temps.", "translation": "Khi đó chỉ cần một loại bệnh là tất cả cây biến mất cùng lúc."},
+        {"text": "Certaines communes ont trouvé une solution originale : chaque arbre est confié à un habitant, qui reçoit un arrosoir et un numéro à appeler en cas de problème.", "translation": "Một số địa phương tìm ra giải pháp độc đáo: mỗi cây được giao cho một người dân, họ nhận một bình tưới và một số điện thoại để gọi khi có vấn đề."},
+        {"text": "Résultat : neuf arbres sur dix survivent, et les voisins, qui ne se parlaient pas, ont désormais un sujet de conversation.", "translation": "Kết quả: chín phần mười số cây sống sót, và những người hàng xóm vốn không nói chuyện với nhau giờ có chuyện để nói."}
+      ],
+      "questions": [
+        {"id": "fn12-0", "prompt": "Nguyên nhân chính khiến cây non chết là gì?", "answer": "Thiếu nước", "distractors": ["Ô nhiễm", "Bệnh cây", "Bị phá hoại"], "explanation": "La première cause n’est pas la pollution… mais le manque d’eau."},
+        {"id": "fn12-1", "prompt": "Vì sao không nên trồng một loài duy nhất?", "answer": "Một loại bệnh có thể giết hết", "distractors": ["Trông đơn điệu", "Giá cây đắt khi mua số lượng lớn", "Cây cao không đều"], "explanation": "Il suffit alors d’une maladie pour que tous les arbres disparaissent."},
+        {"id": "fn12-2", "prompt": "Giải pháp của một số địa phương là gì?", "answer": "Giao mỗi cây cho một người dân", "distractors": ["Lắp hệ thống tưới tự động", "Chỉ trồng cây lâu năm", "Thuê thêm thợ làm vườn"], "explanation": "Chaque arbre est confié à un habitant."}
+      ] },
+    {"id": "13", "name": "Phỏng vấn nữ thuyền trưởng", "summary": "Nghề nghiệp đặc biệt", "speakers": ["Nhà báo", "Thuyền trưởng"],
+      "lines": [
+        {"who": 0, "text": "Capitaine Le Goff, vous commandez un ferry de deux cents mètres. Comment devient-on capitaine ?", "translation": "Thuyền trưởng Le Goff, bà chỉ huy một chiếc phà dài hai trăm mét. Làm sao để trở thành thuyền trưởng?"},
+        {"who": 1, "text": "Par hasard, dans mon cas ! Je voulais être vétérinaire, mais j’ai raté le concours. Un oncle m’a proposé un été sur son bateau de pêche, et je ne suis jamais revenue à terre.", "translation": "Tình cờ thôi, trong trường hợp của tôi! Tôi muốn làm bác sĩ thú y nhưng thi trượt. Một người bác rủ tôi đi một mùa hè trên tàu cá, và tôi không bao giờ trở lại đất liền nữa."},
+        {"who": 0, "text": "Avez-vous rencontré des résistances en tant que femme ?", "translation": "Là phụ nữ, bà có gặp phản ứng nào không?"},
+        {"who": 1, "text": "Au début, certains marins demandaient à parler au capitaine alors que j’étais devant eux. Aujourd’hui, ça me fait rire.", "translation": "Lúc đầu, có những thủy thủ đòi gặp thuyền trưởng trong khi tôi đứng ngay trước mặt. Giờ thì chuyện đó làm tôi buồn cười."},
+        {"who": 0, "text": "Quelle est la partie la plus difficile du métier ?", "translation": "Phần khó nhất của nghề là gì?"},
+        {"who": 1, "text": "Pas les tempêtes, on s’y prépare. C’est de décider de ne pas partir. Huit cents passagers sont furieux, et personne ne saura jamais si j’avais raison.", "translation": "Không phải bão, bão thì mình chuẩn bị được. Mà là quyết định không khởi hành. Tám trăm hành khách nổi giận, và sẽ không bao giờ ai biết tôi có đúng hay không."},
+        {"who": 0, "text": "Et la vie de famille ?", "translation": "Còn cuộc sống gia đình?"},
+        {"who": 1, "text": "Je travaille quinze jours, puis je suis quinze jours chez moi, entièrement disponible. Peu de parents peuvent en dire autant.", "translation": "Tôi làm mười lăm ngày, rồi ở nhà mười lăm ngày, hoàn toàn rảnh rỗi. Ít bậc cha mẹ nào nói được như vậy."}
+      ],
+      "questions": [
+        {"id": "fn13-0", "prompt": "Ban đầu bà muốn làm nghề gì?", "answer": "Bác sĩ thú y", "distractors": ["Thuyền trưởng", "Nhà báo", "Người đánh cá"], "explanation": "Je voulais être vétérinaire, mais j’ai raté le concours."},
+        {"id": "fn13-1", "prompt": "Theo bà, điều khó nhất là gì?", "answer": "Quyết định không khởi hành", "distractors": ["Đối phó với bão", "Xa gia đình trong nhiều tháng", "Chỉ huy đàn ông"], "explanation": "C’est de décider de ne pas partir."},
+        {"id": "fn13-2", "prompt": "Lịch làm việc của bà thế nào?", "answer": "15 ngày làm, 15 ngày nghỉ", "distractors": ["Làm cả tháng rồi nghỉ một tuần", "Chỉ làm mùa hè", "Ngày nào cũng về nhà"], "explanation": "Je travaille quinze jours, puis je suis quinze jours chez moi."}
+      ] },
+    {"id": "14", "name": "Đòi lại tiền cọc", "summary": "Người thuê nhà gọi cho văn phòng", "speakers": ["Văn phòng", "Người thuê"],
+      "lines": [
+        {"who": 0, "text": "Agence Duval, bonjour.", "translation": "Văn phòng nhà đất Duval xin chào."},
+        {"who": 1, "text": "Bonjour, j’ai quitté mon appartement il y a trois mois et je n’ai toujours pas récupéré ma caution.", "translation": "Chào anh, tôi đã trả căn hộ ba tháng trước mà đến giờ vẫn chưa nhận lại tiền cọc."},
+        {"who": 0, "text": "Un instant, je consulte votre dossier. Effectivement, le propriétaire souhaite garder quatre cents euros pour repeindre le salon.", "translation": "Xin chờ chút, tôi xem hồ sơ. Đúng là chủ nhà muốn giữ bốn trăm euro để sơn lại phòng khách."},
+        {"who": 1, "text": "Pardon ? Les murs étaient déjà jaunes quand je suis arrivée. C’est écrit dans l’état des lieux.", "translation": "Sao cơ? Tường đã ố vàng từ khi tôi dọn đến. Trong biên bản hiện trạng có ghi."},
+        {"who": 0, "text": "Vous avez gardé ce document ?", "translation": "Chị còn giữ giấy đó không?"},
+        {"who": 1, "text": "Bien sûr, avec des photos datées. Et vous savez comme moi que le délai légal est dépassé.", "translation": "Tất nhiên, kèm cả ảnh có ghi ngày. Và anh cũng biết như tôi là đã quá thời hạn luật định."},
+        {"who": 0, "text": "Je comprends votre agacement. Pourriez-vous m’envoyer le tout par courriel ? Je le transmettrai au propriétaire aujourd’hui même.", "translation": "Tôi hiểu sự bực mình của chị. Chị gửi tất cả qua email cho tôi được không? Tôi sẽ chuyển cho chủ nhà ngay hôm nay."},
+        {"who": 1, "text": "D’accord, mais si je n’ai pas de réponse d’ici vendredi, j’enverrai une lettre recommandée.", "translation": "Được, nhưng nếu đến thứ sáu không có trả lời, tôi sẽ gửi thư bảo đảm."},
+        {"who": 0, "text": "Cela ne devrait pas être nécessaire. Je vous rappelle jeudi au plus tard.", "translation": "Chắc không cần đến mức đó. Chậm nhất thứ năm tôi sẽ gọi lại cho chị."}
+      ],
+      "questions": [
+        {"id": "fn14-0", "prompt": "Vì sao chủ nhà muốn giữ 400 euro?", "answer": "Để sơn lại phòng khách", "distractors": ["Vì còn nợ tiền thuê", "Để thay cửa sổ", "Vì mất chìa khóa"], "explanation": "Garder quatre cents euros pour repeindre le salon."},
+        {"id": "fn14-1", "prompt": "Người thuê có bằng chứng gì?", "answer": "Biên bản hiện trạng và ảnh", "distractors": ["Lời chứng của hàng xóm", "Hóa đơn tiền sơn", "Thư của chủ nhà"], "explanation": "C’est écrit dans l’état des lieux… avec des photos datées."},
+        {"id": "fn14-2", "prompt": "Nếu không có trả lời, người thuê sẽ làm gì?", "answer": "Gửi thư bảo đảm", "distractors": ["Ra tòa ngay", "Đến gặp chủ nhà", "Viết lên mạng"], "explanation": "J’enverrai une lettre recommandée."}
+      ] },
+    {"id": "15", "name": "Vì sao ta thích danh sách", "summary": "Bài bình luận văn hóa",
+      "lines": [
+        {"text": "Les dix plus belles plages, les cinq livres à lire avant trente ans : rien ne semble résister à l’empire de la liste.", "translation": "Mười bãi biển đẹp nhất, năm cuốn sách phải đọc trước tuổi ba mươi: dường như không gì cưỡng lại được đế chế của danh sách."},
+        {"text": "On aurait tort d’y voir une simple paresse de journaliste.", "translation": "Sẽ sai lầm nếu chỉ coi đó là sự lười biếng của nhà báo."},
+        {"text": "Les plus anciens textes que l’humanité nous ait laissés ne sont ni des poèmes ni des prières, mais des inventaires : tant de moutons, tant de sacs d’orge.", "translation": "Những văn bản cổ nhất loài người để lại không phải thơ cũng chẳng phải lời cầu nguyện, mà là bản kiểm kê: bao nhiêu con cừu, bao nhiêu bao lúa mạch."},
+        {"text": "Énumérer, c’est donc d’abord se rassurer.", "translation": "Liệt kê, như vậy, trước hết là để tự trấn an."},
+        {"text": "La liste découpe le chaos en morceaux assez petits pour qu’on puisse les cocher.", "translation": "Danh sách cắt hỗn loạn thành những mẩu đủ nhỏ để ta đánh dấu được."},
+        {"text": "Mais elle ment aussi, et de manière fort élégante.", "translation": "Nhưng nó cũng nói dối, mà dối rất thanh lịch."},
+        {"text": "En plaçant une œuvre au troisième rang, elle fait croire qu’il existe une mesure commune entre un opéra et une bande dessinée.", "translation": "Khi xếp một tác phẩm vào hạng ba, nó khiến người ta tin rằng có thước đo chung giữa một vở opera và một cuốn truyện tranh."},
+        {"text": "Surtout, elle dissimule ce qu’elle exclut : le onzième n’a jamais droit à une explication.", "translation": "Nhất là nó che giấu những gì nó loại ra: kẻ thứ mười một không bao giờ được giải thích."},
+        {"text": "Faut-il pour autant y renoncer ? Certainement pas, ne serait-ce que pour les courses.", "translation": "Vậy có phải từ bỏ nó không? Chắc chắn là không, dù chỉ vì việc đi chợ."},
+        {"text": "Disons plutôt qu’une bonne liste devrait toujours se terminer par une ligne vide, afin que le lecteur y ajoute ce qui manque.", "translation": "Nên nói rằng một danh sách hay luôn phải kết thúc bằng một dòng trống, để người đọc thêm vào điều còn thiếu."}
+      ],
+      "questions": [
+        {"id": "fn15-0", "prompt": "Những văn bản cổ nhất là gì?", "answer": "Bản kiểm kê", "distractors": ["Bài thơ", "Lời cầu nguyện", "Luật lệ"], "explanation": "Ni des poèmes ni des prières, mais des inventaires."},
+        {"id": "fn15-1", "prompt": "Theo người nói, danh sách “nói dối” ở điểm nào?", "answer": "Làm như mọi thứ so sánh được với nhau", "distractors": ["Hay ghi sai số liệu và tên địa điểm", "Được trả tiền để quảng cáo", "Chép lẫn nhau"], "explanation": "Elle fait croire qu’il existe une mesure commune entre un opéra et une bande dessinée."},
+        {"id": "fn15-2", "prompt": "Một danh sách hay nên có gì?", "answer": "Một dòng trống ở cuối", "distractors": ["Lời giải thích cho từng mục", "Đúng mười mục", "Tên người lập"], "explanation": "Se terminer par une ligne vide, afin que le lecteur y ajoute ce qui manque."}
+      ] },
+    {"id": "16", "name": "Tranh luận về vé phạt theo thu nhập", "summary": "Hai khách mời trên đài", "speakers": ["Luật sư", "Nhà xã hội học"],
+      "lines": [
+        {"who": 0, "text": "Une amende proportionnelle aux revenus, sur le papier, c’est séduisant. Mais la loi doit être la même pour tous.", "translation": "Mức phạt theo thu nhập, trên giấy tờ thì hấp dẫn. Nhưng luật phải như nhau với mọi người."},
+        {"who": 1, "text": "Justement ! Cent trente-cinq euros représentent une semaine de courses pour les uns, un pourboire pour les autres. Où est l’égalité ?", "translation": "Chính thế! Một trăm ba mươi lăm euro là tiền chợ cả tuần với người này, là tiền boa với người kia. Bình đẳng ở đâu?"},
+        {"who": 0, "text": "Vous confondez l’égalité devant la règle et l’égalité devant la douleur. La justice n’a pas à mesurer cette dernière.", "translation": "Chị lẫn lộn bình đẳng trước quy tắc với bình đẳng trước nỗi đau. Công lý không có nhiệm vụ đo cái sau."},
+        {"who": 1, "text": "Elle le fait pourtant déjà : les tribunaux finlandais appliquent ce système depuis un siècle, sans que l’État de droit s’y soit effondré.", "translation": "Thế mà nó vẫn làm đấy: tòa án Phần Lan áp dụng hệ thống này cả thế kỷ nay mà nhà nước pháp quyền ở đó có sụp đổ đâu."},
+        {"who": 0, "text": "La Finlande dispose d’un fisc capable de fournir les revenus de chacun en quelques secondes. Chez nous, ce serait un cauchemar administratif.", "translation": "Phần Lan có cơ quan thuế cung cấp được thu nhập của từng người trong vài giây. Ở ta thì sẽ là ác mộng hành chính."},
+        {"who": 1, "text": "L’argument pratique, je l’entends. Mais avouez qu’il n’a plus rien à voir avec vos grands principes.", "translation": "Lý lẽ thực tế thì tôi nghe được. Nhưng ông hãy thừa nhận nó chẳng còn liên quan gì tới những nguyên tắc lớn của ông."},
+        {"who": 0, "text": "Soit. Je reconnais que pour les excès de vitesse les plus graves, le montant actuel ne dissuade guère les plus fortunés.", "translation": "Thôi được. Tôi thừa nhận với các vụ quá tốc độ nghiêm trọng nhất, mức hiện nay hầu như không răn đe được người giàu nhất."},
+        {"who": 1, "text": "Alors commençons par là : une expérience limitée aux infractions graves, évaluée au bout de deux ans.", "translation": "Vậy hãy bắt đầu từ đó: một thử nghiệm giới hạn ở vi phạm nghiêm trọng, đánh giá sau hai năm."},
+        {"who": 0, "text": "À titre expérimental, et à condition que le retrait de points demeure identique pour tous, je ne m’y opposerais pas.", "translation": "Với tính chất thử nghiệm, và với điều kiện việc trừ điểm bằng lái vẫn như nhau cho mọi người, tôi sẽ không phản đối."}
+      ],
+      "questions": [
+        {"id": "fn16-0", "prompt": "Nhà xã hội học nhắc Phần Lan để nói điều gì?", "answer": "Hệ thống này đã vận hành tốt từ lâu", "distractors": ["Người Phần Lan lái xe cẩn thận", "Phần Lan giàu hơn", "Thuế ở Phần Lan quá cao"], "explanation": "Appliquent ce système depuis un siècle, sans que l’État de droit s’y soit effondré."},
+        {"id": "fn16-1", "prompt": "Luật sư thừa nhận điều gì?", "answer": "Mức phạt hiện nay không răn đe được người giàu", "distractors": ["Luật không cần công bằng", "Hệ thống thuế rất hiệu quả", "Nên bỏ mọi khoản phạt đối với người nghèo"], "explanation": "Le montant actuel ne dissuade guère les plus fortunés."},
+        {"id": "fn16-2", "prompt": "Luật sư đặt ra điều kiện gì?", "answer": "Trừ điểm bằng lái như nhau cho mọi người", "distractors": ["Áp dụng cho mọi vi phạm", "Thử ở vài thành phố trong mười năm", "Giữ bí mật thu nhập"], "explanation": "À condition que le retrait de points demeure identique pour tous."}
+      ] },
+    {"id": "17", "name": "Người thợ chỉnh đàn", "summary": "Chân dung trên đài",
+      "lines": [
+        {"text": "Il entre, salue à peine, pose sa mallette et demande qu’on éteigne le réfrigérateur.", "translation": "Ông bước vào, chào qua loa, đặt chiếc va li nhỏ xuống và xin tắt tủ lạnh."},
+        {"text": "Le moindre bourdonnement le gêne, car Étienne Caron accorde les pianos à l’oreille, sans aucun appareil.", "translation": "Tiếng ù nhỏ nhất cũng làm ông khó chịu, vì Étienne Caron lên dây đàn piano bằng tai, không dùng thiết bị nào."},
+        {"text": "On croit volontiers qu’il s’agit de rendre chaque note parfaitement juste. C’est tout le contraire.", "translation": "Người ta hay tưởng việc này là làm cho từng nốt đúng tuyệt đối. Hoàn toàn ngược lại."},
+        {"text": "Si toutes les quintes étaient pures, explique-t-il, l’instrument serait insupportable ; il faut donc répartir une minuscule erreur entre toutes les notes.", "translation": "Ông giải thích: nếu mọi quãng năm đều thuần, cây đàn sẽ không nghe nổi; vì vậy phải chia đều một sai lệch cực nhỏ cho tất cả các nốt."},
+        {"text": "Son métier, résume-t-il en souriant, consiste à fausser équitablement.", "translation": "Nghề của ông, ông mỉm cười tóm tắt, là làm sai một cách công bằng."},
+        {"text": "Devenu presque aveugle à quarante ans, il a cru devoir tout arrêter.", "translation": "Gần như mù ở tuổi bốn mươi, ông từng tưởng phải bỏ hết."},
+        {"text": "C’est sa fille qui, pour le distraire, a démonté avec lui un vieux piano, touche après touche, jusqu’à ce que ses doigts en connaissent chaque pièce.", "translation": "Chính con gái ông, để ông khuây khỏa, đã cùng ông tháo một cây đàn cũ, từng phím một, cho đến khi những ngón tay ông thuộc từng bộ phận."},
+        {"text": "Il prétend travailler mieux qu’avant, n’étant plus distrait par la poussière.", "translation": "Ông quả quyết mình làm việc tốt hơn trước, vì không còn bị bụi bặm làm phân tâm."},
+        {"text": "Avant de partir, il joue toujours la même valse, très lentement.", "translation": "Trước khi ra về, lúc nào ông cũng chơi cùng một điệu van, rất chậm."},
+        {"text": "Puis il se lève : « Voilà. Vous pouvez rallumer le frigo. »", "translation": "Rồi ông đứng dậy: “Xong. Ông bà bật lại tủ lạnh được rồi.”"}
+      ],
+      "questions": [
+        {"id": "fn17-0", "prompt": "Vì sao ông xin tắt tủ lạnh?", "answer": "Tiếng ù làm ông khó chịu", "distractors": ["Để tiết kiệm điện", "Để lấy ổ cắm", "Gió lạnh thổi vào chỗ ngồi"], "explanation": "Le moindre bourdonnement le gêne."},
+        {"id": "fn17-1", "prompt": "Theo ông, lên dây đàn thật ra là gì?", "answer": "Chia đều một sai lệch nhỏ", "distractors": ["Làm mọi nốt đúng tuyệt đối", "Làm theo máy đo", "Thay dây cũ"], "explanation": "Il faut répartir une minuscule erreur entre toutes les notes."},
+        {"id": "fn17-2", "prompt": "Ai đã giúp ông tiếp tục nghề?", "answer": "Con gái", "distractors": ["Vợ", "Một bác sĩ", "Một nhạc sĩ"], "explanation": "C’est sa fille qui… a démonté avec lui un vieux piano."}
+      ] },
+    {"id": "18", "name": "Lời ca ngợi lỗi chính tả", "summary": "Tiểu luận dí dỏm",
+      "lines": [
+        {"text": "On me permettra de prendre ici la défense d’une accusée que nul n’ose plus fréquenter en public : la faute d’orthographe.", "translation": "Xin cho phép tôi ở đây bênh vực một bị cáo mà không ai còn dám giao du nơi công cộng: lỗi chính tả."},
+        {"text": "Non que je la recommande ; j’en rougis comme tout le monde.", "translation": "Không phải tôi khuyến khích nó; tôi cũng đỏ mặt vì nó như mọi người."},
+        {"text": "Mais enfin, que de services elle a rendus à la langue, et avec quelle modestie !", "translation": "Nhưng mà, nó đã giúp ích cho ngôn ngữ biết bao, và khiêm nhường nhường nào!"},
+        {"text": "Notre « lierre » n’est que l’ancien « ierre », auquel un étourdi colla son article ; et voilà l’erreur installée au dictionnaire, décorée, respectable.", "translation": "Từ lierre (cây thường xuân) của chúng ta chỉ là từ cổ ierre bị một kẻ đãng trí dán luôn mạo từ vào; và thế là cái sai yên vị trong từ điển, được gắn huân chương, đáng kính."},
+        {"text": "Une langue sans fautes serait une langue sans locuteurs : impeccable, et morte.", "translation": "Một ngôn ngữ không có lỗi sẽ là ngôn ngữ không có người nói: hoàn hảo, và đã chết."},
+        {"text": "Je soupçonne d’ailleurs nos censeurs les plus sourcilleux de chérir moins la grammaire que le plaisir, autrement vif, de prendre autrui en défaut.", "translation": "Vả lại tôi ngờ rằng những người kiểm duyệt khắt khe nhất của ta yêu ngữ pháp thì ít mà yêu cái thú, mãnh liệt hơn nhiều, là bắt lỗi kẻ khác."},
+        {"text": "Faut-il dès lors tout laisser passer ? Dieu nous en garde : pour que l’écart ait du charme, encore faut-il qu’il y ait une règle.", "translation": "Vậy có nên bỏ qua tất cả không? Cầu trời đừng thế: để sự chệch ra có duyên, trước hết phải có quy tắc."},
+        {"text": "Je plaide seulement pour que l’on corrige comme on recoud un bouton, sans sermon, et que l’on rende la chemise.", "translation": "Tôi chỉ xin rằng ta hãy sửa lỗi như đính lại chiếc cúc, không giảng đạo, rồi trả lại áo."}
+      ],
+      "questions": [
+        {"id": "fn18-0", "prompt": "Từ “lierre” được nêu làm ví dụ cho điều gì?", "answer": "Lỗi sai có thể trở thành chuẩn", "distractors": ["Từ mượn nước ngoài", "Chính tả tiếng Pháp quá khó", "Từ điển hay in sai"], "explanation": "Voilà l’erreur installée au dictionnaire, décorée, respectable."},
+        {"id": "fn18-1", "prompt": "Người nói nghi ngờ điều gì ở những người khắt khe?", "answer": "Họ thích bắt lỗi người khác", "distractors": ["Chính họ cũng viết sai nhiều", "Họ không đọc sách", "Họ ghét từ mới"], "explanation": "Chérir moins la grammaire que le plaisir de prendre autrui en défaut."},
+        {"id": "fn18-2", "prompt": "Hình ảnh đính lại cúc áo có nghĩa gì?", "answer": "Sửa lỗi nhẹ nhàng, không lên lớp", "distractors": ["Lỗi nhỏ không cần sửa", "Phải sửa ngay lập tức", "Viết cũng cần khéo tay"], "explanation": "On corrige comme on recoud un bouton, sans sermon."}
+      ] },
+    {"id": "19", "name": "Phỏng vấn nhà văn từ chối giải thưởng", "summary": "Văn chương và danh tiếng", "speakers": ["Nhà báo", "Nhà văn"],
+      "lines": [
+        {"who": 0, "text": "Vous avez refusé le prix, mais accepté notre invitation. N’est-ce pas un peu contradictoire ?", "translation": "Bà đã từ chối giải thưởng nhưng lại nhận lời mời của chúng tôi. Như thế có hơi mâu thuẫn không?"},
+        {"who": 1, "text": "Votre invitation ne prétend pas que mon livre vaut mieux que celui d’un autre. Tout au plus qu’il est plus bavard.", "translation": "Lời mời của anh không cho rằng sách tôi hơn sách người khác. Cùng lắm là nó lắm lời hơn."},
+        {"who": 0, "text": "Certains y ont vu un coup de publicité, et des plus habiles.", "translation": "Có người coi đó là chiêu quảng cáo, mà thuộc loại khéo nhất."},
+        {"who": 1, "text": "Ils n’ont pas tort quant au résultat, hélas : je n’ai jamais autant vendu. C’est à vous dégoûter de la vertu.", "translation": "Về kết quả thì họ không sai, tiếc thay: tôi chưa bao giờ bán chạy như thế. Đủ khiến người ta chán ngán đức hạnh."},
+        {"who": 0, "text": "Qu’auriez-vous perdu à dire oui ?", "translation": "Nếu nhận lời, bà mất gì?"},
+        {"who": 1, "text": "Le droit de rater le suivant. Un auteur couronné se relit avec les yeux du jury ; il rature là où il osait.", "translation": "Quyền được viết hỏng cuốn sau. Một tác giả đã đăng quang sẽ đọc lại mình bằng con mắt ban giám khảo; gạch xóa ở chỗ trước kia dám viết."},
+        {"who": 0, "text": "Votre père, ouvrier typographe, aurait-il compris ce geste ?", "translation": "Cha bà, một thợ sắp chữ, liệu có hiểu hành động này không?"},
+        {"who": 1, "text": "Il m’aurait traitée d’imbécile, puis il aurait composé la nouvelle en corps douze, sans une coquille. Il réservait ses opinions à la cuisine et son soin à l’atelier.", "translation": "Ông sẽ mắng tôi là đồ ngốc, rồi sắp chữ bản tin ấy cỡ mười hai, không một lỗi in. Ông để dành ý kiến cho gian bếp và sự chăm chút cho xưởng in."},
+        {"who": 0, "text": "Et si l’on vous proposait de nouveau le prix dans dix ans ?", "translation": "Thế nếu mười năm nữa người ta lại trao giải cho bà?"},
+        {"who": 1, "text": "J’espère avoir écrit d’ici là quelque chose d’assez mauvais pour n’être pas dérangée.", "translation": "Tôi hy vọng đến lúc đó đã viết được cái gì đủ dở để khỏi bị quấy rầy."}
+      ],
+      "questions": [
+        {"id": "fn19-0", "prompt": "Việc từ chối giải dẫn đến kết quả gì?", "answer": "Sách bán chạy hơn bao giờ hết", "distractors": ["Bà bị lãng quên", "Ban giám khảo từ chức", "Sách bị thu hồi"], "explanation": "Je n’ai jamais autant vendu."},
+        {"id": "fn19-1", "prompt": "Bà sợ mất điều gì nếu nhận giải?", "answer": "Sự tự do dám viết và dám hỏng", "distractors": ["Tiền bản quyền", "Độc giả cũ", "Thời gian yên tĩnh bên gia đình"], "explanation": "Le droit de rater le suivant… il rature là où il osait."},
+        {"id": "fn19-2", "prompt": "Theo bà, cha bà sẽ phản ứng thế nào?", "answer": "Mắng bà nhưng vẫn sắp chữ cẩn thận", "distractors": ["Tự hào về bà", "Im lặng bỏ đi", "Viết thư xin lỗi ban giám khảo"], "explanation": "Il m’aurait traitée d’imbécile, puis il aurait composé la nouvelle… sans une coquille."}
+      ] },
+    {"id": "20", "name": "Ngôi nhà bán đi", "summary": "Đoạn văn hồi tưởng",
+      "lines": [
+        {"text": "Le notaire a fait tinter les clefs, et ce bruit, que j’avais entendu mille fois sans y prêter l’oreille, m’a paru soudain d’une indiscrétion terrible.", "translation": "Viên công chứng lắc chùm chìa khóa, và âm thanh ấy, mà tôi đã nghe cả nghìn lần chẳng để tâm, bỗng có vẻ sỗ sàng khủng khiếp."},
+        {"text": "Les acheteurs, un couple aimable, mesuraient déjà les fenêtres.", "translation": "Người mua, một cặp vợ chồng dễ mến, đã đo các cửa sổ."},
+        {"text": "Ils parlaient d’abattre la cloison du fond, ignorant qu’ils condamnaient du même coup la toise où s’échelonnaient nos tailles, de 1961 à 1974.", "translation": "Họ bàn việc phá bức vách cuối nhà, không biết rằng cùng lúc ấy họ kết án luôn vạch đo ghi chiều cao của chúng tôi từng nấc, từ năm 1961 đến 1974."},
+        {"text": "J’aurais pu le leur dire ; je me suis tu, par une pudeur que je m’explique mal.", "translation": "Tôi có thể nói với họ; tôi đã im lặng, vì một sự ý tứ mà chính tôi khó giải thích."},
+        {"text": "Peut-être craignais-je qu’ils ne proposent, par gentillesse, de la conserver.", "translation": "Có lẽ tôi sợ rằng vì tử tế họ sẽ đề nghị giữ nó lại."},
+        {"text": "Rien ne m’eût été plus cruel que de savoir notre enfance épargnée par politesse, entre un radiateur et un porte-manteau.", "translation": "Không gì tàn nhẫn với tôi hơn là biết tuổi thơ của chúng tôi được tha vì phép lịch sự, giữa một cái lò sưởi và một cái mắc áo."},
+        {"text": "Nous avons signé. Dehors, le tilleul, qui n’était mentionné nulle part dans l’acte, continuait de sentir bon pour tout le monde.", "translation": "Chúng tôi ký. Bên ngoài, cây đoạn, không được nhắc đến ở đâu trong văn bản, vẫn tỏa hương cho tất cả mọi người."},
+        {"text": "Je n’ai pas pleuré. J’ai seulement remarqué, en cherchant mon chemin vers la gare, que je prenais celui de l’école.", "translation": "Tôi không khóc. Tôi chỉ nhận ra, khi tìm đường ra ga, rằng mình đang đi con đường tới trường."}
+      ],
+      "questions": [
+        {"id": "fn20-0", "prompt": "Bức vách có gì đặc biệt với người kể?", "answer": "Vạch ghi chiều cao thời nhỏ", "distractors": ["Bức tranh của mẹ", "Chỗ giấu thư", "Chữ ký của người xây"], "explanation": "La toise où s’échelonnaient nos tailles."},
+        {"id": "fn20-1", "prompt": "Vì sao người kể không nói với người mua?", "answer": "Sợ họ giữ lại vì thương hại", "distractors": ["Sợ họ không mua nữa", "Ghét họ", "Đã quên mất"], "explanation": "Peut-être craignais-je qu’ils ne proposent, par gentillesse, de la conserver."},
+        {"id": "fn20-2", "prompt": "Chi tiết cuối bài cho thấy điều gì?", "answer": "Người kể vẫn sống trong ký ức tuổi thơ", "distractors": ["Người kể lỡ tàu", "Thành phố đã thay đổi nhiều", "Người kể sẽ quay lại mua nhà"], "explanation": "Đi ra ga mà lại theo đường tới trường: je prenais celui de l’école."}
+      ] }
+  ]
+}

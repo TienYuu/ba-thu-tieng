@@ -23,7 +23,7 @@ function languageTable({ meta, path }) {
   return `<h2>${meta.name}</h2><table class="progress">${path.levels.map(level => line(level.name, level.ids)).join('')}</table>
     <h3>${t('stats.byPart')}</h3><table class="progress">${meta.groups.map(group => line(group.name, findItems({ lang: meta.id, group: group.id, skill: 'choice' }))).join('')}
     ${line(t('stats.drawing'), findItems({ lang: meta.id, skill: 'draw' }))}${line(t('stats.typing'), findItems({ lang: meta.id, skill: 'type' }))}${line(t('stats.building'), findItems({ lang: meta.id, skill: 'build' }))}${line(t('stats.speaking'), findItems({ lang: meta.id, skill: 'speak' }))}
-    ${line(t('stats.reading'), findItems({ lang: meta.id, skill: 'read' }))}</table>`;
+    ${line(t('stats.reading'), findItems({ lang: meta.id, skill: 'read' }))}${line(t('stats.hearing'), findItems({ lang: meta.id, skill: 'hear' }))}</table>`;
 }
 /** Thứ tiếng đang học hoặc đã từng học. */
 const shownLanguages = () => allLanguages().filter(({ meta }) => isEnabled(meta.id) || findItems({ lang: meta.id }).some(isSeen));

@@ -5,6 +5,7 @@ import { pick, pickIndex, shuffle, stripStress } from '../core/util.js';
 import { createDialogues } from './dialogues.js';
 import { askBlank, blankItems } from './grammar.js';
 import { grammarFor } from './practice.js';
+import { createListenings } from './listening.js';
 import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences, sentencesFor } from './sentences.js';
@@ -12,7 +13,7 @@ import { blankAfter, choice, distractors } from './shared.js';
 import { createSpeaking, createSpeechCheck } from './speaking.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', keyboard: 'keyboard.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', letters: 'letters.json', grammar: 'grammar.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', listening: 'listening.json', confusable: 'confusable.json', keyboard: 'keyboard.json', levels: 'levels.json' };
 
 export async function createRussian() {
   const data = await loadLanguageData('ru', FILES);
@@ -29,6 +30,7 @@ export async function createRussian() {
   const speaking = createSpeaking(words);
   const dialogues = createDialogues(data.dialogues);
   const readings = createReadings(data.readings, data.classics, words.words);
+  const listenings = createListenings(data.listening);
 
   /** Từ để gõ: từ ví dụ của bảng chữ cái, rồi tới động từ nguyên thể. */
   const starterWords = [
@@ -48,10 +50,10 @@ export async function createRussian() {
     ...words.items,
     ...words.words.map(word => typedWord(word, word.id.replace('rw-', 'rtw-'), word.id, 'word')),
     ...blankItems(topics, () => 'grammar'),
-    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items,
+    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items, ...listenings.items,
   ];
   const tenseItems = tense => items.filter(item => item.group === tense.id && item.skill === 'choice').map(item => item.id);
-  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, dialogues, readings });
+  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, dialogues, readings, listenings });
 
   const explainLetter = letter => [t('explain.letter', { ...letter, char: `${letter.upper} ${letter.lower}` }), letter.note].filter(Boolean).join(' ');
   const pairOf = letter => `${letter.upper} ${letter.lower}`;
@@ -108,7 +110,7 @@ export async function createRussian() {
     return skill === 'type' ? { ...base, type: 'type', answer } : choice(answer, wrong, base);
   }
 
-  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question };
+  const askers = { letter: askLetter, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question, listening: listenings.question };
   const newItems = count => unseen(path.inOrder([...lettersByGroup.map(letter => letter.id), ...words.items.map(item => item.id)])).slice(0, count);
 
   return {
@@ -124,7 +126,7 @@ export async function createRussian() {
       return [{ key: 'ru', name: data.meta.name, detail: t(isLetter ? 'plan.ruLetters' : extra.length ? 'plan.withGrammar' : 'plan.ruWords', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] }];
     },
     vocabularies: { words }, checkSpeech: createSpeechCheck(data.meta),
-    dialogues, readings, topics, letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
+    dialogues, readings, listenings, topics, letters, letterGroups: data.letters.groups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings,
     keyboard: data.keyboard.rows,
   };
 }

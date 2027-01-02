@@ -15,7 +15,7 @@ import { practicePages } from './practice.js';
 import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['path', 'sounds', 'tenses', 'words', 'grammar', 'practice', 'classics'];
+const SECTIONS = ['path', 'sounds', 'tenses', 'words', 'grammar', 'practice', 'listening', 'classics'];
 
 export function createFrenchScreen(language) {
   const { meta, sounds, soundGroups, tenses, verbs, conjugate, joined } = language;
@@ -29,7 +29,7 @@ export function createFrenchScreen(language) {
   const section = () => tab('fr.section', SECTIONS[0]);
   const soundsIn = group => sounds.filter(sound => sound.group === group).map(sound => sound.id);
   const counts = { sounds: sounds.length, tenses: tenses.length, verbs: verbs.length, words: language.vocabularies.words.words.length, topics: language.topics.length };
-  const own = { path, practice, classics };
+  const own = { path, practice, listening: practice.listenings, classics };
   const subtitle = () => own[section()]?.subtitle() ?? t(`fr.subtitles.${section()}`, counts);
 
   const pages = {
@@ -43,6 +43,7 @@ export function createFrenchScreen(language) {
     words: () => words.render() + button(t('fr.typing'), { act: 'fr.typeWords' }, { style: 'outline' }),
     grammar: grammar.render,
     practice: () => speaking.render() + practice.render(),
+    listening: practice.listenings.renderLevels,
     classics: classics.render,
   };
 

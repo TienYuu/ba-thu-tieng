@@ -5,6 +5,7 @@ import { pick, pickIndex, shuffle, unique } from '../core/util.js';
 import { createDialogues } from './dialogues.js';
 import { askBlank, blankItems } from './grammar.js';
 import { grammarFor } from './practice.js';
+import { createListenings } from './listening.js';
 import { createPath } from './path.js';
 import { createReadings } from './readings.js';
 import { createSentences, sentencesFor } from './sentences.js';
@@ -12,7 +13,7 @@ import { BLANK, choice, distractors, lines } from './shared.js';
 import { createSpeaking, createSpeechCheck } from './speaking.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', sounds: 'sounds.json', homophones: 'homophones.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', sounds: 'sounds.json', homophones: 'homophones.json', verbs: 'verbs.json', words: 'words.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', listening: 'listening.json', confusable: 'confusable.json', levels: 'levels.json' };
 const ARTICLES = /^(une?|les?|la)$/;
 /** Sau khi tách dấu: é thành e. */
 const VOWEL = /^[aeiouh\u0153]/;
@@ -32,6 +33,7 @@ export async function createFrench() {
   const speaking = createSpeaking(words);
   const dialogues = createDialogues(data.dialogues);
   const readings = createReadings(data.readings, data.classics, words.words);
+  const listenings = createListenings(data.listening);
 
   const items = [
     ...sounds.map(sound => ({ id: sound.id, group: 'sound', kind: 'sound', data: sound, skill: 'choice', listenable: true })),
@@ -42,10 +44,10 @@ export async function createFrench() {
     ...words.items,
     ...words.words.map(word => ({ id: word.id.replace('fw-', 'ftw-'), baseId: word.id, group: 'word', kind: 'typedWord', data: word, skill: 'type' })),
     ...blankItems(topics, () => 'grammar'),
-    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items,
+    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items, ...listenings.items,
   ];
   const tenseItems = tense => items.filter(item => item.group === tense.id && item.skill === 'choice').map(item => item.id);
-  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, dialogues, readings });
+  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses, tenseItems, dialogues, readings, listenings });
 
   function askSound({ data: sound }, { listen }) {
     const base = { say: sound.example, explanation: lines(t('explain.sound', sound), sound.note) };
@@ -97,7 +99,7 @@ export async function createFrench() {
     return skill === 'type' ? { ...base, type: 'type', answer } : choice(answer, wrongForms(verb, tense, answer, index), base);
   }
 
-  const askers = { sound: askSound, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question };
+  const askers = { sound: askSound, typedWord: askTypedWord, verb: askVerb, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question, listening: listenings.question };
 
   return {
     meta: data.meta,
@@ -111,7 +113,7 @@ export async function createFrench() {
       return [{ key: 'fr', name: data.meta.name, detail: t(isSound ? 'plan.frSounds' : extra.length ? 'plan.withGrammar' : 'plan.newWords', { count: ids.length, extra: extra.length }), ids, extra: [...extra, ...sentencesFor(ids)] }];
     },
     vocabularies: { words }, checkSpeech: createSpeechCheck(data.meta, data.homophones),
-    dialogues, readings, topics, sounds, soundGroups, tenses, verbs, joined,
+    dialogues, readings, listenings, topics, sounds, soundGroups, tenses, verbs, joined,
     conjugate: (verb, tense) => table[tense.id](verb),
     keyboard: data.meta.keyboard,
   };

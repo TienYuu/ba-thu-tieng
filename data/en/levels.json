@@ -4,7 +4,8 @@
       {"id":"a0-1","name":"Chào hỏi","items":["eb-hello","eb-goodbye","eb-please","eb-thank-you","eb-sorry","eb-excuse-me","eb-welcome","eb-yes","eb-no","eb-name","eb-friend","eb-nice"],"dialogues":["0"]},
       {"id":"a0-2","name":"Số đếm và ngày","items":["eb-one","eb-two","eb-three","eb-four","eb-five","eb-six","eb-seven","eb-eight","eb-nine","eb-ten","eb-today","eb-tomorrow"]},
       {"id":"a0-3","name":"Người và gia đình","items":["eb-family","eb-mother","eb-father","eb-brother","eb-sister","eb-child","eb-man","eb-woman","eb-baby","eb-teacher","eb-student","eb-doctor"],"grammar":["23"]},
-      {"id":"a0-4","name":"Đồ vật trong nhà","items":["eb-house","eb-room","eb-door","eb-window","eb-table","eb-chair","eb-bed","eb-book","eb-pen","eb-phone","eb-bag","eb-water"],"readings":["15"]}
+      {"id":"a0-4","name":"Đồ vật trong nhà","items":["eb-house","eb-room","eb-door","eb-window","eb-table","eb-chair","eb-bed","eb-book","eb-pen","eb-phone","eb-bag","eb-water"],"readings":["15"]},
+      {"id":"a0-listening","name":"Bài nghe dài","listenings":["0","1","2"]}
     ]},
     {"id":"a1","name":"A1","summary":"Việc hằng ngày, there is, can, thì hiện tại","lessons":[
       {"id":"a1-1","name":"Ăn uống","items":["eb-rice","eb-bread","eb-meat","eb-fish","eb-egg","eb-fruit","eb-vegetable","eb-milk","eb-coffee","eb-tea","eb-breakfast","eb-dinner"],"dialogues":["1"]},
@@ -15,6 +16,7 @@
       {"id":"a1-6","name":"Cơ thể và quần áo","items":["eb-head","eb-hand","eb-eye","eb-foot","eb-hair","eb-face","eb-tooth","eb-sick","eb-shirt","eb-shoes","eb-hat","eb-dress"],"grammar":["26"]},
       {"id":"a1-7","name":"Thiên nhiên và đi lại","items":["eb-sun","eb-rain","eb-wind","eb-tree","eb-river","eb-sea","eb-bus","eb-train","eb-car","eb-bicycle","eb-dog","eb-cat"],"readings":["17"]},
       {"id":"a1-8","name":"Động từ hay dùng","items":["eb-go","eb-come","eb-buy","eb-give","eb-take","eb-open","eb-close","eb-help","eb-like","eb-want","eb-know","eb-live"],"tenses":["eu1"]},
+      {"id":"a1-listening","name":"Bài nghe dài","listenings":["3","4","5"]},
       {"id":"a1-classics","name":"Ngụ ngôn dễ đọc","readings":["c32","c33"]}
     ]},
     {"id":"a2","name":"A2","summary":"Từ nền tảng, thì cơ bản","lessons":[
@@ -32,6 +34,7 @@
       {"id":"a2-12","name":"Động từ hay dùng","items":["eb-wait","eb-meet","eb-talk","eb-ask","eb-answer","eb-think","eb-feel","eb-learn","eb-teach","eb-forget","eb-send","eb-bring","eb-lose"]},
       {"id":"a2-13","name":"Tính từ và trạng từ","items":["eb-easy","eb-difficult","eb-expensive","eb-fast","eb-slow","eb-clean","eb-dirty","eb-heavy","eb-empty","eb-often","eb-sometimes","eb-usually","eb-together"]},
       {"id":"a2-14","name":"Giải trí và thời gian rảnh","items":["eb-music","eb-song","eb-movie","eb-game","eb-team","eb-party","eb-birthday","eb-gift","eb-museum","eb-theater","eb-hobby","eb-weekend","eb-swim"]},
+      {"id":"a2-listening","name":"Bài nghe dài","listenings":["6","7","8"]},
       {"id":"a2-classics","name":"Tác phẩm kinh điển","readings":["c0","c1","c10","c11"]}
     ]},
     {"id":"b1","name":"B1","summary":"Từ TOEIC, ngữ pháp Part 5","isDefault":true,"lessons":[
@@ -50,6 +53,7 @@
       {"id":"b1-13","name":"Công nghệ và truyền thông","items":["eb-device","eb-screen","eb-password","eb-software","eb-download","eb-website","eb-connection","eb-battery","eb-machine","eb-invention","eb-article","eb-audience","eb-channel"]},
       {"id":"b1-14","name":"Sức khỏe và thay đổi","items":["eb-disease","eb-symptom","eb-treatment","eb-injury","eb-recover","eb-prevent","eb-avoid","eb-reduce","eb-increase","eb-affect","eb-develop","eb-replace","eb-balance"]},
       {"id":"b1-15","name":"Từ nối và mức độ","items":["eb-although","eb-however","eb-therefore","eb-unless","eb-instead","eb-besides","eb-especially","eb-probably","eb-recently","eb-immediately","eb-exactly","eb-almost","eb-quite"]},
+      {"id":"b1-listening","name":"Bài nghe dài","listenings":["9","10","11"]},
       {"id":"b1-classics","name":"Tác phẩm kinh điển","readings":["c2","c3","c4","c12","c13","c14"]}
     ]},
     {"id":"b2","name":"B2","summary":"Idiom, câu phức, đọc bài dài hơn","lessons":[
@@ -60,6 +64,7 @@
       {"id":"b2-5","name":"Idiom: thời gian và tiền","items":["ei-in-the-nick-of-time","ei-around-the-clock","ei-at-the-eleventh-hour","ei-once-in-a-blue-moon","ei-better-late-than-never","ei-cost-an-arm-and-a-leg","ei-break-the-bank","ei-make-ends-meet","ei-save-for-a-rainy-day","ei-time-flies","ei-kill-time","ei-on-the-dot","ei-in-the-long-run","ei-from-scratch","ei-in-full-swing","ei-on-a-shoestring"],"tenses":["eu10"],"readings":["3"]},
       {"id":"b2-6","name":"Idiom: cảm xúc và con người","items":["ei-under-the-weather","ei-on-cloud-nine","ei-butterflies-in-your-stomach","ei-get-cold-feet","ei-lose-your-temper","ei-keep-your-chin-up","ei-a-couch-potato","ei-a-night-owl","ei-an-early-bird","ei-give-someone-the-cold-shoulder","ei-pull-someone-s-leg","ei-break-the-ice","ei-hit-it-off","ei-a-shoulder-to-cry-on","ei-a-heart-of-gold","ei-bite-your-tongue","ei-jump-to-conclusions","ei-in-the-same-boat"],"tenses":["eu7"]},
       {"id":"b2-7","name":"Idiom: đời thường","items":["ei-a-piece-of-cake","ei-break-a-leg","ei-hit-the-books","ei-hit-the-sack","ei-beat-around-the-bush","ei-let-the-cat-out-of-the-bag","ei-spill-the-beans","ei-kill-two-birds-with-one-stone","ei-rain-cats-and-dogs","ei-the-tip-of-the-iceberg","ei-add-fuel-to-the-fire","ei-a-blessing-in-disguise","ei-the-last-straw","ei-turn-over-a-new-leaf","ei-speak-of-the-devil","ei-not-rocket-science","ei-a-wild-goose-chase","ei-miss-the-boat","ei-bite-off-more-than-you-can-chew","ei-the-ball-is-in-your-court","ei-face-the-music","ei-a-drop-in-the-ocean","ei-cross-that-bridge-when-you-come-to-it","ei-take-it-with-a-grain-of-salt"],"grammar":["10"],"tenses":["eu11"]},
+      {"id":"b2-listening","name":"Bài nghe dài","listenings":["12","13","14"]},
       {"id":"b2-classics","name":"Tác phẩm kinh điển","readings":["c5","c6","c15","c16","c17","c28","c29","c18","c30","c31","c19"]}
     ]},
     {"id":"c1","name":"C1","summary":"Từ học thuật và kinh doanh, câu trang trọng","lessons":[
@@ -71,6 +76,7 @@
       {"id":"c1-6","name":"Xã hội và tranh luận","items":["eb-equality","eb-justice","eb-liberty","eb-dignity","eb-prejudice","eb-controversy","eb-assert","eb-refute","eb-concede","eb-perspective","eb-profound","eb-legacy"],"grammar":["18"],"dialogues":["10"]},
       {"id":"c1-7","name":"Khung cảnh và không khí","items":["eb-bleak","eb-desolate","eb-serene","eb-radiant","eb-eerie","eb-barren","eb-lush","eb-immense","eb-fleeting","eb-relentless","eb-gloomy","eb-faint"]},
       {"id":"c1-8","name":"Suy nghĩ và hành động","items":["eb-contemplate","eb-linger","eb-wander","eb-conceal","eb-reveal","eb-yearn","eb-despise","eb-cherish","eb-endure","eb-provoke","eb-shatter","eb-strive"],"grammar":["19"]},
+      {"id":"c1-listening","name":"Bài nghe dài","listenings":["15","16","17"]},
       {"id":"c1-classics","name":"Tác phẩm kinh điển","readings":["c8","c9","c27"]}
     ]},
     {"id":"c2","name":"C2","summary":"Sắc thái tinh tế, văn chương, lập luận sắc bén","lessons":[
@@ -82,6 +88,7 @@
       {"id":"c2-6","name":"Nói năng tinh tế","items":["ei-the-elephant-in-the-room","ei-split-hairs","ei-move-the-goalposts","ei-play-devils-advocate","ei-a-double-edged-sword","ei-cut-to-the-chase","ei-read-between-the-lines","ei-a-foregone-conclusion","ei-open-a-can-of-worms","ei-in-a-nutshell","ei-a-storm-in-a-teacup","ei-keep-someone-at-arms-length"]},
       {"id":"c2-7","name":"Tư duy và tri thức","items":["eb-empirical","eb-esoteric","eb-corollary","eb-dichotomy","eb-epitome","eb-tacit","eb-salient","eb-inherent","eb-pragmatic","eb-cognizant","eb-conundrum","eb-anomaly"],"dialogues":["12"]},
       {"id":"c2-8","name":"Hành động và quan hệ","items":["eb-relinquish","eb-instigate","eb-placate","eb-vindicate","eb-languish","eb-scoff","eb-berate","eb-ostracize","eb-reminisce","eb-squander","eb-bolster","eb-thwart"]},
+      {"id":"c2-listening","name":"Bài nghe dài","listenings":["18","19","20"]},
       {"id":"c2-classics","name":"Dickens, Thoreau, Shakespeare","readings":["c7","c25","c26"]},
       {"id":"c2-novels","name":"Tiểu thuyết kinh điển","readings":["c20","c21","c22","c23","c24"]}
     ]}

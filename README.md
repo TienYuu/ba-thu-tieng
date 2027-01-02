@@ -8,6 +8,7 @@ App tự học tiếng Trung, Nga, Anh, Pháp và Nhật cho người Việt, ch
 - **Tiếng Pháp:** phát âm, 624 từ kèm mạo từ từ nhập môn tới C2, tám thì với bảng chia động từ, ngữ pháp, bàn phím chữ có dấu, hội thoại và bài đọc
 - **Tiếng Nhật:** hiragana, katakana, 445 kanji kèm âm Hán Việt, tập viết theo thứ tự nét, 624 từ từ nhập môn tới C2 (N5 tới N1 và hơn), mười một thể động từ, bàn phím kana, ngữ pháp, hội thoại, bài đọc có furigana
 - **Kinh điển:** 94 bài thơ, truyện và đoạn văn nổi tiếng đã hết bản quyền (Lỗ Tấn, Dostoevsky, Chekhov, Shakespeare, Maupassant, Proust, Akutagawa, Sōseki...), có bản dịch, chú giải từng từ và câu hỏi
+- **Bài nghe dài:** 105 bài nghe có ba câu hỏi, ba bài mỗi bậc cho mỗi thứ tiếng, đọc bằng giọng của máy
 - **Chung:** lộ trình bài học theo mức độ (cả năm thứ tiếng đủ bảy bậc, từ nhập môn tới C2), ôn ngắt quãng, ghép câu, luyện nói qua micro, sổ câu sai
 
 Bản đồ file, các hàm chính, dạng dữ liệu và nhật ký thay đổi: [PROJECT_NOTES.md](PROJECT_NOTES.md).

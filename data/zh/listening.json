@@ -1,0 +1,343 @@
+{
+  "listenings": [
+    {"id": "0", "name": "Gia đình của Tiểu Vương", "summary": "Một người tự giới thiệu",
+      "lines": [
+        {"text": "你好！我叫王明，我是老师。", "translation": "Xin chào! Tôi tên là Vương Minh, tôi là giáo viên.", "pinyin": "Nǐ hǎo! Wǒ jiào Wáng Míng, wǒ shì lǎoshī."},
+        {"text": "我家有四个人：爸爸、妈妈、姐姐和我。", "translation": "Nhà tôi có bốn người: bố, mẹ, chị gái và tôi.", "pinyin": "Wǒ jiā yǒu sì gè rén: bàba, māma, jiějie hé wǒ."},
+        {"text": "我爸爸是医生，我妈妈也是老师。", "translation": "Bố tôi là bác sĩ, mẹ tôi cũng là giáo viên.", "pinyin": "Wǒ bàba shì yīshēng, wǒ māma yě shì lǎoshī."},
+        {"text": "我姐姐是学生，她在北京学习。", "translation": "Chị tôi là sinh viên, chị ấy học ở Bắc Kinh.", "pinyin": "Wǒ jiějie shì xuésheng, tā zài Běijīng xuéxí."},
+        {"text": "我很爱我的家。谢谢！", "translation": "Tôi rất yêu gia đình mình. Cảm ơn!", "pinyin": "Wǒ hěn ài wǒ de jiā. Xièxie!"}
+      ],
+      "questions": [
+        {"id": "zn0-0", "prompt": "Nhà Vương Minh có mấy người?", "answer": "Bốn người", "distractors": ["Ba người", "Năm người", "Sáu người"], "explanation": "我家有四个人: nhà tôi có bốn người."},
+        {"id": "zn0-1", "prompt": "Bố của Vương Minh làm nghề gì?", "answer": "Bác sĩ", "distractors": ["Giáo viên", "Sinh viên", "Lái xe"], "explanation": "我爸爸是医生. Giáo viên là nghề của mẹ và của Vương Minh."},
+        {"id": "zn0-2", "prompt": "Ai đang học ở Bắc Kinh?", "answer": "Chị gái", "distractors": ["Mẹ", "Vương Minh", "Bố"], "explanation": "我姐姐是学生，她在北京学习."}
+      ] },
+    {"id": "1", "name": "Gặp nhau ở trường", "summary": "Hai sinh viên làm quen", "speakers": ["Lý Na", "Nam"],
+      "lines": [
+        {"who": 0, "text": "你好！你叫什么名字？", "translation": "Chào bạn! Bạn tên là gì?", "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?"},
+        {"who": 1, "text": "你好！我叫阿南。你呢？", "translation": "Chào bạn! Mình tên là Nam. Còn bạn?", "pinyin": "Nǐ hǎo! Wǒ jiào Ā Nán. Nǐ ne?"},
+        {"who": 0, "text": "我叫李娜。你是中国人吗？", "translation": "Mình tên là Lý Na. Bạn là người Trung Quốc à?", "pinyin": "Wǒ jiào Lǐ Nà. Nǐ shì Zhōngguó rén ma?"},
+        {"who": 1, "text": "不是，我是越南人。你是老师吗？", "translation": "Không, mình là người Việt Nam. Bạn là giáo viên à?", "pinyin": "Bú shì, wǒ shì Yuènán rén. Nǐ shì lǎoshī ma?"},
+        {"who": 0, "text": "不是，我也是学生。他是我们的老师。", "translation": "Không, mình cũng là sinh viên. Thầy kia là giáo viên của chúng mình.", "pinyin": "Bú shì, wǒ yě shì xuésheng. Tā shì wǒmen de lǎoshī."},
+        {"who": 1, "text": "好，谢谢你！再见！", "translation": "Được, cảm ơn bạn! Tạm biệt!", "pinyin": "Hǎo, xièxie nǐ! Zàijiàn!"},
+        {"who": 0, "text": "再见！", "translation": "Tạm biệt!", "pinyin": "Zàijiàn!"}
+      ],
+      "questions": [
+        {"id": "zn1-0", "prompt": "Nam là người nước nào?", "answer": "Việt Nam", "distractors": ["Trung Quốc", "Nhật Bản", "Hàn Quốc"], "explanation": "我是越南人: mình là người Việt Nam."},
+        {"id": "zn1-1", "prompt": "Lý Na làm gì?", "answer": "Là sinh viên", "distractors": ["Là giáo viên", "Là bác sĩ", "Là nhân viên"], "explanation": "我也是学生: mình cũng là sinh viên."},
+        {"id": "zn1-2", "prompt": "Cuối bài, Lý Na chỉ cho Nam biết ai?", "answer": "Giáo viên của hai người", "distractors": ["Bạn của Lý Na", "Bố của Lý Na", "Một sinh viên mới đến lớp"], "explanation": "他是我们的老师: người đó là giáo viên của chúng mình."}
+      ] },
+    {"id": "2", "name": "Cuốn sách này của ai?", "summary": "Hỏi về đồ vật trong lớp", "speakers": ["Giáo viên", "Học sinh"],
+      "lines": [
+        {"who": 0, "text": "这是谁的书？", "translation": "Đây là sách của ai?", "pinyin": "Zhè shì shéi de shū?"},
+        {"who": 1, "text": "这是小明的书。", "translation": "Đây là sách của Tiểu Minh.", "pinyin": "Zhè shì Xiǎo Míng de shū."},
+        {"who": 0, "text": "那个杯子也是小明的吗？", "translation": "Cái cốc kia cũng của Tiểu Minh à?", "pinyin": "Nàge bēizi yě shì Xiǎo Míng de ma?"},
+        {"who": 1, "text": "不是，那个杯子是我的。", "translation": "Không ạ, cái cốc kia là của em.", "pinyin": "Bú shì, nàge bēizi shì wǒ de."},
+        {"who": 0, "text": "小明在哪儿？", "translation": "Tiểu Minh ở đâu?", "pinyin": "Xiǎo Míng zài nǎr?"},
+        {"who": 1, "text": "他在家。他今天不来学校。", "translation": "Bạn ấy ở nhà. Hôm nay bạn ấy không đến trường.", "pinyin": "Tā zài jiā. Tā jīntiān bù lái xuéxiào."},
+        {"who": 0, "text": "好，谢谢你。", "translation": "Được rồi, cảm ơn em.", "pinyin": "Hǎo, xièxie nǐ."}
+      ],
+      "questions": [
+        {"id": "zn2-0", "prompt": "Cuốn sách là của ai?", "answer": "Tiểu Minh", "distractors": ["Giáo viên", "Học sinh đang nói", "Bạn của giáo viên"], "explanation": "这是小明的书."},
+        {"id": "zn2-1", "prompt": "Cái cốc là của ai?", "answer": "Học sinh đang nói", "distractors": ["Tiểu Minh", "Giáo viên", "Mẹ của Tiểu Minh"], "explanation": "那个杯子是我的: cái cốc kia là của em."},
+        {"id": "zn2-2", "prompt": "Hôm nay Tiểu Minh ở đâu?", "answer": "Ở nhà", "distractors": ["Ở trường", "Ở bệnh viện", "Ở cửa hàng"], "explanation": "他在家，今天不来学校."}
+      ] },
+    {"id": "3", "name": "Tin nhắn của mẹ", "summary": "Tin nhắn thoại trong gia đình",
+      "lines": [
+        {"text": "小月，我是妈妈。你现在在学校吗？", "translation": "Tiểu Nguyệt, mẹ đây. Bây giờ con đang ở trường à?", "pinyin": "Xiǎo Yuè, wǒ shì māma. Nǐ xiànzài zài xuéxiào ma?"},
+        {"text": "今天晚上爸爸七点回家，我们七点半吃饭。", "translation": "Tối nay bố bảy giờ về nhà, bảy giờ rưỡi nhà mình ăn cơm.", "pinyin": "Jīntiān wǎnshang bàba qī diǎn huíjiā, wǒmen qī diǎn bàn chīfàn."},
+        {"text": "我想做鱼和米饭，可是家里没有水果了。", "translation": "Mẹ định làm cá với cơm, nhưng nhà hết hoa quả rồi.", "pinyin": "Wǒ xiǎng zuò yú hé mǐfàn, kěshì jiālǐ méiyǒu shuǐguǒ le."},
+        {"text": "你下课以后，去商店买一些苹果，好吗？", "translation": "Tan học con ra cửa hàng mua ít táo nhé?", "pinyin": "Nǐ xiàkè yǐhòu, qù shāngdiàn mǎi yìxiē píngguǒ, hǎo ma?"},
+        {"text": "今天下午有雨，很冷，你坐出租车回来吧。", "translation": "Chiều nay có mưa, lạnh lắm, con đi taxi về nhé.", "pinyin": "Jīntiān xiàwǔ yǒu yǔ, hěn lěng, nǐ zuò chūzūchē huílai ba."},
+        {"text": "好，晚上见！", "translation": "Thế nhé, tối gặp con!", "pinyin": "Hǎo, wǎnshang jiàn!"}
+      ],
+      "questions": [
+        {"id": "zn3-0", "prompt": "Tối nay nhà Tiểu Nguyệt ăn cơm lúc mấy giờ?", "answer": "Bảy giờ rưỡi", "distractors": ["Bảy giờ", "Sáu giờ rưỡi", "Tám giờ"], "explanation": "七点半吃饭. Bảy giờ là lúc bố về nhà."},
+        {"id": "zn3-1", "prompt": "Mẹ nhờ Tiểu Nguyệt mua gì?", "answer": "Táo", "distractors": ["Cá", "Gạo", "Trà"], "explanation": "去商店买一些苹果: ra cửa hàng mua ít táo."},
+        {"id": "zn3-2", "prompt": "Vì sao mẹ bảo Tiểu Nguyệt đi taxi?", "answer": "Vì trời mưa và lạnh", "distractors": ["Vì trường ở xa", "Vì đã muộn", "Vì không có xe buýt"], "explanation": "今天下午有雨，很冷."}
+      ] },
+    {"id": "4", "name": "Cuối tuần của Đại Vệ", "summary": "Một người kể về ngày thứ bảy",
+      "lines": [
+        {"text": "我叫大卫，我在北京工作。", "translation": "Tôi tên là Đại Vệ, tôi làm việc ở Bắc Kinh.", "pinyin": "Wǒ jiào Dàwèi, wǒ zài Běijīng gōngzuò."},
+        {"text": "星期六我不工作，上午我在家学习汉语。", "translation": "Thứ bảy tôi không đi làm, buổi sáng tôi ở nhà học tiếng Trung.", "pinyin": "Xīngqīliù wǒ bù gōngzuò, shàngwǔ wǒ zài jiā xuéxí Hànyǔ."},
+        {"text": "中午我和朋友去饭店吃饭，我们喜欢吃中国菜。", "translation": "Buổi trưa tôi đi ăn nhà hàng với bạn, chúng tôi thích món Trung Quốc.", "pinyin": "Zhōngwǔ wǒ hé péngyou qù fàndiàn chīfàn, wǒmen xǐhuan chī Zhōngguó cài."},
+        {"text": "下午我们去看电影。电影票三十五块钱，不太贵。", "translation": "Buổi chiều chúng tôi đi xem phim. Vé xem phim ba mươi lăm tệ, không đắt lắm.", "pinyin": "Xiàwǔ wǒmen qù kàn diànyǐng. Diànyǐngpiào sānshíwǔ kuài qián, bú tài guì."},
+        {"text": "晚上我给妈妈打电话，她在英国，那儿是上午。", "translation": "Buổi tối tôi gọi điện cho mẹ, mẹ tôi ở Anh, bên đó đang là buổi sáng.", "pinyin": "Wǎnshang wǒ gěi māma dǎ diànhuà, tā zài Yīngguó, nàr shì shàngwǔ."},
+        {"text": "我十一点睡觉。", "translation": "Mười một giờ tôi đi ngủ.", "pinyin": "Wǒ shíyī diǎn shuìjiào."}
+      ],
+      "questions": [
+        {"id": "zn4-0", "prompt": "Sáng thứ bảy Đại Vệ làm gì?", "answer": "Học tiếng Trung", "distractors": ["Đi làm", "Xem phim", "Gọi điện cho mẹ"], "explanation": "上午我在家学习汉语."},
+        {"id": "zn4-1", "prompt": "Vé xem phim bao nhiêu tiền?", "answer": "35 tệ", "distractors": ["25 tệ", "45 tệ", "53 tệ"], "explanation": "电影票三十五块钱."},
+        {"id": "zn4-2", "prompt": "Mẹ của Đại Vệ đang ở đâu?", "answer": "Ở Anh", "distractors": ["Ở Bắc Kinh", "Ở Mỹ", "Ở Thượng Hải"], "explanation": "她在英国: mẹ ở Anh."}
+      ] },
+    {"id": "5", "name": "Ở cửa hàng quần áo", "summary": "Khách và người bán nói chuyện", "speakers": ["Người bán", "Khách"],
+      "lines": [
+        {"who": 0, "text": "先生，您好！您想买什么？", "translation": "Chào anh! Anh muốn mua gì ạ?", "pinyin": "Xiānsheng, nín hǎo! Nín xiǎng mǎi shénme?"},
+        {"who": 1, "text": "我想买一件衣服，明天是我女儿的生日。", "translation": "Tôi muốn mua một cái áo, mai là sinh nhật con gái tôi.", "pinyin": "Wǒ xiǎng mǎi yí jiàn yīfu, míngtiān shì wǒ nǚ'ér de shēngrì."},
+        {"who": 0, "text": "她几岁了？", "translation": "Cháu mấy tuổi rồi ạ?", "pinyin": "Tā jǐ suì le?"},
+        {"who": 1, "text": "八岁。她喜欢红色的衣服。", "translation": "Tám tuổi. Cháu thích áo màu đỏ.", "pinyin": "Bā suì. Tā xǐhuan hóngsè de yīfu."},
+        {"who": 0, "text": "您看，这件怎么样？很漂亮。", "translation": "Anh xem cái này thế nào? Đẹp lắm.", "pinyin": "Nín kàn, zhè jiàn zěnmeyàng? Hěn piàoliang."},
+        {"who": 1, "text": "很好！多少钱？", "translation": "Đẹp quá! Bao nhiêu tiền?", "pinyin": "Hěn hǎo! Duōshao qián?"},
+        {"who": 0, "text": "一百二十块。", "translation": "Một trăm hai mươi tệ.", "pinyin": "Yì bǎi èrshí kuài."},
+        {"who": 1, "text": "好，我买这件。谢谢！", "translation": "Được, tôi lấy cái này. Cảm ơn!", "pinyin": "Hǎo, wǒ mǎi zhè jiàn. Xièxie!"}
+      ],
+      "questions": [
+        {"id": "zn5-0", "prompt": "Khách mua áo cho ai?", "answer": "Con gái", "distractors": ["Vợ anh ấy", "Bạn", "Mẹ"], "explanation": "明天是我女儿的生日: mai là sinh nhật con gái tôi."},
+        {"id": "zn5-1", "prompt": "Người được tặng bao nhiêu tuổi?", "answer": "Tám tuổi", "distractors": ["Sáu tuổi", "Mười tuổi", "Mười hai tuổi"], "explanation": "八岁: tám tuổi."},
+        {"id": "zn5-2", "prompt": "Cái áo giá bao nhiêu?", "answer": "120 tệ", "distractors": ["100 tệ", "112 tệ", "210 tệ"], "explanation": "一百二十块."}
+      ] },
+    {"id": "6", "name": "Thông báo trên tàu", "summary": "Loa báo ga sắp tới",
+      "lines": [
+        {"text": "各位旅客，大家好！欢迎您坐这次火车。", "translation": "Kính chào quý khách! Chào mừng quý khách đi chuyến tàu này.", "pinyin": "Gèwèi lǚkè, dàjiā hǎo! Huānyíng nín zuò zhè cì huǒchē."},
+        {"text": "火车马上就要到南京站了，请下车的旅客准备好自己的东西。", "translation": "Tàu sắp đến ga Nam Kinh, mời hành khách xuống tàu chuẩn bị sẵn đồ đạc.", "pinyin": "Huǒchē mǎshàng jiùyào dào Nánjīng Zhàn le, qǐng xiàchē de lǚkè zhǔnbèi hǎo zìjǐ de dōngxi."},
+        {"text": "现在外面正在下雨，路上请小心。", "translation": "Ngoài trời đang mưa, quý khách đi đường cẩn thận.", "pinyin": "Xiànzài wàimiàn zhèngzài xiàyǔ, lùshang qǐng xiǎoxīn."},
+        {"text": "火车在南京站停十分钟，八点二十分开车。", "translation": "Tàu dừng ở ga Nam Kinh mười phút, tám giờ hai mươi khởi hành.", "pinyin": "Huǒchē zài Nánjīng Zhàn tíng shí fēnzhōng, bā diǎn èrshí fēn kāichē."},
+        {"text": "去上海的旅客请不要下车，我们大约两个小时以后到上海。", "translation": "Hành khách đi Thượng Hải xin đừng xuống tàu, khoảng hai tiếng nữa chúng ta sẽ đến Thượng Hải.", "pinyin": "Qù Shànghǎi de lǚkè qǐng búyào xiàchē, wǒmen dàyuē liǎng gè xiǎoshí yǐhòu dào Shànghǎi."},
+        {"text": "想吃东西的旅客，可以去五号车厢，那里有热菜、面条和咖啡。", "translation": "Hành khách muốn ăn gì có thể đến toa số năm, ở đó có món nóng, mì và cà phê.", "pinyin": "Xiǎng chī dōngxi de lǚkè, kěyǐ qù wǔ hào chēxiāng, nàli yǒu rè cài, miàntiáo hé kāfēi."},
+        {"text": "谢谢大家！", "translation": "Xin cảm ơn quý khách!", "pinyin": "Xièxie dàjiā!"}
+      ],
+      "questions": [
+        {"id": "zn6-0", "prompt": "Tàu sắp đến ga nào?", "answer": "Nam Kinh", "distractors": ["Thượng Hải", "Bắc Kinh", "Tây An"], "explanation": "火车马上就要到南京站了."},
+        {"id": "zn6-1", "prompt": "Tàu dừng bao lâu?", "answer": "Mười phút", "distractors": ["Năm phút", "Hai mươi phút", "Hai tiếng"], "explanation": "停十分钟. Hai mươi là phút khởi hành, hai tiếng là thời gian tới Thượng Hải."},
+        {"id": "zn6-2", "prompt": "Toa số năm có gì?", "answer": "Đồ ăn và cà phê", "distractors": ["Chỗ nghỉ", "Chỗ để hành lý", "Nhà vệ sinh"], "explanation": "五号车厢有热菜、面条和咖啡."}
+      ] },
+    {"id": "7", "name": "Dự báo thời tiết", "summary": "Thời tiết ba ngày tới",
+      "lines": [
+        {"text": "大家早上好，现在告诉大家这几天的天气。", "translation": "Chào buổi sáng, bây giờ xin báo cho mọi người thời tiết mấy ngày tới.", "pinyin": "Dàjiā zǎoshang hǎo, xiànzài gàosu dàjiā zhè jǐ tiān de tiānqì."},
+        {"text": "今天是晴天，最高二十六度，不冷也不热，可以出去运动。", "translation": "Hôm nay trời nắng, cao nhất hai mươi sáu độ, không lạnh cũng không nóng, có thể ra ngoài vận động.", "pinyin": "Jīntiān shì qíngtiān, zuìgāo èrshíliù dù, bù lěng yě bú rè, kěyǐ chūqù yùndòng."},
+        {"text": "明天上午是阴天，下午可能会下雨，出门的时候别忘了带雨伞。", "translation": "Sáng mai trời âm u, chiều có thể có mưa, ra ngoài đừng quên mang ô.", "pinyin": "Míngtiān shàngwǔ shì yīntiān, xiàwǔ kěnéng huì xiàyǔ, chūmén de shíhou bié wàng le dài yǔsǎn."},
+        {"text": "星期五比明天更冷，最高只有十五度。", "translation": "Thứ sáu còn lạnh hơn ngày mai, cao nhất chỉ mười lăm độ.", "pinyin": "Xīngqīwǔ bǐ míngtiān gèng lěng, zuìgāo zhǐyǒu shíwǔ dù."},
+        {"text": "因为天气变化很快，所以请大家多穿一点儿衣服，小心生病。", "translation": "Vì thời tiết thay đổi nhanh nên mọi người hãy mặc thêm áo, cẩn thận kẻo ốm.", "pinyin": "Yīnwèi tiānqì biànhuà hěn kuài, suǒyǐ qǐng dàjiā duō chuān yìdiǎnr yīfu, xiǎoxīn shēngbìng."},
+        {"text": "星期六天气会好起来，您可以和家人一起去公园玩儿。", "translation": "Thứ bảy trời sẽ đẹp trở lại, bạn có thể cùng gia đình đi chơi công viên.", "pinyin": "Xīngqīliù tiānqì huì hǎo qǐlai, nín kěyǐ hé jiārén yìqǐ qù gōngyuán wánr."}
+      ],
+      "questions": [
+        {"id": "zn7-0", "prompt": "Ngày nào cần mang ô?", "answer": "Ngày mai", "distractors": ["Hôm nay", "Thứ sáu", "Thứ bảy"], "explanation": "明天下午可能会下雨，别忘了带雨伞."},
+        {"id": "zn7-1", "prompt": "Thứ sáu thời tiết thế nào?", "answer": "Lạnh, cao nhất 15 độ", "distractors": ["Nắng, cao nhất 26 độ", "Nóng hơn hôm nay", "Có tuyết"], "explanation": "星期五更冷，最高只有十五度."},
+        {"id": "zn7-2", "prompt": "Bản tin gợi ý làm gì vào thứ bảy?", "answer": "Đi công viên cùng gia đình", "distractors": ["Ở nhà nghỉ ngơi vì trời lạnh", "Đi bệnh viện khám", "Mua áo ấm"], "explanation": "星期六可以和家人一起去公园玩儿."}
+      ] },
+    {"id": "8", "name": "Đồng nghiệp bị ốm", "summary": "Hai người nói chuyện ở văn phòng", "speakers": ["Đồng nghiệp", "Tiểu Trương"],
+      "lines": [
+        {"who": 0, "text": "小张，你昨天怎么没来上班？", "translation": "Tiểu Trương, sao hôm qua cậu không đi làm?", "pinyin": "Xiǎo Zhāng, nǐ zuótiān zěnme méi lái shàngbān?"},
+        {"who": 1, "text": "我生病了，头疼，在家睡了一天。", "translation": "Tớ ốm, đau đầu, ở nhà ngủ cả ngày.", "pinyin": "Wǒ shēngbìng le, tóuténg, zài jiā shuì le yì tiān."},
+        {"who": 0, "text": "去医院看医生了吗？", "translation": "Đã đi bệnh viện khám chưa?", "pinyin": "Qù yīyuàn kàn yīshēng le ma?"},
+        {"who": 1, "text": "没去。我妻子给我买了药，吃了以后就好多了。", "translation": "Chưa. Vợ tớ mua thuốc cho, uống xong thì đỡ nhiều rồi.", "pinyin": "Méi qù. Wǒ qīzi gěi wǒ mǎi le yào, chī le yǐhòu jiù hǎoduō le."},
+        {"who": 0, "text": "那就好。你知道吗？今天下午的会不开了。", "translation": "Thế thì tốt. Cậu biết không? Cuộc họp chiều nay không họp nữa.", "pinyin": "Nà jiù hǎo. Nǐ zhīdào ma? Jīntiān xiàwǔ de huì bù kāi le."},
+        {"who": 1, "text": "真的吗？为什么？", "translation": "Thật à? Sao thế?", "pinyin": "Zhēnde ma? Wèishénme?"},
+        {"who": 0, "text": "因为经理去机场接客人了，所以明天上午九点再开。", "translation": "Vì giám đốc ra sân bay đón khách, nên chín giờ sáng mai mới họp.", "pinyin": "Yīnwèi jīnglǐ qù jīchǎng jiē kèrén le, suǒyǐ míngtiān shàngwǔ jiǔ diǎn zài kāi."},
+        {"who": 1, "text": "太好了，我还没准备好呢。", "translation": "Tốt quá, tớ còn chưa chuẩn bị xong.", "pinyin": "Tài hǎo le, wǒ hái méi zhǔnbèi hǎo ne."},
+        {"who": 0, "text": "你今天早点儿回家休息吧，多喝水。", "translation": "Hôm nay cậu về sớm nghỉ đi, uống nhiều nước vào.", "pinyin": "Nǐ jīntiān zǎodiǎnr huíjiā xiūxi ba, duō hē shuǐ."}
+      ],
+      "questions": [
+        {"id": "zn8-0", "prompt": "Hôm qua Tiểu Trương làm gì?", "answer": "Ở nhà ngủ", "distractors": ["Đi bệnh viện", "Đi làm", "Ra sân bay"], "explanation": "在家睡了一天. Anh ấy không đi bệnh viện (没去)."},
+        {"id": "zn8-1", "prompt": "Vì sao cuộc họp bị hoãn?", "answer": "Giám đốc ra sân bay đón khách", "distractors": ["Giám đốc bị ốm", "Tiểu Trương chưa chuẩn bị xong", "Phòng họp đang có người"], "explanation": "经理去机场接客人了."},
+        {"id": "zn8-2", "prompt": "Khi nào họp lại?", "answer": "Chín giờ sáng mai", "distractors": ["Chiều nay", "Chín giờ tối nay", "Chiều mai"], "explanation": "明天上午九点再开."}
+      ] },
+    {"id": "9", "name": "Thông báo của thư viện", "summary": "Giờ mở cửa và quy định mới",
+      "lines": [
+        {"text": "各位同学，你们好。图书馆从下星期一开始改变开门时间。", "translation": "Chào các bạn sinh viên. Từ thứ hai tuần sau thư viện sẽ thay đổi giờ mở cửa.", "pinyin": "Gèwèi tóngxué, nǐmen hǎo. Túshūguǎn cóng xià xīngqīyī kāishǐ gǎibiàn kāimén shíjiān."},
+        {"text": "星期一到星期五，早上八点开门，晚上十点关门。", "translation": "Thứ hai đến thứ sáu, tám giờ sáng mở cửa, mười giờ tối đóng cửa.", "pinyin": "Xīngqīyī dào xīngqīwǔ, zǎoshang bā diǎn kāimén, wǎnshang shí diǎn guānmén."},
+        {"text": "周末上午不开，下午一点才开门，六点关门。", "translation": "Cuối tuần buổi sáng không mở, một giờ chiều mới mở cửa, sáu giờ đóng cửa.", "pinyin": "Zhōumò shàngwǔ bù kāi, xiàwǔ yì diǎn cái kāimén, liù diǎn guānmén."},
+        {"text": "为了让大家安静地学习，请把手机关上或者放在包里。", "translation": "Để mọi người học trong yên tĩnh, xin hãy tắt điện thoại hoặc cất trong túi.", "pinyin": "Wèile ràng dàjiā ānjìng de xuéxí, qǐng bǎ shǒujī guānshàng huòzhě fàng zài bāo li."},
+        {"text": "如果需要打电话，请到一楼的休息区去。", "translation": "Nếu cần gọi điện, xin xuống khu nghỉ ở tầng một.", "pinyin": "Rúguǒ xūyào dǎ diànhuà, qǐng dào yī lóu de xiūxi qū qù."},
+        {"text": "每个同学一次可以借五本书，借的时间是一个月。", "translation": "Mỗi bạn một lần được mượn năm cuốn sách, thời hạn mượn là một tháng.", "pinyin": "Měigè tóngxué yí cì kěyǐ jiè wǔ běn shū, jiè de shíjiān shì yí gè yuè."},
+        {"text": "如果一个月以后还没看完，可以在网上再借两个星期，不用来图书馆。", "translation": "Nếu sau một tháng vẫn chưa đọc xong, có thể lên mạng mượn thêm hai tuần, không cần đến thư viện.", "pinyin": "Rúguǒ yí gè yuè yǐhòu hái méi kàn wán, kěyǐ zài wǎngshàng zài jiè liǎng gè xīngqī, bú yòng lái túshūguǎn."},
+        {"text": "最后，请大家注意：三楼的电梯坏了，这两天请走楼梯。", "translation": "Cuối cùng, xin các bạn lưu ý: thang máy ở tầng ba bị hỏng, hai hôm nay xin đi thang bộ.", "pinyin": "Zuìhòu, qǐng dàjiā zhùyì: sān lóu de diàntī huài le, zhè liǎng tiān qǐng zǒu lóutī."}
+      ],
+      "questions": [
+        {"id": "zn9-0", "prompt": "Chủ nhật thư viện mở cửa lúc mấy giờ?", "answer": "Một giờ chiều", "distractors": ["Tám giờ sáng", "Mười giờ sáng", "Sáu giờ chiều"], "explanation": "周末下午一点才开门，六点关门."},
+        {"id": "zn9-1", "prompt": "Muốn mượn sách thêm hai tuần thì làm thế nào?", "answer": "Gia hạn trên mạng", "distractors": ["Mang sách đến thư viện", "Gọi điện thoại", "Xuống quầy ở tầng một"], "explanation": "可以在网上再借两个星期，不用来图书馆."},
+        {"id": "zn9-2", "prompt": "Hai hôm nay có gì bất tiện?", "answer": "Thang máy bị hỏng", "distractors": ["Mạng bị hỏng", "Khu nghỉ đóng cửa", "Không được mượn sách"], "explanation": "三楼的电梯坏了，请走楼梯."}
+      ] },
+    {"id": "10", "name": "Tìm mèo lạc", "summary": "Tin nhắn thoại gửi hàng xóm",
+      "lines": [
+        {"text": "各位邻居，大家好，我是住在六楼的刘奶奶。", "translation": "Chào các bác hàng xóm, tôi là bà Lưu ở tầng sáu.", "pinyin": "Gèwèi línjū, dàjiā hǎo, wǒ shì zhù zài liù lóu de Liú nǎinai."},
+        {"text": "我家的猫昨天晚上不见了，我非常着急，一夜都没睡好。", "translation": "Con mèo nhà tôi tối qua không thấy đâu, tôi sốt ruột lắm, cả đêm không ngủ được.", "pinyin": "Wǒ jiā de māo zuótiān wǎnshang bújiàn le, wǒ fēicháng zháojí, yí yè dōu méi shuì hǎo."},
+        {"text": "它是一只小黑猫，只有脚是白色的，耳朵特别大。", "translation": "Nó là con mèo đen nhỏ, chỉ có chân màu trắng, tai đặc biệt to.", "pinyin": "Tā shì yì zhī xiǎo hēi māo, zhǐyǒu jiǎo shì báisè de, ěrduo tèbié dà."},
+        {"text": "昨天送水的人来的时候，我忘了关门，它可能是那个时候跑出去的。", "translation": "Hôm qua lúc người giao nước đến, tôi quên đóng cửa, chắc nó chạy ra lúc đó.", "pinyin": "Zuótiān sòng shuǐ de rén lái de shíhou, wǒ wàng le guānmén, tā kěnéng shì nàge shíhou pǎo chūqù de."},
+        {"text": "它很害怕声音，所以一定是在安静的地方，比如车的下面或者花园里。", "translation": "Nó rất sợ tiếng động, nên chắc đang ở chỗ yên tĩnh, ví dụ dưới gầm xe hoặc trong vườn hoa.", "pinyin": "Tā hěn hàipà shēngyīn, suǒyǐ yídìng shì zài ānjìng de dìfang, bǐrú chē de xiàmiàn huòzhě huāyuán li."},
+        {"text": "如果您看见它，千万别跑过去，它会更害怕。", "translation": "Nếu các bác thấy nó, xin đừng chạy lại, nó sẽ càng sợ.", "pinyin": "Rúguǒ nín kànjiàn tā, qiānwàn bié pǎo guòqù, tā huì gèng hàipà."},
+        {"text": "请先给我打电话，我带着它最爱吃的鱼下来。", "translation": "Xin gọi điện cho tôi trước, tôi sẽ mang món cá nó thích nhất xuống.", "pinyin": "Qǐng xiān gěi wǒ dǎ diànhuà, wǒ dài zhe tā zuì ài chī de yú xiàlai."},
+        {"text": "谢谢大家的帮助！", "translation": "Cảm ơn mọi người giúp đỡ!", "pinyin": "Xièxie dàjiā de bāngzhù!"}
+      ],
+      "questions": [
+        {"id": "zn10-0", "prompt": "Con mèo trông thế nào?", "answer": "Lông đen, chân trắng", "distractors": ["Lông trắng, chân đen", "Lông trắng, tai đen", "Đen hoàn toàn"], "explanation": "小黑猫，只有脚是白色的."},
+        {"id": "zn10-1", "prompt": "Theo bà Lưu, vì sao mèo chạy ra được?", "answer": "Bà quên đóng cửa", "distractors": ["Người giao nước bế nó đi", "Cửa sổ bị hỏng", "Nó bị tiếng động làm sợ"], "explanation": "我忘了关门，它可能是那个时候跑出去的."},
+        {"id": "zn10-2", "prompt": "Ai thấy mèo thì nên làm gì?", "answer": "Gọi điện cho bà Lưu", "distractors": ["Bắt nó lại ngay", "Cho nó ăn cá", "Mang nó lên tầng sáu"], "explanation": "别跑过去，请先给我打电话."}
+      ] },
+    {"id": "11", "name": "Chọn chỗ đi chơi", "summary": "Hai vợ chồng bàn kỳ nghỉ", "speakers": ["Vợ", "Chồng"],
+      "lines": [
+        {"who": 0, "text": "下个月放假，我们去哪儿玩儿？去年去了海边，今年换个地方吧。", "translation": "Tháng sau được nghỉ, mình đi đâu chơi? Năm ngoái đi biển rồi, năm nay đổi chỗ đi.", "pinyin": "Xiàgèyuè fàngjià, wǒmen qù nǎr wánr? Qùnián qù le hǎibiān, jīnnián huàn gè dìfang ba."},
+        {"who": 1, "text": "去北京怎么样？孩子一直想看看长城。", "translation": "Đi Bắc Kinh thì sao? Con cứ muốn xem Trường Thành mãi.", "pinyin": "Qù Běijīng zěnmeyàng? Háizi yìzhí xiǎng kànkan Chángchéng."},
+        {"who": 0, "text": "北京是不错，但是放假的时候人太多了，到哪儿都要排队。", "translation": "Bắc Kinh thì hay, nhưng dịp nghỉ đông người quá, đi đâu cũng phải xếp hàng.", "pinyin": "Běijīng shì búcuò, dànshì fàngjià de shíhou rén tài duō le, dào nǎr dōu yào páiduì."},
+        {"who": 1, "text": "那去爬山吧，山上空气新鲜，也比城市凉快。", "translation": "Thế đi leo núi đi, trên núi không khí trong lành, lại mát hơn thành phố.", "pinyin": "Nà qù páshān ba, shān shang kōngqì xīnxiān, yě bǐ chéngshì liángkuai."},
+        {"who": 0, "text": "可是你的腿刚好，能爬山吗？", "translation": "Nhưng chân anh vừa khỏi, leo núi được không?", "pinyin": "Kěshì nǐ de tuǐ gānghǎo, néng páshān ma?"},
+        {"who": 1, "text": "医生说多走路没关系。再说，可以坐车上去，慢慢走下来。", "translation": "Bác sĩ bảo đi bộ nhiều không sao. Hơn nữa có thể đi xe lên rồi từ từ đi bộ xuống.", "pinyin": "Yīshēng shuō duō zǒulù méiguānxi. Zàishuō, kěyǐ zuòchē shàngqù, mànmàn zǒu xiàlai."},
+        {"who": 0, "text": "好吧。那你去买火车票，我来找宾馆。", "translation": "Được. Vậy anh mua vé tàu, em tìm khách sạn.", "pinyin": "Hǎo ba. Nà nǐ qù mǎi huǒchēpiào, wǒ lái zhǎo bīnguǎn."},
+        {"who": 1, "text": "最好找一个能做饭的，这样比较便宜。", "translation": "Tốt nhất là tìm chỗ nấu ăn được, như thế rẻ hơn.", "pinyin": "Zuìhǎo zhǎo yí gè néng zuòfàn de, zhèyàng bǐjiào piányi."},
+        {"who": 0, "text": "没问题。北京等孩子大一点儿，冬天再去。", "translation": "Được thôi. Bắc Kinh thì đợi con lớn thêm chút, mùa đông hẵng đi.", "pinyin": "Méi wèntí. Běijīng děng háizi dà yìdiǎnr, dōngtiān zài qù."}
+      ],
+      "questions": [
+        {"id": "zn11-0", "prompt": "Cuối cùng họ quyết định đi đâu?", "answer": "Đi núi", "distractors": ["Đi Bắc Kinh", "Đi biển", "Ở nhà"], "explanation": "那去爬山吧 và người vợ đồng ý: 好吧."},
+        {"id": "zn11-1", "prompt": "Vì sao người vợ không muốn đi Bắc Kinh lần này?", "answer": "Dịp nghỉ quá đông người", "distractors": ["Vé tàu quá đắt", "Con không thích Trường Thành", "Chồng đau chân"], "explanation": "放假的时候人太多了，到哪儿都要排队."},
+        {"id": "zn11-2", "prompt": "Người chồng phải làm việc gì?", "answer": "Mua vé tàu", "distractors": ["Tìm khách sạn", "Hỏi bác sĩ", "Nấu ăn"], "explanation": "你去买火车票，我来找宾馆."}
+      ] },
+    {"id": "12", "name": "Bản tin tàu điện ngầm", "summary": "Tin ngắn trên đài địa phương",
+      "lines": [
+        {"text": "听众朋友们，早上好，欢迎收听今天的城市新闻。", "translation": "Chào buổi sáng các bạn thính giả, mời nghe bản tin thành phố hôm nay.", "pinyin": "Tīngzhòng péngyou men, zǎoshang hǎo, huānyíng shōutīng jīntiān de chéngshì xīnwén."},
+        {"text": "经过四年的建设，地铁八号线将在本周六正式通车。", "translation": "Sau bốn năm xây dựng, tuyến tàu điện ngầm số tám sẽ chính thức chạy vào thứ bảy tuần này.", "pinyin": "Jīngguò sì nián de jiànshè, dìtiě bā hào xiàn jiāng zài běn zhōuliù zhèngshì tōngchē."},
+        {"text": "这条线全长三十二公里，一共有二十一个车站，从机场一直通到大学城。", "translation": "Tuyến này dài ba mươi hai ki lô mét, có tất cả hai mươi mốt ga, chạy từ sân bay tới khu đại học.", "pinyin": "Zhè tiáo xiàn quáncháng sānshí'èr gōnglǐ, yígòng yǒu èrshíyī gè chēzhàn, cóng jīchǎng yìzhí tōng dào dàxuéchéng."},
+        {"text": "以前从大学城到机场坐公共汽车至少要一个半小时，通车以后只需要四十分钟左右。", "translation": "Trước đây từ khu đại học ra sân bay đi xe buýt mất ít nhất một tiếng rưỡi, khi có tàu chỉ cần khoảng bốn mươi phút.", "pinyin": "Yǐqián cóng dàxuéchéng dào jīchǎng zuò gōnggòng qìchē zhìshǎo yào yí gè bàn xiǎoshí, tōngchē yǐhòu zhǐ xūyào sìshí fēnzhōng zuǒyòu."},
+        {"text": "为了鼓励市民减少开车，前两个星期所有乘客都可以免费乘坐。", "translation": "Để khuyến khích người dân bớt lái xe, hai tuần đầu mọi hành khách đều được đi miễn phí.", "pinyin": "Wèile gǔlì shìmín jiǎnshǎo kāichē, qián liǎng gè xīngqī suǒyǒu chéngkè dōu kěyǐ miǎnfèi chéngzuò."},
+        {"text": "不过，由于博物馆站还在装修，列车暂时不在那里停车，预计下个月才能开放。", "translation": "Tuy nhiên, do ga Bảo tàng còn đang hoàn thiện, tàu tạm thời không dừng ở đó, dự kiến tháng sau mới mở.", "pinyin": "Búguò, yóuyú Bówùguǎn Zhàn hái zài zhuāngxiū, lièchē zànshí bú zài nàli tíngchē, yùjì xiàgèyuè cáinéng kāifàng."},
+        {"text": "地铁公司的负责人提醒大家，周末人可能会很多，最好提前查好路线，避开高峰时间。", "translation": "Người phụ trách công ty tàu điện ngầm nhắc mọi người cuối tuần có thể rất đông, tốt nhất nên tra trước lộ trình và tránh giờ cao điểm.", "pinyin": "Dìtiě gōngsī de fùzérén tíxǐng dàjiā, zhōumò rén kěnéng huì hěn duō, zuìhǎo tíqián chá hǎo lùxiàn, bìkāi gāofēng shíjiān."},
+        {"text": "另外，八号线附近的三条公共汽车线路也会有变化，具体情况可以在网站上查看。", "translation": "Ngoài ra, ba tuyến xe buýt gần tuyến số tám cũng sẽ thay đổi, chi tiết có thể xem trên trang web.", "pinyin": "Lìngwài, bā hào xiàn fùjìn de sān tiáo gōnggòng qìchē xiànlù yě huì yǒu biànhuà, jùtǐ qíngkuàng kěyǐ zài wǎngzhàn shang chákàn."}
+      ],
+      "questions": [
+        {"id": "zn12-0", "prompt": "Từ khu đại học ra sân bay bằng tuyến mới mất khoảng bao lâu?", "answer": "40 phút", "distractors": ["90 phút", "32 phút", "21 phút"], "explanation": "只需要四十分钟左右. Một tiếng rưỡi là thời gian đi xe buýt."},
+        {"id": "zn12-1", "prompt": "Hai tuần đầu có gì đặc biệt?", "answer": "Đi tàu miễn phí", "distractors": ["Tàu chỉ chạy cuối tuần", "Giảm nửa giá vé", "Tặng vé bảo tàng"], "explanation": "前两个星期所有乘客都可以免费乘坐."},
+        {"id": "zn12-2", "prompt": "Vì sao tàu chưa dừng ở ga Bảo tàng?", "answer": "Ga chưa hoàn thiện xong", "distractors": ["Ga quá đông khách", "Bảo tàng đóng cửa", "Đường ray gần đó bị hỏng"], "explanation": "由于博物馆站还在装修，列车暂时不在那里停车."}
+      ] },
+    {"id": "13", "name": "Mở tiệm bánh", "summary": "Phỏng vấn một chủ tiệm trẻ", "speakers": ["Người dẫn chương trình", "Chủ tiệm"],
+      "lines": [
+        {"who": 0, "text": "陈小姐，您原来是律师，为什么突然决定开面包店呢？", "translation": "Cô Trần, trước đây cô là luật sư, sao bỗng dưng quyết định mở tiệm bánh?", "pinyin": "Chén xiǎojie, nín yuánlái shì lǜshī, wèishénme tūrán juédìng kāi miànbāodiàn ne?"},
+        {"who": 1, "text": "其实不算突然。我当律师的时候压力很大，每天晚上回家做面包，心情就会变好。", "translation": "Thật ra không hẳn là đột ngột. Hồi làm luật sư áp lực rất lớn, tối nào về nhà làm bánh tâm trạng cũng khá lên.", "pinyin": "Qíshí búsuàn tūrán. Wǒ dāng lǜshī de shíhou yālì hěn dà, měitiān wǎnshang huíjiā zuò miànbāo, xīnqíng jiù huì biàn hǎo."},
+        {"who": 0, "text": "家里人支持您吗？", "translation": "Gia đình có ủng hộ cô không?", "pinyin": "Jiālǐ rén zhīchí nín ma?"},
+        {"who": 1, "text": "父亲刚开始坚决反对，他觉得放弃这么好的收入太可惜了。是我丈夫一直鼓励我。", "translation": "Lúc đầu bố tôi kiên quyết phản đối, ông thấy bỏ thu nhập tốt như vậy thì tiếc quá. Chồng tôi là người luôn động viên tôi.", "pinyin": "Fùqīn gāng kāishǐ jiānjué fǎnduì, tā juéde fàngqì zhème hǎo de shōurù tài kěxī le. Shì wǒ zhàngfu yìzhí gǔlì wǒ."},
+        {"who": 0, "text": "开店以后，遇到的最大困难是什么？", "translation": "Sau khi mở tiệm, khó khăn lớn nhất là gì?", "pinyin": "Kāidiàn yǐhòu, yùdào de zuì dà kùnnan shì shénme?"},
+        {"who": 1, "text": "不是技术，而是管理。第一年我每天准备太多，卖不完，浪费了很多材料，差点儿关门。", "translation": "Không phải kỹ thuật mà là quản lý. Năm đầu ngày nào tôi cũng làm quá nhiều, bán không hết, phí rất nhiều nguyên liệu, suýt phải đóng cửa.", "pinyin": "Bú shì jìshù, ér shì guǎnlǐ. Dì yī nián wǒ měitiān zhǔnbèi tài duō, mài bù wán, làngfèi le hěn duō cáiliào, chàdiǎnr guānmén."},
+        {"who": 0, "text": "后来是怎么解决的？", "translation": "Sau đó cô giải quyết thế nào?", "pinyin": "Hòulái shì zěnme jiějué de?"},
+        {"who": 1, "text": "我让顾客提前一天在手机上预订，这样每天做多少就很清楚了。", "translation": "Tôi cho khách đặt trước một ngày trên điện thoại, thế là mỗi ngày làm bao nhiêu rất rõ ràng.", "pinyin": "Wǒ ràng gùkè tíqián yì tiān zài shǒujī shang yùdìng, zhèyàng měitiān zuò duōshao jiù hěn qīngchu le."},
+        {"who": 0, "text": "有人建议您多开几家店，您有这个计划吗？", "translation": "Có người khuyên cô mở thêm vài tiệm, cô có kế hoạch đó không?", "pinyin": "Yǒurén jiànyì nín duō kāi jǐ jiā diàn, nín yǒu zhège jìhuà ma?"},
+        {"who": 1, "text": "暂时没有。我更希望把这一家做好，保证质量，也留点儿时间陪孩子。", "translation": "Tạm thời thì không. Tôi muốn làm tốt tiệm này hơn, giữ chất lượng, cũng để dành chút thời gian cho con.", "pinyin": "Zànshí méiyǒu. Wǒ gèng xīwàng bǎ zhè yì jiā zuò hǎo, bǎozhèng zhìliàng, yě liú diǎnr shíjiān péi háizi."}
+      ],
+      "questions": [
+        {"id": "zn13-0", "prompt": "Lúc đầu ai phản đối việc mở tiệm?", "answer": "Bố của cô", "distractors": ["Chồng của cô", "Đồng nghiệp", "Khách hàng"], "explanation": "父亲刚开始坚决反对. Chồng cô thì luôn động viên."},
+        {"id": "zn13-1", "prompt": "Năm đầu tiệm suýt đóng cửa vì sao?", "answer": "Làm quá nhiều bánh, bán không hết", "distractors": ["Tay nghề làm bánh kém", "Tiền thuê nhà quá cao", "Không thuê được người biết làm bánh"], "explanation": "每天准备太多，卖不完，浪费了很多材料."},
+        {"id": "zn13-2", "prompt": "Cô nghĩ gì về việc mở thêm tiệm?", "answer": "Chưa muốn, để giữ chất lượng", "distractors": ["Sẽ mở trong năm nay", "Đợi chồng đồng ý", "Muốn nhưng thiếu tiền"], "explanation": "暂时没有。我更希望把这一家做好，保证质量."}
+      ] },
+    {"id": "14", "name": "Khách sạn nhầm phòng", "summary": "Khách gọi xuống quầy lễ tân", "speakers": ["Lễ tân", "Khách"],
+      "lines": [
+        {"who": 0, "text": "您好，这里是前台，请问有什么可以帮您？", "translation": "Xin chào, quầy lễ tân đây ạ, tôi có thể giúp gì cho anh?", "pinyin": "Nín hǎo, zhèlǐ shì qiántái, qǐngwèn yǒu shénme kěyǐ bāng nín?"},
+        {"who": 1, "text": "你好，我住八零六。我在网上订的是安静的房间，可是窗户正对着马路，吵得根本睡不着。", "translation": "Chào cô, tôi ở phòng 806. Trên mạng tôi đặt phòng yên tĩnh, mà cửa sổ lại nhìn thẳng ra đường, ồn đến mức không ngủ nổi.", "pinyin": "Nǐ hǎo, wǒ zhù bā líng liù. Wǒ zài wǎngshàng dìng de shì ānjìng de fángjiān, kěshì chuānghu zhèngduì zhe mǎlù, chǎo de gēnběn shuìbuzháo."},
+        {"who": 0, "text": "非常抱歉，先生。我马上查一下。您是高先生，住三个晚上，对吗？", "translation": "Rất xin lỗi anh. Tôi kiểm tra ngay. Anh là anh Cao, ở ba đêm, đúng không ạ?", "pinyin": "Fēicháng bàoqiàn, xiānsheng. Wǒ mǎshàng chá yíxià. Nín shì Gāo xiānsheng, zhù sān gè wǎnshang, duì ma?"},
+        {"who": 1, "text": "对。而且房间里的空调也有问题，怎么调都不凉。", "translation": "Đúng. Mà điều hòa trong phòng cũng có vấn đề, chỉnh kiểu gì cũng không mát.", "pinyin": "Duì. Érqiě fángjiān li de kōngtiáo yě yǒu wèntí, zěnme tiáo dōu bù liáng."},
+        {"who": 0, "text": "真对不起，是我们安排错了。今天晚上安静的房间已经住满了，不过我可以给您换到十二楼的套房。", "translation": "Thật xin lỗi, chúng tôi xếp nhầm. Tối nay phòng yên tĩnh đã kín, nhưng tôi có thể đổi anh lên phòng suite ở tầng mười hai.", "pinyin": "Zhēn duìbuqǐ, shì wǒmen ānpái cuò le. Jīntiān wǎnshang ānjìng de fángjiān yǐjīng zhù mǎn le, búguò wǒ kěyǐ gěi nín huàn dào shí'èr lóu de tàofáng."},
+        {"who": 1, "text": "套房？那要加多少钱？", "translation": "Phòng suite à? Thế phải thêm bao nhiêu tiền?", "pinyin": "Tàofáng? Nà yào jiā duōshao qián?"},
+        {"who": 0, "text": "不用加钱，这是我们的责任。另外，明天的早餐也免费送给您。", "translation": "Không phải thêm ạ, đây là trách nhiệm của chúng tôi. Ngoài ra, bữa sáng mai cũng xin tặng anh.", "pinyin": "Búyòng jiā qián, zhè shì wǒmen de zérèn. Lìngwài, míngtiān de zǎocān yě miǎnfèi sònggěi nín."},
+        {"who": 1, "text": "那就麻烦你了。我的行李比较多，能不能找个人帮忙？", "translation": "Vậy phiền cô. Hành lý của tôi khá nhiều, có thể nhờ ai giúp không?", "pinyin": "Nà jiù máfan nǐ le. Wǒ de xíngli bǐjiào duō, néng bu néng zhǎo gè rén bāngmáng?"},
+        {"who": 0, "text": "没问题，服务员五分钟以后到您的房间，新的房卡他会带上去。", "translation": "Được ạ, năm phút nữa nhân viên sẽ lên phòng anh, anh ấy sẽ mang theo thẻ phòng mới.", "pinyin": "Méi wèntí, fúwùyuán wǔ fēnzhōng yǐhòu dào nín de fángjiān, xīn de fángkǎ tā huì dàishàng qù."}
+      ],
+      "questions": [
+        {"id": "zn14-0", "prompt": "Khách than phiền điều gì trước tiên?", "answer": "Phòng quá ồn", "distractors": ["Phòng quá nhỏ", "Điều hòa không mát", "Giá quá cao"], "explanation": "窗户正对着马路，吵得根本睡不着. Chuyện điều hòa nói sau."},
+        {"id": "zn14-1", "prompt": "Lễ tân giải quyết thế nào?", "answer": "Đổi lên phòng suite, không tính thêm tiền", "distractors": ["Sửa điều hòa ngay", "Trả lại tiền phòng", "Đặt giúp khách sạn khác và trả lại tiền"], "explanation": "给您换到十二楼的套房，不用加钱."},
+        {"id": "zn14-2", "prompt": "Nhân viên lên phòng để làm gì?", "answer": "Chuyển hành lý và đưa thẻ phòng mới", "distractors": ["Mang bữa sáng", "Sửa điều hòa", "Thu thêm tiền"], "explanation": "服务员五分钟以后到您的房间，新的房卡他会带上去."}
+      ] },
+    {"id": "15", "name": "Mua sắm theo cảm xúc", "summary": "Bài nói trên đài về tiêu dùng",
+      "lines": [
+        {"text": "很多人都有过这样的经历：心情不好的时候，打开手机买了一堆东西，等包裹送到，却连拆的兴趣都没有了。", "translation": "Nhiều người từng trải qua cảnh này: lúc tâm trạng không tốt thì mở điện thoại mua cả đống đồ, đến khi bưu kiện tới lại chẳng còn hứng mở ra.", "pinyin": "Hěn duō rén dōu yǒu guò zhèyàng de jīnglì: xīnqíng bùhǎo de shíhou, dǎkāi shǒujī mǎi le yìduī dōngxi, děng bāoguǒ sòng dào, què lián chāi de xìngqù dōu méiyǒu le."},
+        {"text": "心理学家把这种行为叫作情绪消费。", "translation": "Các nhà tâm lý học gọi hành vi này là tiêu dùng theo cảm xúc.", "pinyin": "Xīnlǐxuéjiā bǎ zhèzhǒng xíngwéi jiàozuò qíngxù xiāofèi."},
+        {"text": "研究发现，真正让人兴奋的往往不是商品本身，而是等待的过程。", "translation": "Nghiên cứu cho thấy điều thật sự làm người ta phấn khích thường không phải bản thân món hàng mà là quá trình chờ đợi.", "pinyin": "Yánjiū fāxiàn, zhēnzhèng ràng rén xīngfèn de wǎngwǎng bú shì shāngpǐn běnshēn, ér shì děngdài de guòchéng."},
+        {"text": "也就是说，付款的那一刻，快乐就已经到达了最高点，之后便逐渐下降。", "translation": "Nghĩa là ngay lúc trả tiền, niềm vui đã lên tới đỉnh, sau đó giảm dần.", "pinyin": "Yě jiùshì shuō, fùkuǎn de nà yí kè, kuàilè jiù yǐjīng dàodá le zuìgāo diǎn, zhīhòu biàn zhújiàn xiàjiàng."},
+        {"text": "商家当然明白这一点，所以才会设计各种限时优惠，让你来不及思考。", "translation": "Người bán dĩ nhiên hiểu điều này, nên mới thiết kế đủ loại ưu đãi có giới hạn thời gian để bạn không kịp suy nghĩ.", "pinyin": "Shāngjiā dāngrán míngbai zhè yìdiǎn, suǒyǐ cái huì shèjì gèzhǒng xiànshí yōuhuì, ràng nǐ láibují sīkǎo."},
+        {"text": "那么，是不是应该完全禁止自己花钱呢？我认为没有必要。", "translation": "Vậy có nên cấm hẳn bản thân tiêu tiền không? Tôi cho là không cần.", "pinyin": "Nàme, shì bú shì yīnggāi wánquán jìnzhǐ zìjǐ huāqián ne? Wǒ rènwéi méiyǒu bìyào."},
+        {"text": "过分的克制反而容易引起更大的冲动，就像节食的人最后常常吃得更多。", "translation": "Kiềm chế quá mức ngược lại dễ gây ra cơn bốc đồng lớn hơn, như người ăn kiêng cuối cùng thường ăn nhiều hơn.", "pinyin": "Guòfèn de kèzhì fǎn'ér róngyì yǐnqǐ gèng dà de chōngdòng, jiù xiàng jiéshí de rén zuìhòu chángcháng chī de gèng duō."},
+        {"text": "有一个简单的办法：把想买的东西放进购物车，过二十四小时再决定。", "translation": "Có một cách đơn giản: cho món muốn mua vào giỏ hàng, qua hai mươi tư tiếng rồi mới quyết định.", "pinyin": "Yǒu yí gè jiǎndān de bànfǎ: bǎ xiǎng mǎi de dōngxi fàngjìn gòuwùchē, guò èrshísì xiǎoshí zài juédìng."},
+        {"text": "据统计，超过一半的人第二天会发现，自己其实并不需要它。", "translation": "Theo thống kê, hơn một nửa số người hôm sau sẽ nhận ra mình thật ra không cần nó.", "pinyin": "Jù tǒngjì, chāoguò yíbàn de rén dì èr tiān huì fāxiàn, zìjǐ qíshí bìngbù xūyào tā."},
+        {"text": "与其和欲望作斗争，不如给它一点儿冷静下来的时间。", "translation": "Thay vì chiến đấu với ham muốn, chi bằng cho nó chút thời gian để nguội xuống.", "pinyin": "Yǔqí hé yùwàng zuò dòuzhēng, bùrú gěi tā yìdiǎnr lěngjìng xiàlai de shíjiān."}
+      ],
+      "questions": [
+        {"id": "zn15-0", "prompt": "Theo bài nói, niềm vui mua sắm lên cao nhất khi nào?", "answer": "Lúc trả tiền", "distractors": ["Lúc mở bưu kiện", "Lúc dùng món hàng", "Lúc được khen"], "explanation": "付款的那一刻，快乐就已经到达了最高点."},
+        {"id": "zn15-1", "prompt": "Người nói nhắc đến người ăn kiêng để minh họa điều gì?", "answer": "Kiềm chế quá mức dễ phản tác dụng", "distractors": ["Mua đồ ăn rất tốn tiền", "Muốn thành công cần có kỷ luật cao", "Chờ đợi giúp thấy ngon hơn"], "explanation": "过分的克制反而容易引起更大的冲动."},
+        {"id": "zn15-2", "prompt": "Người nói khuyên làm gì?", "answer": "Đợi một ngày rồi mới quyết định mua", "distractors": ["Xóa ứng dụng mua sắm", "Chỉ mua khi có ưu đãi", "Đặt mức chi mỗi tháng"], "explanation": "放进购物车，过二十四小时再决定."}
+      ] },
+    {"id": "16", "name": "Phỏng vấn người sửa sách cổ", "summary": "Nghề phục chế ở thư viện", "speakers": ["Phóng viên", "Thợ phục chế"],
+      "lines": [
+        {"who": 0, "text": "赵老师，您修复古籍已经三十多年了，这份工作最需要的是什么？", "translation": "Thầy Triệu, thầy phục chế sách cổ đã hơn ba mươi năm, công việc này cần nhất điều gì?", "pinyin": "Zhào lǎoshī, nín xiūfù gǔjí yǐjīng sānshí duōnián le, zhè fèn gōngzuò zuì xūyào de shì shénme?"},
+        {"who": 1, "text": "大家都以为是手巧，其实最重要的是耐心。有时候一页纸就要修一个星期。", "translation": "Mọi người đều tưởng là khéo tay, thật ra quan trọng nhất là kiên nhẫn. Có khi một trang giấy phải sửa cả tuần.", "pinyin": "Dàjiā dōu yǐwéi shì shǒuqiǎo, qíshí zuì zhòngyào de shì nàixīn. Yǒushíhou yí yè zhǐ jiùyào xiū yí gè xīngqī."},
+        {"who": 0, "text": "修完以后，是不是看起来跟新的一样？", "translation": "Sửa xong có phải trông như mới không ạ?", "pinyin": "Xiū wán yǐhòu, shì bú shì kànqǐlai gēn xīn de yíyàng?"},
+        {"who": 1, "text": "恰恰相反。我们的原则是让人能看出哪里是后来补的，不能冒充原来的部分。", "translation": "Hoàn toàn ngược lại. Nguyên tắc của chúng tôi là để người ta nhìn ra chỗ nào được vá sau này, không được giả làm phần gốc.", "pinyin": "Qiàqià xiāngfǎn. Wǒmen de yuánzé shì ràng rén néng kànchū nǎlǐ shì hòulái bǔ de, bùnéng màochōng yuánlái de bùfen."},
+        {"who": 0, "text": "现在很多古籍已经扫描到电脑里了，还有必要花这么大的力气吗？", "translation": "Giờ nhiều sách cổ đã được quét vào máy tính, có cần tốn công sức như vậy nữa không?", "pinyin": "Xiànzài hěn duō gǔjí yǐjīng sǎomiáo dào diànnǎo li le, háiyǒu bìyào huā zhème dà de lìqi ma?"},
+        {"who": 1, "text": "当然有。扫描保存的是文字，可是纸张、墨的颜色，甚至前人留下的手印，都是历史。", "translation": "Tất nhiên là cần. Quét thì giữ được chữ, nhưng chất giấy, màu mực, thậm chí dấu tay người xưa để lại đều là lịch sử.", "pinyin": "Dāngrán yǒu. Sǎomiáo bǎocún de shì wénzì, kěshì zhǐzhāng, mò de yánsè, shènzhì qiánrén liúxià de shǒuyìn, dōu shì lìshǐ."},
+        {"who": 0, "text": "年轻人愿意学这门手艺吗？", "translation": "Người trẻ có muốn học nghề này không ạ?", "pinyin": "Niánqīngrén yuànyì xué zhè mén shǒuyì ma?"},
+        {"who": 1, "text": "前些年几乎没人报名，我一度担心会失传。后来拍了一部纪录片，申请的人一下子多了起来。", "translation": "Mấy năm trước gần như không ai đăng ký, có lúc tôi lo nghề sẽ thất truyền. Sau đó có một bộ phim tài liệu, số người xin học bỗng tăng hẳn.", "pinyin": "Qiánxiē nián jīhū méi rén bàomíng, wǒ yídù dānxīn huì shīchuán. Hòulái pāi le yí bù jìlùpiàn, shēnqǐng de rén yíxiàzi duō le qǐlai."},
+        {"who": 0, "text": "那您应该放心了吧？", "translation": "Vậy chắc thầy yên tâm rồi?", "pinyin": "Nà nín yīnggāi fàngxīn le ba?"},
+        {"who": 1, "text": "也不完全是。热情来得快，去得也快，能坚持三年以上的，十个里面最多两个。", "translation": "Cũng chưa hẳn. Nhiệt tình đến nhanh, đi cũng nhanh, người trụ được trên ba năm thì mười người nhiều nhất là hai.", "pinyin": "Yě bù wánquán shì. Rèqíng lái de kuài, qù de yě kuài, néng jiānchí sān nián yǐshàng de, shí gè lǐmiàn zuì duō liǎng gè."}
+      ],
+      "questions": [
+        {"id": "zn16-0", "prompt": "Nguyên tắc khi phục chế là gì?", "answer": "Chỗ vá phải nhận ra được", "distractors": ["Sách phải trông như mới", "Chỉ sửa phần chữ", "Dùng giấy cùng tuổi với sách"], "explanation": "让人能看出哪里是后来补的，不能冒充原来的部分."},
+        {"id": "zn16-1", "prompt": "Vì sao ông cho rằng bản quét chưa đủ?", "answer": "Giấy, mực và dấu vết cũng là lịch sử", "distractors": ["Bản quét thường thiếu trang hoặc sai màu", "Máy tính dễ mất dữ liệu", "Chữ quét khó đọc"], "explanation": "扫描保存的是文字，可是纸张、墨的颜色……都是历史."},
+        {"id": "zn16-2", "prompt": "Ông nghĩ gì về lớp người trẻ mới vào nghề?", "answer": "Ít người theo được lâu", "distractors": ["Khéo tay hơn thế hệ trước", "Chỉ quan tâm tiền lương", "Đông nên không cần lo nữa"], "explanation": "能坚持三年以上的，十个里面最多两个."}
+      ] },
+    {"id": "17", "name": "Bàn về làm việc bốn ngày", "summary": "Hai đồng nghiệp tranh luận", "speakers": ["Trưởng phòng", "Nhân viên"],
+      "lines": [
+        {"who": 0, "text": "总部打算试行每周工作四天，工资不变，你怎么看？", "translation": "Trụ sở định thử làm việc bốn ngày một tuần, lương giữ nguyên, cậu thấy sao?", "pinyin": "Zǒngbù dǎsuàn shìxíng měizhōu gōngzuò sì tiān, gōngzī búbiàn, nǐ zěnme kàn?"},
+        {"who": 1, "text": "我当然赞成。我在报告里看到，试行过的公司效率并没有下降，员工请病假的反而少了。", "translation": "Tất nhiên tôi tán thành. Trong báo cáo tôi thấy các công ty đã thử thì hiệu suất không giảm, nhân viên xin nghỉ ốm ngược lại còn ít đi.", "pinyin": "Wǒ dāngrán zànchéng. Wǒ zài bàogào li kàndào, shìxíng guò de gōngsī xiàolǜ bìng méiyǒu xiàjiàng, yuángōng qǐng bìngjià de fǎn'ér shǎo le."},
+        {"who": 0, "text": "报告里的大多是软件公司。我们要面对客户，星期五没人接电话，怎么办？", "translation": "Trong báo cáo phần lớn là công ty phần mềm. Chúng ta phải làm việc với khách, thứ sáu không ai nghe máy thì làm sao?", "pinyin": "Bàogào li de dàduō shì ruǎnjiàn gōngsī. Wǒmen yào miànduì kèhù, xīngqīwǔ méi rén jiē diànhuà, zěnmebàn?"},
+        {"who": 1, "text": "可以轮流休息呀，一半人休星期一，一半人休星期五，客户不会受到影响。", "translation": "Có thể nghỉ luân phiên mà, một nửa nghỉ thứ hai, một nửa nghỉ thứ sáu, khách sẽ không bị ảnh hưởng.", "pinyin": "Kěyǐ lúnliú xiūxi ya, yíbàn rén xiū xīngqīyī, yíbàn rén xiū xīngqīwǔ, kèhù búhuì shòudào yǐngxiǎng."},
+        {"who": 0, "text": "这倒是个办法。不过我担心的是，五天的任务压缩到四天，大家会更累。", "translation": "Đó cũng là một cách. Nhưng điều tôi lo là dồn việc năm ngày vào bốn ngày, mọi người sẽ mệt hơn.", "pinyin": "Zhè dào shì gè bànfǎ. Búguò wǒ dānxīn de shì, wǔ tiān de rènwu yāsuō dào sì tiān, dàjiā huì gèng lèi."},
+        {"who": 1, "text": "所以关键不是压缩，而是取消那些没有意义的会议。上个月我们光开会就用了三十个小时。", "translation": "Cho nên mấu chốt không phải là dồn việc mà là bỏ những cuộc họp vô nghĩa. Tháng trước riêng họp đã mất ba mươi tiếng.", "pinyin": "Suǒyǐ guānjiàn bú shì yāsuō, ér shì qǔxiāo nàxiē méiyǒu yìyì de huìyì. Shànggèyuè wǒmen guāng kāihuì jiù yòng le sānshí gè xiǎoshí."},
+        {"who": 0, "text": "三十个小时？这个数字我还真没想到。", "translation": "Ba mươi tiếng? Con số này tôi thật không ngờ.", "pinyin": "Sānshí gè xiǎoshí? Zhège shùzì wǒ hái zhēn méi xiǎngdào."},
+        {"who": 1, "text": "我建议先试三个月，把数据记录下来，再决定要不要继续。", "translation": "Tôi đề nghị thử trước ba tháng, ghi lại số liệu, rồi quyết định có tiếp tục hay không.", "pinyin": "Wǒ jiànyì xiān shì sān gè yuè, bǎ shùjù jìlù xiàlai, zài juédìng yào bu yào jìxù."},
+        {"who": 0, "text": "行，你先写个方案，下周一交给我，我去跟总部谈。", "translation": "Được, cậu viết phương án trước đi, thứ hai tuần sau nộp cho tôi, tôi sẽ nói chuyện với trụ sở.", "pinyin": "Xíng, nǐ xiān xiě gè fāng'àn, xiàzhōu yī jiāogěi wǒ, wǒ qù gēn zǒngbù tán."}
+      ],
+      "questions": [
+        {"id": "zn17-0", "prompt": "Nhân viên giải quyết chuyện khách gọi vào thứ sáu thế nào?", "answer": "Chia người nghỉ luân phiên", "distractors": ["Để máy trả lời tự động", "Chuyển khách sang trụ sở", "Nghỉ thứ tư thay vì thứ sáu"], "explanation": "可以轮流休息，一半人休星期一，一半人休星期五."},
+        {"id": "zn17-1", "prompt": "Theo nhân viên, điều mấu chốt là gì?", "answer": "Bỏ các cuộc họp vô nghĩa", "distractors": ["Làm thêm giờ mỗi ngày", "Tuyển thêm người", "Giảm bớt khách hàng"], "explanation": "关键不是压缩，而是取消那些没有意义的会议."},
+        {"id": "zn17-2", "prompt": "Cuối cùng trưởng phòng làm gì?", "answer": "Bảo nhân viên viết phương án", "distractors": ["Từ chối đề nghị", "Áp dụng ngay từ thứ hai", "Đợi trụ sở quyết định trước"], "explanation": "你先写个方案，下周一交给我."}
+      ] },
+    {"id": "18", "name": "Bài giảng về khoảng trống", "summary": "Mỹ học tranh thủy mặc",
+      "lines": [
+        {"text": "今天我们来谈中国画里一个看似简单、实则深奥的概念：留白。", "translation": "Hôm nay chúng ta bàn về một khái niệm tưởng đơn giản mà thật ra sâu xa trong hội họa Trung Quốc: để trắng.", "pinyin": "Jīntiān wǒmen lái tán Zhōngguóhuà li yí gè kànsì jiǎndān, shízé shēn'ào de gàiniàn: liúbái."},
+        {"text": "初学者往往把空白当成没有画完的地方，恨不得把整张纸填满。", "translation": "Người mới học thường coi khoảng trắng là chỗ chưa vẽ xong, chỉ muốn lấp kín cả tờ giấy.", "pinyin": "Chūxuézhě wǎngwǎng bǎ kòngbái dàngchéng méiyǒu huà wán de dìfang, hènbude bǎ zhěng zhāng zhǐ tiánmǎn."},
+        {"text": "殊不知，空白恰恰是画面中呼吸的所在。", "translation": "Họ không biết rằng khoảng trắng chính là nơi bức tranh hít thở.", "pinyin": "Shūbùzhī, kòngbái qiàqià shì huàmiàn zhōng hūxī de suǒzài."},
+        {"text": "南宋的马远画过一幅寒江独钓图，画面上只有一叶小舟、一个渔翁和寥寥几笔水纹。", "translation": "Mã Viễn đời Nam Tống từng vẽ bức Một mình câu cá trên sông lạnh, trong tranh chỉ có một chiếc thuyền con, một ông lão đánh cá và vài nét sóng nước thưa thớt.", "pinyin": "Nánsòng de Mǎ Yuǎn huà guò yì fú Hán jiāng dú diào tú, huàmiàn shang zhǐyǒu yí yè xiǎo zhōu, yí gè yúwēng hé liáoliáo jǐ bǐ shuǐwén."},
+        {"text": "其余全是空白，观者却分明感到江面辽阔，寒气逼人。", "translation": "Còn lại toàn là khoảng trắng, vậy mà người xem cảm thấy rõ mặt sông mênh mông, hơi lạnh thấu người.", "pinyin": "Qíyú quán shì kòngbái, guānzhě què fēnmíng gǎndào jiāngmiàn liáokuò, hánqì bīrén."},
+        {"text": "倘若把江水一笔一笔地画出来，这种意境反倒荡然无存了。", "translation": "Giá như vẽ từng nét nước sông ra, ý cảnh ấy trái lại sẽ tiêu tan hết.", "pinyin": "Tǎngruò bǎ jiāngshuǐ yì bǐ yì bǐ de huà chūlái, zhèzhǒng yìjìng fǎndào dàngránwúcún le."},
+        {"text": "可见留白并非偷懒，它对画家的要求更为苛刻：每一处空白都必须经过周密的考虑。", "translation": "Có thể thấy để trắng không phải là lười, nó đòi hỏi họa sĩ khắt khe hơn: mỗi khoảng trắng đều phải được cân nhắc kỹ lưỡng.", "pinyin": "Kějiàn liúbái bìngfēi tōulǎn, tā duì huàjiā de yāoqiú gèngwéi kēkè: měi yí chù kòngbái dōu bìxū jīngguò zhōumì de kǎolǜ."},
+        {"text": "更重要的是，它体现了一种对观者的信任，画家不把话说尽，而是邀请你用想象去补足。", "translation": "Quan trọng hơn, nó thể hiện sự tin cậy với người xem, họa sĩ không nói hết lời mà mời bạn dùng trí tưởng tượng bù vào.", "pinyin": "Gèng zhòngyào de shì, tā tǐxiàn le yìzhǒng duì guānzhě de xìnrèn, huàjiā bù bǎ huà shuō jǐn, ér shì yāoqǐng nǐ yòng xiǎngxiàng qù bǔzú."},
+        {"text": "其实何止绘画，音乐中的休止、谈话中的沉默，莫不如此。", "translation": "Thật ra đâu chỉ hội họa, dấu lặng trong âm nhạc, sự im lặng trong trò chuyện, tất cả đều như vậy.", "pinyin": "Qíshí hézhǐ huìhuà, yīnyuè zhōng de xiūzhǐ, tánhuà zhōng de chénmò, mò bù rúcǐ."},
+        {"text": "在信息泛滥的今天，懂得留白，或许比懂得表达更加难得。", "translation": "Trong thời đại tràn ngập thông tin hôm nay, biết để trắng có lẽ còn hiếm hơn biết diễn đạt.", "pinyin": "Zài xìnxī fànlàn de jīntiān, dǒngde liúbái, huòxǔ bǐ dǒngde biǎodá gèngjiā nándé."}
+      ],
+      "questions": [
+        {"id": "zn18-0", "prompt": "Người mới học thường hiểu sai khoảng trắng thế nào?", "answer": "Coi là chỗ chưa vẽ xong", "distractors": ["Coi là lỗi của giấy", "Coi là nơi để đề thơ", "Coi là dấu hiệu tranh cổ"], "explanation": "初学者往往把空白当成没有画完的地方."},
+        {"id": "zn18-1", "prompt": "Tranh của Mã Viễn được nhắc tới để cho thấy điều gì?", "answer": "Khoảng trắng gợi được mặt sông và hơi lạnh", "distractors": ["Vẽ sóng nước khó hơn vẽ người rất nhiều", "Người đánh cá sống cô độc", "Tranh Nam Tống ít màu"], "explanation": "其余全是空白，观者却分明感到江面辽阔，寒气逼人."},
+        {"id": "zn18-2", "prompt": "Theo người giảng, để trắng thể hiện điều gì với người xem?", "answer": "Sự tin cậy vào trí tưởng tượng của họ", "distractors": ["Sự xa cách", "Mong muốn được khen", "Sự nghi ngờ hiểu biết của họ"], "explanation": "它体现了一种对观者的信任……邀请你用想象去补足."}
+      ] },
+    {"id": "19", "name": "Tranh luận về bảo tồn phố cổ", "summary": "Hai chuyên gia trên đài phát thanh", "speakers": ["Kiến trúc sư", "Nhà xã hội học"],
+      "lines": [
+        {"who": 0, "text": "我始终认为，老街一旦拆除便不可复得，所以保护必须放在首位，商业开发只能处于从属地位。", "translation": "Tôi trước sau vẫn cho rằng phố cổ một khi đã phá thì không lấy lại được, nên bảo tồn phải đặt lên hàng đầu, khai thác thương mại chỉ nên ở vị trí phụ thuộc.", "pinyin": "Wǒ shǐzhōng rènwéi, lǎojiē yídàn chāichú biàn bùkě fù dé, suǒyǐ bǎohù bìxū fàng zài shǒuwèi, shāngyè kāifā zhǐnéng chǔyú cóngshǔ dìwèi."},
+        {"who": 1, "text": "您的出发点我完全认同，但我想追问一句：我们究竟是在保护房子，还是在保护生活？", "translation": "Tôi hoàn toàn đồng ý với xuất phát điểm của ông, nhưng muốn hỏi thêm một câu: rốt cuộc chúng ta đang bảo vệ nhà cửa hay bảo vệ đời sống?", "pinyin": "Nín de chūfādiǎn wǒ wánquán rèntóng, dàn wǒ xiǎng zhuīwèn yíjù: wǒmen jiūjìng shì zài bǎohù fángzi, háishi zài bǎohù shēnghuó?"},
+        {"who": 0, "text": "两者难道不是一回事吗？", "translation": "Chẳng lẽ hai điều đó không phải là một?", "pinyin": "Liǎngzhě nándào bú shì yì huí shì ma?"},
+        {"who": 1, "text": "未必。我调查过一条修缮得无可挑剔的老街，原来的居民搬走了九成，剩下的全是卖纪念品的商铺。", "translation": "Chưa chắc. Tôi từng khảo sát một con phố cổ được tu sửa không chê vào đâu được, chín phần mười cư dân cũ đã dọn đi, còn lại toàn cửa hàng bán đồ lưu niệm.", "pinyin": "Wèibì. Wǒ diàochá guò yì tiáo xiūshàn de wúkětiāoti de lǎojiē, yuánlái de jūmín bānzǒu le jiǔchéng, shèngxià de quán shì mài jìniànpǐn de shāngpù."},
+        {"who": 0, "text": "居民搬走，往往是因为老房子没有独立的厨房和卫生间，这不能归咎于保护。", "translation": "Cư dân dọn đi thường vì nhà cũ không có bếp và nhà vệ sinh riêng, không thể đổ lỗi cho việc bảo tồn.", "pinyin": "Jūmín bānzǒu, wǎngwǎng shì yīnwèi lǎo fángzi méiyǒu dúlì de chúfáng hé wèishēngjiān, zhè bùnéng guījiù yú bǎohù."},
+        {"who": 1, "text": "正因为如此，才应该允许他们在不破坏外观的前提下改造内部，而现行规定连换一扇窗都要层层审批。", "translation": "Chính vì thế mới nên cho phép họ cải tạo bên trong với điều kiện không phá vỡ bề ngoài, trong khi quy định hiện hành đến thay một cánh cửa sổ cũng phải duyệt qua nhiều cấp.", "pinyin": "Zhèng yīnwèi rúcǐ, cái yīnggāi yǔnxǔ tāmen zài bú pòhuài wàiguān de qiántí xià gǎizào nèibù, ér xiànxíng guīdìng lián huàn yí shàn chuāng dōu yào céngcéng shěnpī."},
+        {"who": 0, "text": "这一点我承认，审批确实过于僵化。不过口子一开，恐怕有人会借改造之名，行拆除之实。", "translation": "Điểm này tôi thừa nhận, việc xét duyệt đúng là quá cứng nhắc. Nhưng một khi đã mở lối, e rằng có người sẽ mượn danh cải tạo để phá dỡ.", "pinyin": "Zhè yìdiǎn wǒ chéngrèn, shěnpī quèshí guòyú jiānghuà. Búguò kǒuzi yì kāi, kǒngpà yǒurén huì jiè gǎizào zhī míng, xíng chāichú zhī shí."},
+        {"who": 1, "text": "所以需要的是明确的标准，而不是一概禁止。规则越模糊，投机的空间反而越大。", "translation": "Cho nên cái cần là tiêu chuẩn rõ ràng chứ không phải cấm tất cả. Quy tắc càng mơ hồ thì kẽ hở để trục lợi lại càng lớn.", "pinyin": "Suǒyǐ xūyào de shì míngquè de biāozhǔn, ér bú shì yígài jìnzhǐ. Guīzé yuè móhu, tóujī de kōngjiān fǎn'ér yuè dà."},
+        {"who": 0, "text": "如果标准由专业机构制定，居民又能参与监督，我倒愿意支持您的主张。", "translation": "Nếu tiêu chuẩn do cơ quan chuyên môn đặt ra, cư dân lại được tham gia giám sát, thì tôi sẵn lòng ủng hộ chủ trương của bà.", "pinyin": "Rúguǒ biāozhǔn yóu zhuānyè jīgòu zhìdìng, jūmín yòu néng cānyù jiāndū, wǒ dào yuànyì zhīchí nín de zhǔzhāng."}
+      ],
+      "questions": [
+        {"id": "zn19-0", "prompt": "Nhà xã hội học nêu con phố đã tu sửa để nói điều gì?", "answer": "Nhà còn mà đời sống đã mất", "distractors": ["Tu sửa quá tốn kém", "Khách du lịch không hài lòng", "Cửa hàng giúp giữ cư dân"], "explanation": "原来的居民搬走了九成，剩下的全是卖纪念品的商铺."},
+        {"id": "zn19-1", "prompt": "Kiến trúc sư lo ngại điều gì nếu nới quy định?", "answer": "Có người lấy cớ cải tạo để phá dỡ", "distractors": ["Cư dân sẽ dọn về quá đông", "Giá nhà tăng mạnh khiến người trẻ rời đi", "Cơ quan duyệt mất quyền"], "explanation": "恐怕有人会借改造之名，行拆除之实."},
+        {"id": "zn19-2", "prompt": "Cuối cùng hai người gần nhau ở điểm nào?", "answer": "Cần tiêu chuẩn rõ và có dân giám sát", "distractors": ["Nên cấm mọi cải tạo", "Nên chuyển hết cư dân đi", "Nên ưu tiên cửa hàng"], "explanation": "标准由专业机构制定，居民又能参与监督，我倒愿意支持您的主张."}
+      ] },
+    {"id": "20", "name": "Lời chia tay của thầy hiệu trưởng", "summary": "Bài phát biểu trong lễ tốt nghiệp",
+      "lines": [
+        {"text": "各位毕业生，照惯例，校长应当在这个场合祝你们前程似锦，可我今天想说点儿不那么动听的话。", "translation": "Các em tốt nghiệp, theo thông lệ, hiệu trưởng nên chúc các em tiền đồ rực rỡ trong dịp này, nhưng hôm nay thầy muốn nói vài lời không êm tai lắm.", "pinyin": "Gèwèi bìyèshēng, zhào guànlì, xiàozhǎng yīngdāng zài zhège chǎnghé zhù nǐmen qiánchéng sìjǐn, kě wǒ jīntiān xiǎng shuō diǎnr bú nàme dòngtīng de huà."},
+        {"text": "你们当中的大多数人，将来会过着平凡的生活，既不会名垂青史，也不会家财万贯。", "translation": "Phần lớn các em sau này sẽ sống cuộc đời bình thường, không lưu danh sử sách, cũng chẳng giàu có bạc vạn.", "pinyin": "Nǐmen dāngzhōng de dàduōshù rén, jiānglái huì guò zhe píngfán de shēnghuó, jì búhuì míngchuíqīngshǐ, yě búhuì jiācái wànguàn."},
+        {"text": "请不要误会，这不是诅咒，而是我思索多年之后想送给你们的祝福。", "translation": "Xin đừng hiểu lầm, đây không phải lời nguyền, mà là lời chúc thầy muốn tặng các em sau nhiều năm suy ngẫm.", "pinyin": "Qǐng búyào wùhuì, zhè bú shì zǔzhòu, ér shì wǒ sīsuǒ duōnián zhīhòu xiǎng sònggěi nǐmen de zhùfú."},
+        {"text": "我刚当老师的时候，眼里只有那些出类拔萃的学生，以他们的成就为荣。", "translation": "Hồi mới làm thầy, trong mắt thầy chỉ có những học trò xuất chúng, lấy thành tựu của họ làm vinh dự.", "pinyin": "Wǒ gāng dāng lǎoshī de shíhou, yǎn li zhǐyǒu nàxiē chūlèibácuì de xuésheng, yǐ tāmen de chéngjiù wéiróng."},
+        {"text": "直到有一年冬天，我在一个偏僻的小镇病倒，照顾我的护士认出了我。", "translation": "Cho tới một mùa đông, thầy ngã bệnh ở một thị trấn hẻo lánh, cô y tá chăm sóc nhận ra thầy.", "pinyin": "Zhídào yǒu yì nián dōngtiān, wǒ zài yí gè piānpì de xiǎozhèn bìngdǎo, zhàogu wǒ de hùshi rènchū le wǒ."},
+        {"text": "她说她是我教过的学生，而我搜肠刮肚，竟想不起她的名字。", "translation": "Cô nói cô từng là học trò của thầy, còn thầy vắt óc mãi mà không nhớ nổi tên cô.", "pinyin": "Tā shuō tā shì wǒ jiāoguo de xuésheng, ér wǒ sōuchángguādù, jìng xiǎngbuqǐ tā de míngzi."},
+        {"text": "她一点儿也不介意，笑着说：您当年讲过，做事要对得起自己的良心，这句话我记了二十年。", "translation": "Cô không hề để bụng, cười nói: Năm xưa thầy từng dạy, làm việc phải xứng với lương tâm mình, câu ấy em nhớ hai mươi năm nay.", "pinyin": "Tā yìdiǎnr yě bú jièyì, xiào zhe shuō: nín dāngnián jiǎng guò, zuòshì yào duìdeqǐ zìjǐ de liángxīn, zhè jù huà wǒ jì le èrshí nián."},
+        {"text": "那一刻我羞愧不已，也终于明白，撑起这个世界的，正是无数不被记住的人。", "translation": "Khoảnh khắc ấy thầy hổ thẹn vô cùng, và cuối cùng cũng hiểu rằng chống đỡ thế giới này chính là vô số người không được ai nhớ tới.", "pinyin": "Nà yí kè wǒ xiūkuì bùyǐ, yě zhōngyú míngbai, chēng qǐ zhège shìjiè de, zhèngshì wúshù bú bèi jìzhu de rén."},
+        {"text": "所以，不必为自己的平凡感到遗憾，值得遗憾的，是敷衍了事地度过平凡的一生。", "translation": "Vì vậy không cần tiếc nuối vì mình bình thường, điều đáng tiếc là sống qua quýt cho hết một đời bình thường.", "pinyin": "Suǒyǐ, búbì wèi zìjǐ de píngfán gǎndào yíhàn, zhíde yíhàn de, shì fūyǎnliǎoshì de dùguò píngfán de yìshēng."},
+        {"text": "愿你们认真地生活。毕业快乐！", "translation": "Mong các em sống nghiêm túc. Chúc mừng tốt nghiệp!", "pinyin": "Yuàn nǐmen rènzhēn de shēnghuó. Bìyè kuàilè!"}
+      ],
+      "questions": [
+        {"id": "zn20-0", "prompt": "Hồi mới đi dạy, thầy chú ý tới ai?", "answer": "Những học trò xuất chúng", "distractors": ["Những học trò nghèo", "Những học trò nghịch ngợm", "Mọi học trò như nhau"], "explanation": "眼里只有那些出类拔萃的学生."},
+        {"id": "zn20-1", "prompt": "Vì sao thầy thấy hổ thẹn?", "answer": "Không nhớ tên người học trò đã chăm sóc mình", "distractors": ["Đã dạy sai một bài", "Không đủ tiền chữa bệnh", "Đã quên lời hứa quay lại thăm trường cũ"], "explanation": "我搜肠刮肚，竟想不起她的名字, trong khi cô nhớ lời thầy hai mươi năm."},
+        {"id": "zn20-2", "prompt": "Theo thầy, điều gì mới đáng tiếc?", "answer": "Sống qua quýt", "distractors": ["Sống bình thường", "Không nổi tiếng", "Không giàu có"], "explanation": "值得遗憾的，是敷衍了事地度过平凡的一生."}
+      ] }
+  ]
+}

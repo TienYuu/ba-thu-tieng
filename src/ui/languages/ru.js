@@ -16,7 +16,7 @@ import { practicePages } from './practice.js';
 import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage, wordCard } from './vocabulary.js';
 
-const SECTIONS = ['path', 'letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice', 'classics'];
+const SECTIONS = ['path', 'letters', 'writing', 'typing', 'tenses', 'words', 'grammar', 'practice', 'listening', 'classics'];
 
 export function createRussianScreen(language) {
   const { meta, letters, letterGroups, starterWords, tenses, verbs, pronouns, futureBe, pastEndings } = language;
@@ -57,6 +57,7 @@ export function createRussianScreen(language) {
 
     grammar: grammar.render,
     practice: () => speaking.render() + practice.render(),
+    listening: practice.listenings.renderLevels,
     classics: classics.render,
 
     words: () => words.render() + button(t('ru.typing.learnedWords'), { act: 'ru.typeWords' }, { style: 'outline' }),

@@ -8,6 +8,11 @@ export const rich = text => escape(text)
   .replace(/\^(.+?)\^/g, '<span class="hand">$1</span>')
   .replace(/\n/g, '<br>');
 
+/** Cụm chữ Hán hoặc chữ số, không lấy kana và dấu câu. */
+const RUBY = /([\p{Script=Han}\u3005\u30f6\d]+)\[(.+?)\]/gu;
+/** Chữ có furigana: cách đọc trong [ ] đứng trên cụm kanji ngay trước nó. */
+export const rubyHtml = text => escape(text).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>');
+
 const kebab = name => name.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`);
 /** { act: 'tab', value: 1 } thành data-act="tab" data-value="1". Bỏ qua giá trị rỗng. */
 export const dataset = values => Object.entries(values)

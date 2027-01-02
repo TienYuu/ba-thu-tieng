@@ -6,7 +6,8 @@
       {"id":"start-3","name":"Chào hỏi và xưng hô","items":["hz-我","hz-你","hz-他","hz-她","hz-我们","hz-人","hz-请","hz-谢谢","hz-不客气","hz-对不起","hz-没关系","hz-再见","hz-喂"],"dialogues":["0"]},
       {"id":"start-4","name":"Gia đình và nghề nghiệp","items":["hz-爸爸","hz-妈妈","hz-儿子","hz-女儿","hz-朋友","hz-老师","hz-学生","hz-同学","hz-医生","hz-先生","hz-小姐","hz-名字"],"readings":["0"]},
       {"id":"start-5","name":"Số đếm và lượng từ","items":["hz-一","hz-二","hz-三","hz-四","hz-五","hz-六","hz-七","hz-八","hz-九","hz-十","hz-个","hz-本","hz-块","hz-些","hz-岁","hz-多","hz-少","hz-一点儿"]},
-      {"id":"start-6","name":"Câu hỏi đầu tiên","items":["hz-是","hz-有","hz-没有","hz-在","hz-什么","hz-谁","hz-哪","hz-哪儿","hz-几","hz-多少","hz-怎么","hz-怎么样","hz-吗","hz-呢","hz-这","hz-那","hz-的","hz-了","hz-和"],"grammar":["0"]}
+      {"id":"start-6","name":"Câu hỏi đầu tiên","items":["hz-是","hz-有","hz-没有","hz-在","hz-什么","hz-谁","hz-哪","hz-哪儿","hz-几","hz-多少","hz-怎么","hz-怎么样","hz-吗","hz-呢","hz-这","hz-那","hz-的","hz-了","hz-和"],"grammar":["0"]},
+      {"id":"start-listening","name":"Bài nghe dài","listenings":["0","1","2"]}
     ]},
     {"id":"hsk1","name":"A1 (HSK 1)","summary":"Câu ngắn về cuộc sống hằng ngày","lessons":[
       {"id":"hsk1-1","name":"Thời gian","items":["hz-今天","hz-明天","hz-昨天","hz-现在","hz-上午","hz-中午","hz-下午","hz-年","hz-月","hz-星期","hz-号","hz-点","hz-分钟","hz-时候"],"dialogues":["12"]},
@@ -18,6 +19,7 @@
       {"id":"hsk1-7","name":"Tính từ đầu tiên","items":["hz-好","hz-大","hz-小","hz-冷","hz-热","hz-高兴","hz-漂亮","hz-很","hz-太","hz-都","hz-不"],"readings":["14"]},
       {"id":"hsk1-8","name":"Bộ thủ thường gặp","groups":["radical-frequent"]},
       {"id":"hsk1-9","name":"Từ nhỏ hay dùng","items":["hz-零","hz-男","hz-女","hz-姓","hz-完","hz-吧","hz-就","hz-铅笔"]},
+      {"id":"hsk1-listening","name":"Bài nghe dài","listenings":["3","4","5"]},
       {"id":"hsk1-classics","name":"Tác phẩm kinh điển","readings":["c0","c9"]}
     ]},
     {"id":"hsk2","name":"A2 (HSK 2)","summary":"Mua sắm, hỏi đường, kể việc đã làm","lessons":[
@@ -31,6 +33,7 @@
       {"id":"hsk2-8","name":"Tính từ và màu sắc","items":["hz-高","hz-长","hz-新","hz-贵","hz-便宜","hz-快","hz-慢","hz-远","hz-近","hz-忙","hz-累","hz-对","hz-错","hz-好吃","hz-快乐","hz-白","hz-黑","hz-红"],"readings":["2"]},
       {"id":"hsk2-9","name":"Phó từ và từ nối","items":["hz-也","hz-还","hz-再","hz-最","hz-真","hz-非常","hz-已经","hz-正在","hz-一起","hz-别","hz-可能","hz-从","hz-离","hz-因为","hz-所以","hz-但是","hz-为什么"],"grammar":["5"],"dialogues":["4"]},
       {"id":"hsk2-10","name":"Từ nhỏ và thời tiết","items":["hz-一下","hz-往","hz-得","hz-过","hz-着","hz-比","hz-虽然","hz-宾馆","hz-打篮球","hz-日","hz-晴","hz-阴","hz-雪"]},
+      {"id":"hsk2-listening","name":"Bài nghe dài","listenings":["6","7","8"]},
       {"id":"hsk2-classics","name":"Tác phẩm kinh điển","readings":["c1","c2","c10"]}
     ]},
     {"id":"hsk3","name":"B1 (HSK 3)","summary":"Kể chuyện, so sánh, nêu ý kiến","lessons":[
@@ -54,6 +57,7 @@
       {"id":"hsk3-18","name":"Tính chất","items":["hz-一样","hz-一般","hz-安静","hz-干净","hz-容易","hz-难","hz-方便","hz-清楚","hz-重要","hz-主要","hz-奇怪","hz-热情","hz-坏","hz-旧","hz-短","hz-差"]},
       {"id":"hsk3-19","name":"Thời gian và trình tự","items":["hz-先","hz-然后","hz-最后","hz-马上","hz-一会儿","hz-一边","hz-久","hz-又","hz-越","hz-极","hz-多么","hz-比较","hz-当然"]},
       {"id":"hsk3-20","name":"Giới từ, đại từ và từ nối","items":["hz-把","hz-被","hz-跟","hz-为","hz-向","hz-关于","hz-根据","hz-像","hz-自己","hz-别人","hz-其他","hz-只","hz-只有","hz-不但","hz-地","hz-啊"]},
+      {"id":"hsk3-listening","name":"Bài nghe dài","listenings":["9","10","11"]},
       {"id":"hsk3-classics","name":"Tác phẩm kinh điển","readings":["c3","c4","c11","c12","c13"]}
     ]},
     {"id":"hsk4","name":"B2 (HSK 4)","summary":"Bàn luận, từ nối phức tạp, tản văn ngắn","lessons":[
@@ -65,6 +69,7 @@
       {"id":"hsk4-6","name":"Thay đổi và mô tả","items":["hz-发展","hz-变化","hz-改变","hz-增加","hz-减少","hz-提高","hz-降低","hz-影响","hz-普遍","hz-复杂","hz-简单","hz-相同"],"dialogues":["13"]},
       {"id":"hsk4-7","name":"Mua sắm và dịch vụ","items":["hz-打折","hz-价格","hz-质量","hz-免费","hz-排队","hz-逛","hz-顾客","hz-信用卡"]},
       {"id":"hsk4-8","name":"Khoa học và tự nhiên","items":["hz-科学","hz-技术","hz-环境","hz-地球","hz-植物","hz-温度","hz-海洋","hz-空气"],"readings":["16"]},
+      {"id":"hsk4-listening","name":"Bài nghe dài","listenings":["12","13","14"]},
       {"id":"hsk4-classics","name":"Tác phẩm kinh điển","readings":["c14","c7","c17","c18"]}
     ]},
     {"id":"hsk5","name":"C1 (HSK 5)","summary":"Công việc, xã hội, lập luận, đọc truyện trọn vẹn","lessons":[
@@ -76,6 +81,7 @@
       {"id":"hsk5-6","name":"Từ nối trong văn viết","items":["hz-从而","hz-何况","hz-假如","hz-总之","hz-此外","hz-与其","hz-宁可","hz-哪怕","hz-反而","hz-的确","hz-毕竟","hz-尽量"]},
       {"id":"hsk5-7","name":"Sức khỏe và tâm lý","items":["hz-心理","hz-情绪","hz-疲劳","hz-治疗","hz-过敏","hz-恢复","hz-预防","hz-手术","hz-寿命","hz-消化","hz-呼吸","hz-着凉"],"dialogues":["14"]},
       {"id":"hsk5-8","name":"Công nghệ và học thuật","items":["hz-软件","hz-数据","hz-程序","hz-下载","hz-智慧","hz-教训","hz-培养","hz-论文","hz-实验","hz-资料","hz-项目","hz-沟通"]},
+      {"id":"hsk5-listening","name":"Bài nghe dài","listenings":["15","16","17"]},
       {"id":"hsk5-classics","name":"Tản văn và thơ hiện đại","readings":["c6","c16","c15"]},
       {"id":"hsk5-luxun","name":"Lỗ Tấn: Cố hương, Khổng Ất Kỷ","readings":["c8","c27","c19","c20","c28","c21","c29","c22"]}
     ]},
@@ -88,6 +94,7 @@
       {"id":"hsk6-6","name":"Khoa học và sự sống","items":["hz-探索","hz-繁殖","hz-进化","hz-遗传","hz-细胞","hz-辐射","hz-生态","hz-精密","hz-蔓延","hz-蕴藏","hz-栽培","hz-奠定"]},
       {"id":"hsk6-7","name":"Đối nhân xử thế","items":["hz-和睦","hz-辜负","hz-迁就","hz-体谅","hz-敷衍","hz-拘束","hz-慷慨","hz-吝啬","hz-虚伪","hz-真挚","hz-包庇","hz-牵制"]},
       {"id":"hsk6-8","name":"Lịch sử và di sản","items":["hz-文物","hz-考古","hz-朝代","hz-遗产","hz-起源","hz-演变","hz-继承","hz-工艺品","hz-雕塑","hz-文献","hz-古董","hz-演绎"]},
+      {"id":"hsk6-listening","name":"Bài nghe dài","listenings":["18","19","20"]},
       {"id":"hsk6-classics","name":"Luận ngữ và Lỗ Tấn","readings":["c5","c23","c24","c25","c26"]}
     ]}
   ]

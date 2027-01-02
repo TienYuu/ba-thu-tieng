@@ -1,6 +1,7 @@
 import { getItem, hasItem } from '../core/catalog.js';
 import { t } from '../core/i18n.js';
 import { button, page } from './components.js';
+import { stopPlaying } from '../core/speech.js';
 import { speechFor } from '../languages/speaking.js';
 import { icon } from './icons.js';
 import { createLanguageScreens, detailOf } from './languages/index.js';
@@ -83,6 +84,7 @@ export function createApp() {
   document.addEventListener('keydown', event => active().onKey?.(event));
   window.addEventListener('hashchange', () => {
     turnOffMic();
+    stopPlaying();
     if (byId('dialog').open) byId('dialog').close();
     render();
     scrollTo(0, 0);

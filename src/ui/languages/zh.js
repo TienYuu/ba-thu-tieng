@@ -16,7 +16,7 @@ import { practicePages } from './practice.js';
 import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage } from './vocabulary.js';
 
-const SECTIONS = ['path', 'radicals', 'writing', 'pinyin', 'words', 'grammar', 'practice', 'classics'];
+const SECTIONS = ['path', 'radicals', 'writing', 'pinyin', 'words', 'grammar', 'practice', 'listening', 'classics'];
 /** Đường nét biểu diễn cao độ của bốn thanh. */
 const CONTOURS = { 1: 'M8 8H52', 2: 'M8 24L52 7', 3: 'M8 24Q24 46 34 36T52 16', 4: 'M8 7L52 38' };
 const contour = tone => `<svg viewBox="0 0 60 44" width="60" height="44" aria-hidden="true"><path d="M4 6H56M4 22H56M4 38H56" stroke="currentColor" opacity=".18"/><path d="${CONTOURS[tone]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -77,6 +77,7 @@ export function createChineseScreen(language) {
     words: { subtitle: () => t('zh.vocabulary.words.subtitle', { count: language.vocabularies.words.words.length }), body: words.render },
     grammar: { subtitle: () => t('grammar.subtitle', { count: language.topics.length }), body: grammar.render },
     practice: { subtitle: practice.subtitle, body: () => speaking.render() + practice.render() },
+    listening: { subtitle: practice.listenings.subtitle, body: practice.listenings.renderLevels },
     classics: { subtitle: classics.subtitle, body: classics.render },
   };
 

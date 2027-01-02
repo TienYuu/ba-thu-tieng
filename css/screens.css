@@ -104,6 +104,7 @@ main:has(> .lesson) { padding-bottom: 0; }
 .chat { display: grid; gap: 10px; }
 .bubble { display: flex; gap: 6px; align-items: center; justify-self: start; max-width: 92%; background: var(--soft); border-radius: 4px 18px 18px; padding: 8px 16px 8px 4px; }
 .bubble.mine { justify-self: end; flex-direction: row-reverse; background: var(--lang); color: var(--on-lang); border-radius: 18px 4px 18px 18px; padding: 8px 4px 8px 16px; }
+.bubble.other { justify-self: end; border-radius: 18px 4px 18px 18px; }
 .bubble.mine .dim { color: inherit; opacity: .85; }
 .bubble .line { font-size: 18px; font-weight: 600; }
 .bubble .line:is(:lang(zh), :lang(ja)) { font-size: 21px; }

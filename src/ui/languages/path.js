@@ -17,9 +17,9 @@ const PREFIX = 'lesson-';
 
 /**
  * Lộ trình: chọn mức độ, danh sách bài học của mức đó và trang của từng bài. Dùng chung cho mọi ngôn ngữ.
- * practice: { dialogues?, readings } là các trang hội thoại và bài đọc của ngôn ngữ, để vẽ danh sách của riêng một bài.
+ * practice: { dialogues, readings, listenings } là các trang hội thoại, bài đọc và bài nghe của ngôn ngữ, để vẽ danh sách của riêng một bài.
  */
-export function pathPages(language, { dialogues, readings }) {
+export function pathPages(language, { dialogues, readings, listenings }) {
   const { path } = language;
   const { id: lang } = language.meta;
   const key = `${lang}.path`;
@@ -36,6 +36,7 @@ export function pathPages(language, { dialogues, readings }) {
       lesson.pages.length && t('path.contents.grammar'),
       lesson.dialogues.length && t('path.contents.dialogue'),
       lesson.readings.length && (lesson.cards.length ? t('path.contents.reading') : t('path.contents.works', { count: lesson.readings.length })),
+      lesson.listenings.length && t('path.contents.listenings', { count: lesson.listenings.length }),
     ].filter(Boolean).join(', ');
   }
   const lessonRow = (lesson, i) => row({
@@ -67,6 +68,7 @@ export function pathPages(language, { dialogues, readings }) {
         ${lesson.pages.length ? part(t('path.grammar'), `<div>${lesson.pages.map(entry => row({ data: { go: entry.hash }, title: entry.name, detail: entry.detail, side: accuracyText(entry.ids) })).join('')}</div>`) : ''}
         ${lesson.dialogues.length ? part(t('path.dialogues'), dialogues.render(entry => lesson.dialogues.includes(entry))) : ''}
         ${lesson.readings.length ? part(t(lesson.cards.length ? 'path.readings' : 'path.works'), readings.render(entry => lesson.readings.some(({ id }) => id === entry.id))) : ''}
+        ${lesson.listenings.length ? part(t('path.listenings'), listenings.render(entry => lesson.listenings.includes(entry))) : ''}
         ${lesson.cards.length ? part(t('path.items'), `<div class="list">${lesson.cards.map(itemRow).join('')}</div>`) : ''}
         ${next ? button(t('path.next', next), { go: hashOf(next) }, { style: 'outline' }) : ''}`, lang);
   }

@@ -5,6 +5,7 @@ import { unseen } from '../core/progress.js';
 import { pick, shuffle, unique } from '../core/util.js';
 import { createDialogues } from './dialogues.js';
 import { askBlank, blankItems } from './grammar.js';
+import { createListenings } from './listening.js';
 import { createPath } from './path.js';
 import { grammarFor } from './practice.js';
 import { createReadings } from './readings.js';
@@ -14,7 +15,7 @@ import { createJapaneseSpeechCheck } from './speaking-ja.js';
 import { createSpeaking } from './speaking.js';
 import { createVocabulary } from './vocabulary.js';
 
-const FILES = { meta: 'language.json', kana: 'kana.json', kanji: 'kanji.json', words: 'words.json', verbs: 'verbs.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', confusable: 'confusable.json', sounds: 'sounds.json', levels: 'levels.json' };
+const FILES = { meta: 'language.json', kana: 'kana.json', kanji: 'kanji.json', words: 'words.json', verbs: 'verbs.json', topics: 'topics.json', dialogues: 'dialogues.json', readings: 'readings.json', classics: 'classics.json', listening: 'listening.json', confusable: 'confusable.json', sounds: 'sounds.json', levels: 'levels.json' };
 /** Tên thể đứng giữa câu nên viết thường. */
 const formName = ({ name }) => name[0].toLowerCase() + name.slice(1);
 const soundOf = word => word.pinyin ?? word.text;
@@ -52,6 +53,7 @@ export async function createJapanese() {
   const speaking = createSpeaking(words, { split: wordsOf });
   const dialogues = createDialogues(data.dialogues);
   const readings = createReadings(data.readings, data.classics, words.words);
+  const listenings = createListenings(data.listening);
 
   /** Chữ để viết tay: mỗi chữ có một mục đọc và một mục viết. */
   const drawn = (list, kind, groupOf) => list.map(entry => ({ id: `w${entry.id}`, baseId: entry.id, group: groupOf(entry), kind, data: entry, skill: 'draw' }));
@@ -67,10 +69,10 @@ export async function createJapanese() {
     ...words.items,
     ...words.words.map(word => ({ id: word.id.replace('jw-', 'jtw-'), baseId: word.id, group: 'word', kind: 'typedWord', data: word, skill: 'type' })),
     ...blankItems(topics, () => 'grammar'),
-    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items,
+    ...sentences.items, ...speaking.items, ...dialogues.items, ...readings.items, ...listenings.items,
   ];
   const formItems = form => verbs.map(verb => `jv-${form.id}-${verb.id}`);
-  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses: forms, tenseItems: formItems, dialogues, readings });
+  const path = createPath(data.levels, { meta: data.meta, items, topics, tenses: forms, tenseItems: formItems, dialogues, readings, listenings });
 
   function askKana({ data: entry, skill }, { listen } = {}) {
     const base = { say: entry.say, layout: 'pair', explanation: t('explain.kana', entry) };
@@ -115,7 +117,7 @@ export async function createJapanese() {
     prompt: t(word.pinyin ? 'ask.jaWord.typeReading' : 'ask.jaWord.type'), say: soundOf(word), explanation: words.explain(word),
   });
 
-  const askers = { kana: askKana, kanji: askKanji, verbForm: askVerbForm, typedWord: askTypedWord, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question };
+  const askers = { kana: askKana, kanji: askKanji, verbForm: askVerbForm, typedWord: askTypedWord, word: words.question, blank: askBlank('pair'), sentence: sentences.question, speech: speaking.question, reply: dialogues.question, reading: readings.question, listening: listenings.question };
 
   const nextKanaSet = () => kanaSets.find(set => unseen(set.items.map(item => item.id)).length);
   const nextKanji = count => unseen(path.inOrder(kanji.map(entry => entry.id))).slice(0, count);
@@ -142,7 +144,7 @@ export async function createJapanese() {
       ];
     },
     vocabularies: { words }, checkSpeech: createJapaneseSpeechCheck(data.sounds.readings),
-    dialogues, readings, topics, kana, kanaSets, kanji, forms, verbs, formItems, examplesOf, nextKanaSet, nextKanji,
+    dialogues, readings, listenings, topics, kana, kanaSets, kanji, forms, verbs, formItems, examplesOf, nextKanaSet, nextKanji,
     keyboard: data.meta.keyboard,
   };
 }

@@ -4,12 +4,12 @@ import { unique } from '../core/util.js';
 
 /**
  * Lộ trình của một ngôn ngữ: các mức độ, mỗi mức gồm nhiều bài học. Nội dung nằm trong data/<mã>/levels.json:
- *   { levels: [{ id, name, summary, isDefault?, lessons: [{ id, name, items?, groups?, tenses?, grammar?, dialogues?, readings? }] }] }
+ *   { levels: [{ id, name, summary, isDefault?, lessons: [{ id, name, items?, groups?, tenses?, grammar?, dialogues?, readings?, listenings? }] }] }
  *   items: mã mục học, groups: lấy mọi mục trắc nghiệm của nhóm, các phần còn lại là mã chủ điểm hoặc mã bài.
- * content: { meta, items, topics, tenses, tenseItems, dialogues, readings } đã được ngôn ngữ đó tạo ra.
+ * content: { meta, items, topics, tenses, tenseItems, dialogues, readings, listenings } đã được ngôn ngữ đó tạo ra.
  *   tenseItems(tense): mã các câu hỏi của một thì
  */
-export function createPath(file, { meta, items, topics, tenses, tenseItems, dialogues, readings }) {
+export function createPath(file, { meta, items, topics, tenses, tenseItems, dialogues, readings, listenings }) {
   const lang = meta.id;
   const byId = (list, id) => {
     const found = list?.find(entry => entry.id === id);
@@ -27,9 +27,10 @@ export function createPath(file, { meta, items, topics, tenses, tenseItems, dial
     ];
     const talks = (lesson.dialogues ?? []).map(id => byId(dialogues?.list, id));
     const texts = (lesson.readings ?? []).map(id => byId(readings.list, id));
-    const practice = [...talks.flatMap(talk => talk.lines.filter(line => line.id).map(line => line.id)), ...texts.flatMap(questionIds)];
+    const heard = (lesson.listenings ?? []).map(id => byId(listenings.list, id));
+    const practice = [...talks.flatMap(talk => talk.lines.filter(line => line.id).map(line => line.id)), ...texts.flatMap(questionIds), ...heard.flatMap(questionIds)];
     const quizIds = [...cards, ...pages.flatMap(page => page.ids)];
-    return { id: lesson.id, name: lesson.name, level, cards, pages, dialogues: talks, readings: texts, quizIds, ids: unique([...quizIds, ...practice]) };
+    return { id: lesson.id, name: lesson.name, level, cards, pages, dialogues: talks, readings: texts, listenings: heard, quizIds, ids: unique([...quizIds, ...practice]) };
   }
   const levels = file.levels.map(({ lessons, ...info }) => {
     const level = { ...info };

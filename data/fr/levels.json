@@ -7,7 +7,8 @@
       {"id":"a0-4","name":"Phát âm: chữ câm và nối âm","items":["fs-21","fs-22","fs-23","fs-24","fs-25","fs-26"]},
       {"id":"a0-5","name":"Chào hỏi","items":["fw-bonjour","fw-salut","fw-bonsoir","fw-au-revoir","fw-à-demain","fw-merci","fw-de-rien","fw-s-il-vous-plaît","fw-pardon","fw-excusez-moi","fw-oui","fw-non","fw-d-accord","fw-ça-va","fw-enchanté","fw-bienvenue"],"dialogues":["0"]},
       {"id":"a0-6","name":"Người và gia đình","items":["fw-un-homme","fw-une-femme","fw-un-enfant","fw-la-famille","fw-le-père","fw-la-mère","fw-le-frère","fw-la-sœur","fw-le-fils","fw-la-fille","fw-un-ami","fw-une-amie","fw-un-médecin","fw-le-professeur","fw-un-étudiant","fw-le-nom"],"readings":["0"]},
-      {"id":"a0-7","name":"Số đếm và lớp học","items":["fw-deux","fw-trois","fw-quatre","fw-cinq","fw-six","fw-sept","fw-huit","fw-neuf","fw-dix","fw-le-livre","fw-le-cahier","fw-le-stylo","fw-la-table","fw-la-chaise","fw-une-école","fw-la-classe"],"grammar":["0"]}
+      {"id":"a0-7","name":"Số đếm và lớp học","items":["fw-deux","fw-trois","fw-quatre","fw-cinq","fw-six","fw-sept","fw-huit","fw-neuf","fw-dix","fw-le-livre","fw-le-cahier","fw-le-stylo","fw-la-table","fw-la-chaise","fw-une-école","fw-la-classe"],"grammar":["0"]},
+      {"id":"a0-listening","name":"Bài nghe dài","listenings":["0","1","2"]}
     ]},
     {"id":"a1","name":"A1","summary":"Giới thiệu bản thân, việc hằng ngày, thì hiện tại","lessons":[
       {"id":"a1-1","name":"Động từ hằng ngày","items":["fw-être","fw-avoir","fw-aller","fw-faire","fw-parler","fw-manger","fw-boire","fw-habiter","fw-travailler","fw-aimer","fw-regarder","fw-écouter"],"tenses":["present"],"grammar":["1"]},
@@ -18,6 +19,7 @@
       {"id":"a1-6","name":"Tính từ thường gặp","items":["fw-grand","fw-petit","fw-bon","fw-mauvais","fw-beau","fw-nouveau","fw-vieux","fw-jeune","fw-chaud","fw-froid","fw-facile","fw-difficile"],"grammar":["4"]},
       {"id":"a1-7","name":"Quần áo và màu sắc","items":["fw-la-robe","fw-la-chemise","fw-le-pantalon","fw-la-chaussure","fw-le-manteau","fw-le-sac","fw-rouge","fw-bleu","fw-vert","fw-blanc","fw-noir","fw-jaune"]},
       {"id":"a1-8","name":"Muốn, có thể, từ nối","items":["fw-vouloir","fw-pouvoir","fw-prendre","fw-venir","fw-voir","fw-acheter","fw-lire","fw-écrire","fw-dormir","fw-et","fw-mais","fw-avec"],"tenses":["futurproche"]},
+      {"id":"a1-listening","name":"Bài nghe dài","listenings":["3","4","5"]},
       {"id":"a1-classics","name":"Ngụ ngôn dễ đọc","readings":["c0"]}
     ]},
     {"id":"a2","name":"A2","summary":"Kể chuyện đã qua, đi lại, mua sắm, sức khỏe","lessons":[
@@ -35,6 +37,7 @@
       {"id":"a2-12","name":"Động từ hằng ngày","items":["fw-se-lever","fw-se-coucher","fw-ouvrir","fw-fermer","fw-chercher","fw-trouver","fw-attendre","fw-répondre","fw-demander","fw-aider","fw-donner","fw-mettre","fw-entrer"]},
       {"id":"a2-13","name":"Tính từ và vị trí","items":["fw-long","fw-court","fw-propre","fw-sale","fw-lourd","fw-rapide","fw-libre","fw-occupé","fw-devant","fw-derrière","fw-sous","fw-entre","fw-loin"]},
       {"id":"a2-14","name":"Giải trí và thời gian","items":["fw-la-musique","fw-une-chanson","fw-un-film","fw-un-jeu","fw-le-musée","fw-la-piscine","fw-nager","fw-courir","fw-danser","fw-le-week-end","fw-une-année","fw-tard","fw-tôt"]},
+      {"id":"a2-listening","name":"Bài nghe dài","listenings":["6","7","8"]},
       {"id":"a2-classics","name":"Hugo và La Fontaine","readings":["c1","c2"]}
     ]},
     {"id":"b1","name":"B1","summary":"Nêu ý kiến, kể kinh nghiệm, tương lai và giả định","lessons":[
@@ -52,6 +55,7 @@
       {"id":"b1-12","name":"Sức khỏe và lối sống","items":["fw-la-santé","fw-une-habitude","fw-un-régime","fw-le-sommeil","fw-une-douleur","fw-un-rhume","fw-une-blessure","fw-une-ordonnance","fw-respirer","fw-se-sentir","fw-grossir","fw-maigrir","fw-fort"]},
       {"id":"b1-13","name":"Thiên nhiên và nơi ở","items":["fw-la-campagne","fw-la-forêt","fw-une-rivière","fw-un-lac","fw-une-île","fw-un-oiseau","fw-un-cheval","fw-le-ciel","fw-une-étoile","fw-un-village","fw-un-loyer","fw-un-orage","fw-la-chaleur"]},
       {"id":"b1-14","name":"Thời gian và mức độ","items":["fw-autrefois","fw-récemment","fw-bientôt","fw-tout-de-suite","fw-pendant-que","fw-avant","fw-après","fw-presque","fw-assez","fw-trop","fw-seulement","fw-par-exemple","fw-à-peu-près"]},
+      {"id":"b1-listening","name":"Bài nghe dài","listenings":["9","10","11"]},
       {"id":"b1-classics","name":"Verlaine và Perrault","readings":["c3","c4","c5"]}
     ]},
     {"id":"b2","name":"B2","summary":"Tranh luận, xã hội, văn hóa, subjonctif","lessons":[
@@ -63,6 +67,7 @@
       {"id":"b2-6","name":"Tính cách","items":["fw-têtu","fw-généreux","fw-égoïste","fw-sensible","fw-bavard","fw-paresseux","fw-courageux","fw-méfiant","fw-la-patience","fw-un-défaut","fw-se-comporter","fw-mentir"]},
       {"id":"b2-7","name":"Hành động và thay đổi","items":["fw-atteindre","fw-éviter","fw-empêcher","fw-améliorer","fw-remplacer","fw-renoncer","fw-s-adapter","fw-se-rendre-compte","fw-parvenir","fw-un-échec","fw-un-effort","fw-un-bouleversement"],"tenses":["plusqueparfait"],"grammar":["13"]},
       {"id":"b2-8","name":"Cụm nói hay gặp","items":["fw-avoir-besoin-de","fw-avoir-envie-de","fw-avoir-l-habitude-de","fw-faire-semblant","fw-en-avoir-marre","fw-tenir-compte-de","fw-se-débrouiller","fw-tomber-en-panne","fw-donner-un-coup-de-main","fw-valoir-la-peine","fw-être-en-train-de","fw-il-s-agit-de"],"dialogues":["8"]},
+      {"id":"b2-listening","name":"Bài nghe dài","listenings":["12","13","14"]},
       {"id":"b2-classics","name":"Rimbaud, Hugo, Maupassant","readings":["c6","c7","c8"]}
     ]},
     {"id":"c1","name":"C1","summary":"Văn viết trang trọng, thành ngữ, passé simple","lessons":[
@@ -74,6 +79,7 @@
       {"id":"c1-6","name":"Công việc và tổ chức","items":["fw-une-échéance","fw-un-cahier-des-charges","fw-déléguer","fw-pallier","fw-assumer","fw-solliciter","fw-une-compétence","fw-un-licenciement","fw-la-rémunération","fw-mener-à-bien","fw-un-atout","fw-un-aléa"],"grammar":["16"]},
       {"id":"c1-7","name":"Thành ngữ","items":["fw-poser-un-lapin","fw-avoir-le-cafard","fw-tomber-dans-les-pommes","fw-coûter-les-yeux-de-la-tête","fw-avoir-un-poil-dans-la-main","fw-vendre-la-mèche","fw-mettre-les-pieds-dans-le-plat","fw-donner-sa-langue-au-chat","fw-avoir-la-tête-dans-les-nuages","fw-faire-la-grasse-matinée","fw-passer-l-éponge","fw-jeter-l-éponge"],"dialogues":["10"]},
       {"id":"c1-8","name":"Văn chương và bút pháp","items":["fw-un-récit","fw-un-dénouement","fw-une-intrigue","fw-un-narrateur","fw-une-métaphore","fw-un-vers","fw-évoquer","fw-dépeindre","fw-sobre","fw-une-ébauche","fw-puiser","fw-foisonner"]},
+      {"id":"c1-listening","name":"Bài nghe dài","listenings":["15","16","17"]},
       {"id":"c1-classics","name":"Baudelaire và Voltaire","readings":["c9","c10"]}
     ]},
     {"id":"c2","name":"C2","summary":"Từ hiếm, sắc thái tinh tế, đọc Flaubert và Proust","lessons":[
@@ -85,6 +91,7 @@
       {"id":"c2-6","name":"Tính tình và dáng vẻ","items":["fw-taciturne","fw-truculent","fw-diaphane","fw-hâve","fw-sibyllin","fw-primesautier","fw-ombrageux","fw-atrabilaire","fw-impavide","fw-matois","fw-chafouin","fw-alangui"],"dialogues":["12"]},
       {"id":"c2-7","name":"Thành ngữ hiếm","items":["fw-battre-la-campagne","fw-tirer-à-hue-et-à-dia","fw-être-sur-la-sellette","fw-ménager-la-chèvre-et-le-chou","fw-faire-long-feu","fw-à-brûle-pourpoint","fw-tomber-de-Charybde-en-Scylla","fw-à-l-emporte-pièce","fw-tenir-la-dragée-haute","fw-faire-amende-honorable","fw-se-perdre-en-conjectures","fw-avoir-maille-à-partir"]},
       {"id":"c2-8","name":"Liên từ và cụm trang trọng","items":["fw-nonobstant","fw-derechef","fw-sciemment","fw-itou","fw-peu-ou-prou","fw-a-fortiori","fw-in-fine","fw-quoi-qu-il-en-soit","fw-force-est-de-constater","fw-à-l-aune-de","fw-il-appert","fw-en-l-occurrence"],"grammar":["19"]},
+      {"id":"c2-listening","name":"Bài nghe dài","listenings":["18","19","20"]},
       {"id":"c2-classics","name":"Flaubert","readings":["c11"]},
       {"id":"c2-proust","name":"Proust","readings":["c12","c13"]}
     ]}

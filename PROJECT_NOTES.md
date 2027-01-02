@@ -24,9 +24,11 @@ Mỗi ô: số từ (và cụm), chủ điểm ngữ pháp, hội thoại, bài 
 | C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 4 |
 | **Tổng** | 885, 22, 16, 17, 30 | 815, 22, 16, 16, 31 | 813, 27, 13, 18, 34 | 780, 20, 13, 13, 14 | 780, 20, 13, 13, 18 |
 
+Mỗi bậc của mỗi thứ tiếng còn có 3 bài nghe dài, tổng 21 bài một thứ tiếng.
+
 Ngoài ra: Nhật có 208 kana, 445 kanji, 11 thể với 16 động từ mẫu; Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (813 gồm 618 từ, 107 phrasal verb, 88 idiom).
 
-**Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ngôn ngữ chưa đủ bậc phải có `"isGrowing": true` trong `language.json`, đủ bảy bậc thì bỏ dòng đó. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
+**Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. Bậc nào cũng ít nhất 3 bài nghe. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ngôn ngữ chưa đủ bậc phải có `"isGrowing": true` trong `language.json`, đủ bảy bậc thì bỏ dòng đó. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
 
 Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 
@@ -38,6 +40,7 @@ Từ nào có câu ví dụ thì cũng có một bài luyện nói.
 | Thêm từ | `data/zh/words.json`, `data/ru/words.json`, `data/en/{business,phrasal-verbs,idioms}.json` | rồi thêm `id` vào một bài trong `levels.json` |
 | Thêm ngữ pháp | `data/zh/grammar.json`, `data/ru/topics.json`, `data/en/grammar.json` | như trên. `data/ru/grammar.json` là bảng chia động từ, không phải chủ điểm |
 | Thêm hội thoại, bài đọc | `data/<mã>/dialogues.json`, `readings.json` | bài đọc Trung và Nga phải có đủ từ trong `glossary` |
+| Thêm bài nghe dài | `data/<mã>/listening.json` | thêm `id` vào `listenings` của bài `<bậc>-listening` trong `levels.json`; trang ở `src/ui/languages/listening.js`, cao độ từng vai ở `CONFIG.speech.pitches` |
 | Thêm tác phẩm kinh điển | `data/<mã>/classics.json` | thêm `id` vào bài `<mức>-classics` trong `levels.json`; trang danh sách ở `src/ui/languages/classics.js` |
 | Tiếng Pháp: âm, động từ, thì | `data/fr/sounds.json`, `data/fr/verbs.json` | dạng chia lấy từ Lefff. passé composé, plus-que-parfait, futur proche do `src/languages/fr.js` ghép ra (`table`). Thêm thì: `tenses` trong `verbs.json`, `table`, nhóm trong `language.json`, `explain.frenchTense` trong `i18n/vi.json` |
 | Tiếng Nhật: kana, kanji, thể động từ | `data/ja/{kana,kanji,verbs}.json` | thêm chữ để viết thì phải có dòng nét trong `strokes.json`; thêm thể: `forms` trong `verbs.json` rồi `tenses` của một bài trong `levels.json` |
@@ -75,6 +78,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | `zh.js`, `ru.js`, `en.js` | `createChinese`, `createRussian`, `createEnglish`: tải dữ liệu, tạo `items`, `question()`, `planSteps(count)`, `path` |
 | `path.js` | `createPath(file, content)`, xem mục Lộ trình |
 | `vocabulary.js`, `sentences.js`, `grammar.js`, `dialogues.js`, `readings.js` | `createVocabulary`, `createSentences`, `blankItems` và `askBlank`, `createDialogues`, `createReadings`: dùng chung cho mọi ngôn ngữ |
+| `listening.js` | `createListenings(file)`: bài nghe dài, trả về `{ list, items, question }` |
 | `speaking.js` | `createSpeaking(vocabulary)`, `speechFor(wordIds)`, `createSpeechCheck(meta, sounds)`: so lời nói với câu mẫu từng từ |
 | `ja.js`, `speaking-ja.js` | `createJapanese`; `createJapaneseSpeechCheck(readings)`: so cả mặt chữ lẫn cách đọc kana, khớp một trong hai là đúng |
 | `practice.js` | `grammarFor(path, topics, wordItems)`: câu ngữ pháp kèm trong kế hoạch |
@@ -85,14 +89,14 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 - `app.js`: `createApp`, định tuyến và bắt sự kiện bấm (`data-act`, `data-go`, `data-say`).
 - `components.js`: mảnh giao diện (`button`, `row`, `chipRow`, `header`, `page`...). `launch.js`: `startQuiz`, `startCards`, `startWriting`, `startSpeaking`. `mic.js`: `micPanel`, `turnOnMic`, `turnOffMic`.
 - `ui-state.js`: trạng thái không lưu. `enterLesson`, `leaveLesson`, `backOf(lang)` giúp nút quay lại trở về đúng bài học.
-- `languages/{zh,ru,en}.js`: trang từng ngôn ngữ, mảng `SECTIONS` là thứ tự tab. Trang dùng chung: `path`, `vocabulary`, `grammar`, `practice`, `dialogue`, `reading`, `classics`.
+- `languages/{zh,ru,en}.js`: trang từng ngôn ngữ, mảng `SECTIONS` là thứ tự tab. Trang dùng chung: `path`, `vocabulary`, `grammar`, `practice`, `dialogue`, `reading`, `listening`, `classics`.
 - `screens/`: `home`, `plan`, `quiz-setup`, `quiz-run`, `cards`, `writing`, `exam`, `mistakes`, `stats`.
 
 ### `src/writing/`: khung viết
 `hanzi-pad.js` (chữ Hán, dùng Hanzi Writer), `ink-pad.js` và `ink-score.js` (chữ Nga, chấm theo hình), `stroke-order.js` (thứ tự nét).
 
 ### Địa chỉ trong app
-`#home`, `#plan`, `#quiz`, `#stats`, `#mistakes`, `#zh`, `#ru`, `#en`, `#<mã>-lesson-<id bài>`, `#<mã>-grammar-<id>`, `#<mã>-dialogue-<id>`, `#<mã>-reading-<id>`, `#en-eu0`, `#ru-present`.
+`#home`, `#plan`, `#quiz`, `#stats`, `#mistakes`, `#zh`, `#ru`, `#en`, `#<mã>-lesson-<id bài>`, `#<mã>-grammar-<id>`, `#<mã>-dialogue-<id>`, `#<mã>-reading-<id>`, `#<mã>-listening-<id>`, `#en-eu0`, `#ru-present`.
 
 ## Lộ trình
 
@@ -100,7 +104,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 
 ```
 { "levels": [ { "id", "name", "summary", "isDefault"?, "lessons": [
-    { "id", "name", "items"?: [id mục], "groups"?: [id nhóm], "tenses"?, "grammar"?, "dialogues"?, "readings"?: [id] } ] } ] }
+    { "id", "name", "items"?: [id mục], "groups"?: [id nhóm], "tenses"?, "grammar"?, "dialogues"?, "readings"?: [id], "listenings"?: [id] } ] } ] }
 ```
 
 - `items` là thẻ học của bài. `groups` lấy mọi mục trắc nghiệm của một nhóm (pinyin, từng nhóm bộ thủ).
@@ -122,6 +126,7 @@ Chiều phụ thuộc: `ui` → `languages`, `writing` → `core` → `config`. 
 | Câu ngữ pháp | `sentence` có `___`, `answer, distractors` (3), `explanation, translation?, pinyin?` | `zg`, `rg`, `eg` + `<chủ điểm>-<số>` |
 | Hội thoại | `lines`, câu có `id` là câu người học trả lời | `zd`, `rd`, `ed` |
 | Bài đọc | `paragraphs, questions, part?`, chữ Trung tách từ bằng `\|` | `zr`, `rr`, `er` |
+| Bài nghe dài | `name, summary, speakers?, lines, questions` (3). Câu: `text, translation, who?` (số thứ tự vai), Trung thêm `pinyin`, Nhật dùng `furigana` thay `text` | bài `0` tới `20`; câu hỏi `zn`, `rn`, `en`, `fn`, `jn` + `<số>-<số>` |
 | Tác phẩm kinh điển | như bài đọc, thêm `author, year, about, isRetold?` và `glossary` riêng; `\n` trong `text` là xuống dòng thơ | bài `c0`, `c1`...; câu hỏi `zc`, `rc`, `ec` + `<số>-<số>` |
 
 Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv-`/`ff-<thì>-<số>` chọn/gõ dạng chia, `fs-` âm tiếng Pháp, `jtw-` gõ từ Nhật, `jv-`/`jf-<thể>-<số>` chọn/gõ thể động từ Nhật, `sp-` luyện nói (không vào lịch ôn chung), `w` + mã là bài viết tay.
@@ -144,6 +149,15 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2027-01-02: Bài nghe dài có câu hỏi
+- **Nội dung thêm:** 105 bài nghe (21 mỗi thứ tiếng, 3 mỗi bậc), 315 câu hỏi. Bài học mới `<bậc>-listening` ngay trước bài kinh điển đầu tiên của bậc. Thể loại: tự giới thiệu, thông báo, tin nhắn thoại, thời tiết, bản tin, phỏng vấn, tranh luận.
+- **Cách học:** tab **Bài nghe**. Nghe cả bài hoặc nghe chậm, trả lời ba câu, trả lời hết mới hiện chữ (có nút xem chữ luôn). Câu hỏi không vào lịch ôn và sổ câu sai vì cần nghe cả bài.
+- **Giọng đọc:** giọng của máy, `speakLines` trong `src/core/speech.js` đọc từng câu. Hai vai dùng chung một giọng ở hai cao độ. Chuyển trang thì `stopPlaying`. Chưa nghe thử trên điện thoại thật.
+- **Code dời chỗ:** `rubyHtml` từ `src/ui/languages/reading.js` sang `src/ui/markup.js`, chỉ nhận chữ Hán trước `[ ]`. Đã so trên mọi bài đọc tiếng Nhật, kết quả như cũ.
+- **Đáp án đúng không được hay dài hơn hẳn** phương án sai, `tests/listening.test.mjs` kiểm tra.
+- **Công cụ soạn:** `/mnt/project-files/ba-thu-tieng/cong-cu-nghe/` (ngoài repo): `<mã>.txt` là nguồn, `build.py` tạo lại `listening.json`, `words-zh.txt`, `fix-zh.txt`, `fix-ja.txt` sửa cách đọc. Chạy `build.py` nhiều lần được, lần sau thay lần trước. Cần `CEDICT` trỏ tới file CC-CEDICT dạng JSON của gói npm `cedict-json`.
+- **Đã soát:** chính tả Nga, Anh, Pháp bằng từ điển; pinyin và furigana đọc lại từng câu. Chưa có người bản ngữ xem lại. Bài Nhập môn ngắn, khoảng 15 tới 20 giây.
 
 ### 2027-01-02: Thêm 793 từ A2 và B1
 - **Nội dung thêm:** Trung 162, Nga 163, Anh 156, Pháp 156, Nhật 156 từ. Bài học mới: Trung `hsk2-10`, `hsk3-11` tới `hsk3-20`; Nga `a2-10` tới `a2-15`, `b1-9` tới `b1-14`; Anh `a2-9` tới `a2-14`, `b1-10` tới `b1-15`; Pháp và Nhật `a2-9` tới `a2-14`, `b1-9` tới `b1-14`. Đều nằm ngay trước bài kinh điển của bậc.

@@ -65,8 +65,8 @@ export const CONFIG = {
 
   backup: { minItems: 20, remindAfterDays: 7, snoozeDays: 2 },
   stats: { days: 7 },
-  /** startTimeout: chờ quá bấy nhiêu mili giây mà máy vẫn im lặng thì báo cho người học. */
-  speech: { rate: 0.85, slowRate: 0.55, startTimeout: 5000 },
+  /** startTimeout: chờ quá bấy nhiêu mili giây mà máy vẫn im lặng thì báo cho người học. pitches: cao độ giọng của từng vai trong bài nghe. */
+  speech: { rate: 0.85, slowRate: 0.55, startTimeout: 5000, pitches: [1.1, 0.75] },
   /**
    * Luyện nói. pass: phần câu phải khớp để tính là đúng, câu có từ shortSentence từ trở xuống thì phải khớp hết.
    * alternatives: số cách hiểu xin từ máy, lấy cách khớp nhất. replyMatch: mức khớp để nhận một câu trả lời trong hội thoại.

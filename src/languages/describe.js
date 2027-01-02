@@ -15,6 +15,7 @@ const byKind = {
   blank: data => ({ title: fillBlank(data.sentence, data.answer), detail: data.translation ?? data.explanation }),
   sentence: data => ({ title: data.example.plain, detail: data.translation }),
   speech: data => ({ title: data.example.plain, detail: data.translation }),
+  listening: data => ({ title: data.prompt, detail: data.answer }),
   reply: data => ({ title: data.text, detail: data.translation }),
 };
 

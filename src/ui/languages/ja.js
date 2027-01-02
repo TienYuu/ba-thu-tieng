@@ -16,7 +16,7 @@ import { practicePages } from './practice.js';
 import { speakingPanel } from './speaking.js';
 import { exampleHtml, vocabularyPage } from './vocabulary.js';
 
-const SECTIONS = ['path', 'kana', 'kanji', 'writing', 'verbs', 'words', 'grammar', 'practice', 'classics'];
+const SECTIONS = ['path', 'kana', 'kanji', 'writing', 'verbs', 'words', 'grammar', 'practice', 'listening', 'classics'];
 const SCRIPTS = ['hiragana', 'katakana'];
 
 export function createJapaneseScreen(language) {
@@ -37,7 +37,7 @@ export function createJapaneseScreen(language) {
   const inLevel = () => kanji.filter(entry => entry.level === kanjiLevel());
 
   const counts = { kanji: kanji.length, forms: forms.length, verbs: verbs.length, words: language.vocabularies.words.words.length, topics: language.topics.length };
-  const own = { path, practice, classics };
+  const own = { path, practice, listening: practice.listenings, classics };
   const subtitle = () => own[section()]?.subtitle() ?? t(`ja.subtitles.${section()}`, counts);
   const scriptName = group => meta.groups.find(entry => entry.id === group).name;
   const scriptChips = (key, groups, current) => chipRow(key, groups.map(value => ({ value, label: scriptName(value) })), current);
@@ -77,6 +77,7 @@ export function createJapaneseScreen(language) {
     words: () => words.render() + button(t('ja.typing'), { act: 'ja.typeWords' }, { style: 'outline' }),
     grammar: grammar.render,
     practice: () => speaking.render() + practice.render(),
+    listening: practice.listenings.renderLevels,
     classics: classics.render,
   };
 

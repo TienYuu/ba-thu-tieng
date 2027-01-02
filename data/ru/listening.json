@@ -1,0 +1,353 @@
+{
+  "listenings": [
+    {"id": "0", "name": "Gia đình của Anna", "summary": "Một người tự giới thiệu",
+      "lines": [
+        {"text": "Привет! Меня зовут Анна. Я студентка.", "translation": "Chào bạn! Mình tên là Anna. Mình là sinh viên."},
+        {"text": "Это моя семья: мама, папа и брат.", "translation": "Đây là gia đình mình: mẹ, bố và em trai."},
+        {"text": "Моя мама врач. Мой папа инженер.", "translation": "Mẹ mình là bác sĩ. Bố mình là kỹ sư."},
+        {"text": "Мой брат Иван ещё маленький. Ему пять лет.", "translation": "Em trai Ivan của mình còn nhỏ. Em năm tuổi."},
+        {"text": "А это наша собака. Она очень хорошая!", "translation": "Còn đây là con chó của nhà mình. Nó rất ngoan!"}
+      ],
+      "questions": [
+        {"id": "rn0-0", "prompt": "Anna làm gì?", "answer": "Là sinh viên", "distractors": ["Là bác sĩ", "Là kỹ sư", "Là giáo viên"], "explanation": "Я студентка."},
+        {"id": "rn0-1", "prompt": "Ai là bác sĩ?", "answer": "Mẹ", "distractors": ["Bố", "Anna", "Ivan"], "explanation": "Моя мама врач. Bố là kỹ sư: инженер."},
+        {"id": "rn0-2", "prompt": "Ivan mấy tuổi?", "answer": "Năm tuổi", "distractors": ["Ba tuổi", "Sáu tuổi", "Chín tuổi"], "explanation": "Ему пять лет."}
+      ] },
+    {"id": "1", "name": "Gặp nhau ở trường", "summary": "Hai người làm quen", "speakers": ["Maria", "Nam"],
+      "lines": [
+        {"who": 0, "text": "Здравствуйте! Я Мария. Как вас зовут?", "translation": "Xin chào! Tôi là Maria. Anh tên là gì?"},
+        {"who": 1, "text": "Здравствуйте! Меня зовут Нам.", "translation": "Xin chào! Tôi tên là Nam."},
+        {"who": 0, "text": "Очень приятно! Вы из Китая?", "translation": "Rất vui được gặp anh! Anh đến từ Trung Quốc à?"},
+        {"who": 1, "text": "Нет, я из Вьетнама. А вы русская?", "translation": "Không, tôi đến từ Việt Nam. Còn chị là người Nga?"},
+        {"who": 0, "text": "Да, я из Москвы. Вы студент?", "translation": "Vâng, tôi ở Moskva. Anh là sinh viên à?"},
+        {"who": 1, "text": "Да, я студент. А вы?", "translation": "Vâng, tôi là sinh viên. Còn chị?"},
+        {"who": 0, "text": "А я учитель. До свидания, Нам!", "translation": "Còn tôi là giáo viên. Tạm biệt Nam!"},
+        {"who": 1, "text": "До свидания!", "translation": "Tạm biệt!"}
+      ],
+      "questions": [
+        {"id": "rn1-0", "prompt": "Nam đến từ đâu?", "answer": "Việt Nam", "distractors": ["Trung Quốc", "Nga", "Nhật Bản"], "explanation": "Я из Вьетнама."},
+        {"id": "rn1-1", "prompt": "Maria làm nghề gì?", "answer": "Giáo viên", "distractors": ["Sinh viên", "Bác sĩ", "Kỹ sư"], "explanation": "А я учитель."},
+        {"id": "rn1-2", "prompt": "Maria đến từ thành phố nào?", "answer": "Moskva", "distractors": ["Sankt-Peterburg", "Hà Nội", "Kazan"], "explanation": "Я из Москвы."}
+      ] },
+    {"id": "2", "name": "Cái này của ai?", "summary": "Hỏi về đồ vật trong phòng", "speakers": ["Oleg", "Lena"],
+      "lines": [
+        {"who": 0, "text": "Лена, что это?", "translation": "Lena, cái gì đây?"},
+        {"who": 1, "text": "Это моя книга.", "translation": "Đây là sách của mình."},
+        {"who": 0, "text": "А это? Это твой телефон?", "translation": "Còn đây? Đây là điện thoại của bạn à?"},
+        {"who": 1, "text": "Нет, это не мой телефон. Это телефон Антона.", "translation": "Không, không phải của mình. Đó là điện thoại của Anton."},
+        {"who": 0, "text": "А где Антон?", "translation": "Thế Anton đâu?"},
+        {"who": 1, "text": "Он дома. Он сегодня не работает.", "translation": "Anh ấy ở nhà. Hôm nay anh ấy không làm việc."},
+        {"who": 0, "text": "Понятно. Спасибо!", "translation": "Hiểu rồi. Cảm ơn!"}
+      ],
+      "questions": [
+        {"id": "rn2-0", "prompt": "Điện thoại là của ai?", "answer": "Anton", "distractors": ["Lena", "Oleg", "Giáo viên"], "explanation": "Это телефон Антона."},
+        {"id": "rn2-1", "prompt": "Cái gì là của Lena?", "answer": "Quyển sách", "distractors": ["Điện thoại", "Cái bàn", "Cái cốc"], "explanation": "Это моя книга."},
+        {"id": "rn2-2", "prompt": "Anton đang ở đâu?", "answer": "Ở nhà", "distractors": ["Ở chỗ làm", "Ở trường", "Ở cửa hàng"], "explanation": "Он дома. Он сегодня не работает."}
+      ] },
+    {"id": "3", "name": "Tin nhắn của bà", "summary": "Tin nhắn thoại gửi cháu",
+      "lines": [
+        {"text": "Алло, Миша, это бабушка. Ты сейчас в школе?", "translation": "Alô, Misha, bà đây. Cháu đang ở trường à?"},
+        {"text": "Сегодня вечером я готовлю суп и рыбу. Мы ужинаем в семь часов.", "translation": "Tối nay bà nấu súp và cá. Nhà mình ăn tối lúc bảy giờ."},
+        {"text": "Но у меня нет хлеба. Купи, пожалуйста, хлеб и молоко.", "translation": "Nhưng nhà hết bánh mì rồi. Cháu mua giúp bà bánh mì và sữa nhé."},
+        {"text": "Магазин находится рядом со школой.", "translation": "Cửa hàng ở ngay cạnh trường."},
+        {"text": "И ещё: сегодня холодно. Где твоя шапка? Она дома!", "translation": "Còn nữa: hôm nay lạnh đấy. Mũ của cháu đâu? Nó ở nhà này!"},
+        {"text": "Не гуляй долго. Я тебя жду. Целую!", "translation": "Đừng đi chơi lâu nhé. Bà đợi cháu. Hôn cháu!"}
+      ],
+      "questions": [
+        {"id": "rn3-0", "prompt": "Bà nhờ Misha mua gì?", "answer": "Bánh mì và sữa", "distractors": ["Cá và súp", "Bánh mì và cá", "Sữa và trà"], "explanation": "Купи, пожалуйста, хлеб и молоко. Súp và cá là món bà nấu."},
+        {"id": "rn3-1", "prompt": "Cửa hàng ở đâu?", "answer": "Cạnh trường", "distractors": ["Cạnh nhà bà", "Gần nhà ga", "Ở trung tâm"], "explanation": "Магазин рядом со школой."},
+        {"id": "rn3-2", "prompt": "Misha quên gì ở nhà?", "answer": "Mũ", "distractors": ["Điện thoại", "Sách", "Tiền"], "explanation": "Где твоя шапка? Она дома!"}
+      ] },
+    {"id": "4", "name": "Một ngày của tài xế taxi", "summary": "Người lái xe kể về công việc",
+      "lines": [
+        {"text": "Меня зовут Виктор. Я работаю в такси.", "translation": "Tôi tên là Viktor. Tôi lái taxi."},
+        {"text": "Я встаю очень рано, в пять часов. Я пью чай и ем бутерброд.", "translation": "Tôi dậy rất sớm, lúc năm giờ. Tôi uống trà và ăn bánh mì kẹp."},
+        {"text": "Утром я работаю, потому что все едут на работу.", "translation": "Buổi sáng tôi làm việc vì mọi người đều đi làm."},
+        {"text": "Днём я дома. Я обедаю и немного сплю.", "translation": "Buổi trưa tôi ở nhà. Tôi ăn trưa và ngủ một chút."},
+        {"text": "Вечером я опять работаю. Люди едут домой, в театр или в ресторан.", "translation": "Buổi tối tôi lại làm việc. Người ta về nhà, đi nhà hát hay nhà hàng."},
+        {"text": "В воскресенье я не работаю. Я играю в футбол с сыном.", "translation": "Chủ nhật tôi không làm việc. Tôi đá bóng với con trai."},
+        {"text": "Я люблю мою работу, потому что я люблю людей и город.", "translation": "Tôi yêu công việc của mình vì tôi yêu con người và thành phố."}
+      ],
+      "questions": [
+        {"id": "rn4-0", "prompt": "Viktor dậy lúc mấy giờ?", "answer": "Năm giờ", "distractors": ["Sáu giờ", "Bảy giờ", "Bốn giờ"], "explanation": "Я встаю в пять часов."},
+        {"id": "rn4-1", "prompt": "Buổi trưa Viktor làm gì?", "answer": "Ở nhà ăn và ngủ", "distractors": ["Lái xe", "Đi nhà hàng với vợ", "Đá bóng"], "explanation": "Днём я дома. Я обедаю и немного сплю."},
+        {"id": "rn4-2", "prompt": "Chủ nhật Viktor làm gì?", "answer": "Đá bóng với con trai", "distractors": ["Đi nhà hát cùng vợ con", "Lái taxi", "Ngủ cả ngày"], "explanation": "Я играю в футбол с сыном."}
+      ] },
+    {"id": "5", "name": "Ở quán cà phê", "summary": "Khách gọi món", "speakers": ["Phục vụ", "Khách"],
+      "lines": [
+        {"who": 0, "text": "Добрый день! Что вы хотите?", "translation": "Xin chào! Chị dùng gì ạ?"},
+        {"who": 1, "text": "Здравствуйте! У вас есть чай?", "translation": "Chào anh! Ở đây có trà không?"},
+        {"who": 0, "text": "Да, есть чёрный и зелёный.", "translation": "Có ạ, có trà đen và trà xanh."},
+        {"who": 1, "text": "Чёрный чай, пожалуйста. И суп.", "translation": "Cho tôi trà đen. Và súp nữa."},
+        {"who": 0, "text": "Извините, супа сегодня нет. Есть салат и пицца.", "translation": "Xin lỗi, hôm nay không có súp. Có sa lát và pizza."},
+        {"who": 1, "text": "Хорошо, тогда салат. Сколько это стоит?", "translation": "Được, vậy cho tôi sa lát. Bao nhiêu tiền?"},
+        {"who": 0, "text": "Чай стоит сто рублей, салат двести. Вместе триста рублей.", "translation": "Trà một trăm rúp, sa lát hai trăm. Tổng cộng ba trăm rúp."},
+        {"who": 1, "text": "Вот, пожалуйста. Где можно сесть?", "translation": "Tiền đây ạ. Tôi ngồi đâu được?"},
+        {"who": 0, "text": "Вон там, у окна.", "translation": "Đằng kia, cạnh cửa sổ."}
+      ],
+      "questions": [
+        {"id": "rn5-0", "prompt": "Khách gọi đồ uống gì?", "answer": "Trà đen", "distractors": ["Trà xanh", "Cà phê", "Nước ép"], "explanation": "Чёрный чай, пожалуйста."},
+        {"id": "rn5-1", "prompt": "Vì sao khách không gọi súp?", "answer": "Hôm nay không có", "distractors": ["Súp đắt quá", "Khách không thích", "Súp đã nguội"], "explanation": "Супа сегодня нет."},
+        {"id": "rn5-2", "prompt": "Khách trả bao nhiêu?", "answer": "300 rúp", "distractors": ["200 rúp", "100 rúp", "400 rúp"], "explanation": "Вместе триста рублей."}
+      ] },
+    {"id": "6", "name": "Thông báo ở sân bay", "summary": "Chuyến bay đổi cửa và đổi giờ",
+      "lines": [
+        {"text": "Внимание! Информация для пассажиров рейса сто двадцать пять Москва – Казань.", "translation": "Xin chú ý! Thông tin dành cho hành khách chuyến bay một trăm hai lăm Moskva đi Kazan."},
+        {"text": "Из-за сильного снега самолёт вылетает позже, не в десять часов, а в одиннадцать тридцать.", "translation": "Vì tuyết rơi dày, máy bay cất cánh muộn hơn, không phải mười giờ mà là mười một giờ ba mươi."},
+        {"text": "Посадка начнётся в одиннадцать часов у выхода номер семь, а не у выхода номер три.", "translation": "Giờ lên máy bay là mười một giờ, tại cửa số bảy chứ không phải cửa số ba."},
+        {"text": "Если вы хотите есть или пить, пожалуйста, идите в кафе на втором этаже.", "translation": "Nếu quý khách muốn ăn hay uống, xin lên quán cà phê ở tầng hai."},
+        {"text": "Покажите там билет, и вы получите бесплатный чай и бутерброд.", "translation": "Quý khách đưa vé ra và sẽ được nhận trà và bánh mì kẹp miễn phí."},
+        {"text": "Пассажиров с маленькими детьми мы приглашаем в детскую комнату, она находится рядом с аптекой.", "translation": "Hành khách có con nhỏ xin mời vào phòng trẻ em, phòng ở cạnh hiệu thuốc."},
+        {"text": "Мы просим прощения и желаем вам приятного полёта.", "translation": "Chúng tôi xin lỗi và chúc quý khách chuyến bay dễ chịu."}
+      ],
+      "questions": [
+        {"id": "rn6-0", "prompt": "Vì sao chuyến bay bị muộn?", "answer": "Tuyết rơi dày", "distractors": ["Máy bay hỏng", "Sương mù", "Phi công ốm"], "explanation": "Из-за сильного снега."},
+        {"id": "rn6-1", "prompt": "Hành khách lên máy bay ở cửa nào?", "answer": "Cửa số 7", "distractors": ["Cửa số 3", "Cửa số 2", "Cửa số 11"], "explanation": "У выхода номер семь, а не у выхода номер три."},
+        {"id": "rn6-2", "prompt": "Đưa vé ở quán cà phê thì được gì?", "answer": "Trà và bánh mì kẹp miễn phí", "distractors": ["Giảm giá bữa trưa", "Chỗ ngồi yên tĩnh", "Nước và đồ chơi cho trẻ"], "explanation": "Вы получите бесплатный чай и бутерброд."}
+      ] },
+    {"id": "7", "name": "Chuyến đi Sankt-Peterburg", "summary": "Một người kể về cuối tuần",
+      "lines": [
+        {"text": "В прошлую субботу мы с подругой ездили в Санкт-Петербург.", "translation": "Thứ bảy tuần trước tôi cùng cô bạn đi Sankt-Peterburg."},
+        {"text": "Мы ехали на поезде четыре часа. Я читала книгу, а Оля спала.", "translation": "Chúng tôi đi tàu bốn tiếng. Tôi đọc sách, còn Olya thì ngủ."},
+        {"text": "Утром погода была хорошая, и мы долго гуляли по городу.", "translation": "Buổi sáng trời đẹp, chúng tôi đi dạo rất lâu trong thành phố."},
+        {"text": "Потом начался дождь, а зонтика у нас не было. Мы пошли в музей.", "translation": "Rồi trời mưa mà chúng tôi không có ô. Chúng tôi vào bảo tàng."},
+        {"text": "В музее было очень интересно, мы видели старые картины и красивые часы.", "translation": "Trong bảo tàng rất thú vị, chúng tôi xem tranh cổ và những chiếc đồng hồ đẹp."},
+        {"text": "Вечером мы хотели пойти в театр, но билетов уже не было.", "translation": "Buổi tối chúng tôi muốn đi nhà hát nhưng đã hết vé."},
+        {"text": "Поэтому мы ужинали в маленьком ресторане у реки. Рыба была очень вкусная!", "translation": "Vì thế chúng tôi ăn tối ở một nhà hàng nhỏ bên sông. Món cá ngon tuyệt!"},
+        {"text": "Летом мы хотим поехать туда ещё раз.", "translation": "Mùa hè chúng tôi muốn tới đó lần nữa."}
+      ],
+      "questions": [
+        {"id": "rn7-0", "prompt": "Trên tàu Olya làm gì?", "answer": "Ngủ", "distractors": ["Đọc sách", "Nghe nhạc", "Ăn sáng"], "explanation": "Я читала книгу, а Оля спала."},
+        {"id": "rn7-1", "prompt": "Vì sao họ vào bảo tàng?", "answer": "Trời mưa mà không có ô", "distractors": ["Họ có vé miễn phí", "Nhà hát đóng cửa", "Trời lạnh mà họ quên áo ấm"], "explanation": "Начался дождь, а зонтика у нас не было."},
+        {"id": "rn7-2", "prompt": "Buổi tối họ đi đâu?", "answer": "Nhà hàng bên sông", "distractors": ["Nhà hát", "Ra ga để về nhà", "Bảo tàng"], "explanation": "Билетов в театр уже не было, поэтому мы ужинали в маленьком ресторане у реки."}
+      ] },
+    {"id": "8", "name": "Tìm căn hộ", "summary": "Gọi điện hỏi thuê nhà", "speakers": ["Chủ nhà", "Người thuê"],
+      "lines": [
+        {"who": 0, "text": "Алло, слушаю вас.", "translation": "Alô, tôi nghe."},
+        {"who": 1, "text": "Здравствуйте! Я звоню по поводу квартиры. Она ещё свободна?", "translation": "Chào chị! Tôi gọi hỏi về căn hộ. Nó còn trống không ạ?"},
+        {"who": 0, "text": "Да, свободна. Это двухкомнатная квартира на пятом этаже.", "translation": "Còn trống. Đây là căn hộ hai phòng ở tầng năm."},
+        {"who": 1, "text": "А лифт в доме есть?", "translation": "Trong nhà có thang máy không?"},
+        {"who": 0, "text": "К сожалению, нет. Но квартира тёплая и светлая, окна в парк.", "translation": "Tiếc là không. Nhưng căn hộ ấm và sáng, cửa sổ nhìn ra công viên."},
+        {"who": 1, "text": "А метро далеко?", "translation": "Tàu điện ngầm có xa không?"},
+        {"who": 0, "text": "Нет, десять минут пешком. И магазин в соседнем доме.", "translation": "Không, đi bộ mười phút. Và cửa hàng ở ngay tòa nhà bên cạnh."},
+        {"who": 1, "text": "Сколько стоит квартира в месяц?", "translation": "Căn hộ giá bao nhiêu một tháng?"},
+        {"who": 0, "text": "Сорок тысяч рублей.", "translation": "Bốn mươi nghìn rúp."},
+        {"who": 1, "text": "Можно посмотреть её завтра вечером?", "translation": "Tối mai tôi xem nhà được không?"},
+        {"who": 0, "text": "Завтра я работаю. Давайте в четверг, в шесть.", "translation": "Mai tôi đi làm. Hẹn thứ năm, lúc sáu giờ nhé."},
+        {"who": 1, "text": "Хорошо, договорились!", "translation": "Vâng, thống nhất thế!"}
+      ],
+      "questions": [
+        {"id": "rn8-0", "prompt": "Căn hộ có điểm gì bất tiện?", "answer": "Không có thang máy", "distractors": ["Xa tàu điện ngầm", "Tối và lạnh", "Không có cửa hàng gần đó"], "explanation": "Лифт в доме есть? К сожалению, нет."},
+        {"id": "rn8-1", "prompt": "Giá thuê mỗi tháng là bao nhiêu?", "answer": "40.000 rúp", "distractors": ["14.000 rúp", "50.000 rúp", "45.000 rúp"], "explanation": "Сорок тысяч рублей."},
+        {"id": "rn8-2", "prompt": "Họ hẹn xem nhà khi nào?", "answer": "Sáu giờ thứ năm", "distractors": ["Tối mai", "Sáu giờ thứ sáu", "Sáng thứ năm"], "explanation": "Давайте в четверг, в шесть."}
+      ] },
+    {"id": "9", "name": "Bản tin buổi sáng", "summary": "Tin ngắn về thành phố",
+      "lines": [
+        {"text": "Доброе утро! В эфире городские новости.", "translation": "Chào buổi sáng! Đây là bản tin thành phố."},
+        {"text": "Сегодня в центре города открывается новая библиотека.", "translation": "Hôm nay ở trung tâm thành phố khai trương một thư viện mới."},
+        {"text": "Она будет работать каждый день до одиннадцати вечера, а по выходным даже ночью.", "translation": "Thư viện sẽ mở mỗi ngày đến mười một giờ đêm, cuối tuần thậm chí mở cả đêm."},
+        {"text": "Кроме книг, здесь есть кафе, зал для занятий и комната, где можно учиться играть на гитаре.", "translation": "Ngoài sách, ở đây còn có quán cà phê, phòng học và một phòng để học chơi ghi ta."},
+        {"text": "Чтобы записаться, нужен только паспорт. Студенты могут записаться через интернет.", "translation": "Để đăng ký chỉ cần hộ chiếu. Sinh viên có thể đăng ký qua mạng."},
+        {"text": "Теперь о транспорте. До пятницы закрыта улица Пушкина, потому что там ремонтируют дорогу.", "translation": "Bây giờ là tin giao thông. Phố Pushkin đóng cửa đến thứ sáu vì đang sửa đường."},
+        {"text": "Автобусы номер пять и двенадцать ходят по соседней улице, поэтому выходите из дома на пятнадцать минут раньше.", "translation": "Xe buýt số năm và mười hai chạy qua phố bên cạnh, vì vậy hãy ra khỏi nhà sớm hơn mười lăm phút."},
+        {"text": "И о погоде: днём будет солнечно, но вечером ожидается сильный ветер. Одевайтесь теплее!", "translation": "Và thời tiết: ban ngày trời nắng, nhưng buổi tối dự kiến có gió mạnh. Hãy mặc ấm!"}
+      ],
+      "questions": [
+        {"id": "rn9-0", "prompt": "Cuối tuần thư viện mở cửa thế nào?", "answer": "Mở cả đêm", "distractors": ["Đến 11 giờ đêm", "Chỉ buổi sáng", "Không mở cửa"], "explanation": "По выходным даже ночью. Ngày thường mới là tới mười một giờ."},
+        {"id": "rn9-1", "prompt": "Vì sao phố Pushkin đóng cửa?", "answer": "Đang sửa đường", "distractors": ["Có lễ hội", "Có tai nạn", "Khai trương thư viện"], "explanation": "Там ремонтируют дорогу."},
+        {"id": "rn9-2", "prompt": "Bản tin khuyên người đi xe buýt điều gì?", "answer": "Ra khỏi nhà sớm hơn 15 phút", "distractors": ["Đi tàu điện ngầm", "Đợi đến thứ sáu", "Mua vé qua mạng trước một ngày"], "explanation": "Выходите из дома на пятнадцать минут раньше."}
+      ] },
+    {"id": "10", "name": "Bỏ thành phố về làng", "summary": "Một phụ nữ kể chuyện đổi đời",
+      "lines": [
+        {"text": "Пять лет назад я работала в Москве в большой компании и хорошо зарабатывала.", "translation": "Năm năm trước tôi làm ở một công ty lớn tại Moskva và kiếm được nhiều tiền."},
+        {"text": "Но я возвращалась домой в девять вечера, плохо спала и почти не видела дочь.", "translation": "Nhưng chín giờ tối tôi mới về nhà, ngủ kém và gần như không gặp con gái."},
+        {"text": "Однажды она нарисовала нашу семью, и меня на рисунке не было.", "translation": "Một hôm con vẽ gia đình mình, và trong tranh không có tôi."},
+        {"text": "Тогда я поняла, что надо что-то менять.", "translation": "Khi đó tôi hiểu rằng phải thay đổi điều gì đó."},
+        {"text": "Мы переехали в деревню, где раньше жили мои дедушка и бабушка.", "translation": "Chúng tôi chuyển về ngôi làng nơi ông bà tôi từng sống."},
+        {"text": "Сначала было очень трудно: зимой дом был холодный, а интернет почти не работал.", "translation": "Lúc đầu rất khó khăn: mùa đông nhà lạnh, mạng thì gần như không chạy."},
+        {"text": "Муж хотел вернуться, но дочь сказала, что ей здесь нравится.", "translation": "Chồng tôi muốn quay lại, nhưng con gái bảo con thích ở đây."},
+        {"text": "Теперь я делаю сыр и продаю его в соседнем городе.", "translation": "Bây giờ tôi làm pho mát và bán ở thành phố bên cạnh."},
+        {"text": "Денег стало меньше, зато мы каждый вечер ужинаем вместе.", "translation": "Tiền ít đi, bù lại tối nào cả nhà cũng ăn cùng nhau."}
+      ],
+      "questions": [
+        {"id": "rn10-0", "prompt": "Điều gì khiến chị quyết định thay đổi?", "answer": "Bức tranh của con gái", "distractors": ["Lời khuyên của bác sĩ", "Mất việc", "Ông bà bị ốm"], "explanation": "Дочь нарисовала нашу семью, и меня на рисунке не было."},
+        {"id": "rn10-1", "prompt": "Lúc đầu ai muốn quay lại thành phố?", "answer": "Chồng chị", "distractors": ["Con gái", "Chị ấy", "Ông bà"], "explanation": "Муж хотел вернуться."},
+        {"id": "rn10-2", "prompt": "Bây giờ chị làm nghề gì?", "answer": "Làm và bán pho mát", "distractors": ["Dạy vẽ", "Làm việc qua mạng", "Mở nhà nghỉ"], "explanation": "Я делаю сыр и продаю его в соседнем городе."}
+      ] },
+    {"id": "11", "name": "Quà cho thầy giáo", "summary": "Hai sinh viên bàn nhau", "speakers": ["Katya", "Dima"],
+      "lines": [
+        {"who": 0, "text": "Дима, в субботу у Сергея Ивановича юбилей. Ты уже думал о подарке?", "translation": "Dima, thứ bảy là sinh nhật tròn chục của thầy Sergei Ivanovich. Cậu đã nghĩ tới quà chưa?"},
+        {"who": 1, "text": "Думал. Может быть, подарим ему книгу? Он же преподаёт литературу.", "translation": "Nghĩ rồi. Hay là tặng thầy sách? Thầy dạy văn mà."},
+        {"who": 0, "text": "Книг у него больше, чем в нашей библиотеке. Лучше что-нибудь другое.", "translation": "Sách của thầy còn nhiều hơn thư viện mình. Tốt hơn là cái khác."},
+        {"who": 1, "text": "Тогда билеты на концерт? Он часто рассказывал, что любит джаз.", "translation": "Thế vé hòa nhạc thì sao? Thầy hay kể là thích nhạc jazz."},
+        {"who": 0, "text": "Отличная идея! Только надо купить два билета, чтобы он пошёл с женой.", "translation": "Ý hay đấy! Nhưng phải mua hai vé để thầy đi với vợ."},
+        {"who": 1, "text": "Два билета стоят шесть тысяч. Это дорого для нас двоих.", "translation": "Hai vé giá sáu nghìn. Với hai đứa mình thì đắt."},
+        {"who": 0, "text": "А если собрать деньги со всей группы? Нас двадцать человек, получится по триста рублей.", "translation": "Nếu góp tiền cả lớp thì sao? Lớp mình hai mươi người, mỗi người ba trăm rúp."},
+        {"who": 1, "text": "Согласен. Я напишу всем сегодня вечером, а ты узнай, есть ли ещё билеты.", "translation": "Đồng ý. Tối nay tớ nhắn cho mọi người, còn cậu hỏi xem còn vé không."},
+        {"who": 0, "text": "Хорошо. И открытку я сделаю сама.", "translation": "Được. Còn thiệp thì tớ tự làm."}
+      ],
+      "questions": [
+        {"id": "rn11-0", "prompt": "Vì sao Katya không muốn tặng sách?", "answer": "Thầy đã có quá nhiều sách", "distractors": ["Sách quá đắt", "Thầy không thích đọc", "Sách không đẹp"], "explanation": "Книг у него больше, чем в нашей библиотеке."},
+        {"id": "rn11-1", "prompt": "Họ chọn quà gì?", "answer": "Hai vé hòa nhạc jazz", "distractors": ["Một vé nhà hát", "Đĩa nhạc jazz", "Một bữa tối ở nhà hàng"], "explanation": "Hai người chọn билеты на концерт, hai vé để thầy đi với vợ."},
+        {"id": "rn11-2", "prompt": "Dima sẽ làm gì?", "answer": "Nhắn tin cho cả lớp", "distractors": ["Hỏi xem còn vé không", "Làm thiệp", "Gọi cho vợ thầy"], "explanation": "Я напишу всем сегодня вечером. Katya hỏi vé và làm thiệp."}
+      ] },
+    {"id": "12", "name": "Phỏng vấn người nuôi ong", "summary": "Chuyện nghề trên đài", "speakers": ["Người dẫn chương trình", "Người nuôi ong"],
+      "lines": [
+        {"who": 0, "text": "Павел Андреевич, вы держите пчёл на крышах московских домов. Почему не в деревне?", "translation": "Ông Pavel Andreevich, ông nuôi ong trên mái nhà ở Moskva. Sao không nuôi ở quê?"},
+        {"who": 1, "text": "Как ни странно, в городе пчёлам часто лучше. В полях используют химию, а в парках почти нет.", "translation": "Nghe lạ nhưng ở thành phố ong thường sống tốt hơn. Ngoài đồng người ta dùng hóa chất, còn trong công viên thì gần như không."},
+        {"who": 0, "text": "Но ведь воздух в городе грязный. Разве мёд не вреден?", "translation": "Nhưng không khí thành phố bẩn mà. Mật ong chẳng phải có hại sao?"},
+        {"who": 1, "text": "Мы каждый год сдаём мёд на анализ. Пока ни разу ничего опасного не нашли.", "translation": "Năm nào chúng tôi cũng gửi mật đi xét nghiệm. Đến giờ chưa lần nào thấy gì nguy hiểm."},
+        {"who": 0, "text": "А соседи не жалуются?", "translation": "Hàng xóm không phàn nàn à?"},
+        {"who": 1, "text": "Сначала жаловались, особенно родители маленьких детей. Тогда я пригласил всех на крышу, показал, как всё устроено, и каждому подарил банку мёда.", "translation": "Lúc đầu có, nhất là cha mẹ có con nhỏ. Thế là tôi mời mọi người lên mái nhà, cho xem mọi thứ hoạt động ra sao, và tặng mỗi người một lọ mật."},
+        {"who": 0, "text": "И помогло?", "translation": "Có tác dụng không?"},
+        {"who": 1, "text": "Ещё бы! Теперь они сами звонят, если видят, что с ульями что-то не так.", "translation": "Chứ sao! Giờ chính họ gọi cho tôi nếu thấy tổ ong có gì không ổn."},
+        {"who": 0, "text": "Можно ли на этом заработать?", "translation": "Có kiếm sống được bằng việc này không?"},
+        {"who": 1, "text": "Честно говоря, на мёде почти нет. Основной доход приносят экскурсии для школьников.", "translation": "Nói thật, riêng mật thì gần như không. Thu nhập chính đến từ các buổi tham quan cho học sinh."}
+      ],
+      "questions": [
+        {"id": "rn12-0", "prompt": "Vì sao theo ông, ong ở thành phố sống tốt hơn?", "answer": "Công viên ít hóa chất hơn đồng ruộng", "distractors": ["Thành phố ấm hơn", "Mái nhà ít gió", "Ở đó có nhiều người biết chăm sóc ong"], "explanation": "В полях используют химию, а в парках почти нет."},
+        {"id": "rn12-1", "prompt": "Ông làm gì khi hàng xóm phàn nàn?", "answer": "Mời lên xem và tặng mật", "distractors": ["Dời tổ ong đi chỗ khác", "Xin phép thành phố", "Lắp lưới chắn"], "explanation": "Пригласил всех на крышу и каждому подарил банку мёда."},
+        {"id": "rn12-2", "prompt": "Nguồn thu chính của ông là gì?", "answer": "Các buổi tham quan cho học sinh", "distractors": ["Bán mật", "Bán tổ ong", "Tiền hỗ trợ hằng năm của thành phố"], "explanation": "Основной доход приносят экскурсии для школьников."}
+      ] },
+    {"id": "13", "name": "Vì sao ta trì hoãn", "summary": "Chuyên mục tâm lý",
+      "lines": [
+        {"text": "Представьте: завтра нужно сдать отчёт, а вы вдруг решили помыть окна.", "translation": "Hãy hình dung: mai phải nộp báo cáo, vậy mà bạn bỗng quyết định lau cửa sổ."},
+        {"text": "Многие считают, что дело в лени, но психологи с этим не согласны.", "translation": "Nhiều người cho rằng đó là do lười, nhưng các nhà tâm lý không đồng ý."},
+        {"text": "Ленивый человек ничего не делает и прекрасно себя чувствует, а тот, кто откладывает, всё время переживает.", "translation": "Người lười không làm gì mà vẫn thấy khoan khoái, còn người trì hoãn thì lo lắng suốt."},
+        {"text": "На самом деле мы избегаем не работы, а неприятных чувств, которые с ней связаны: скуки, неуверенности, страха ошибиться.", "translation": "Thật ra ta tránh né không phải công việc mà là những cảm xúc khó chịu gắn với nó: chán, thiếu tự tin, sợ sai."},
+        {"text": "Поэтому советы вроде «возьми себя в руки» обычно не помогают, а только усиливают чувство вины.", "translation": "Vì thế lời khuyên kiểu “hãy tự chủ đi” thường chẳng giúp gì, chỉ làm tăng cảm giác có lỗi."},
+        {"text": "Гораздо полезнее уменьшить первый шаг. Не «написать отчёт», а «открыть файл и написать одно предложение».", "translation": "Có ích hơn nhiều là thu nhỏ bước đầu tiên. Không phải “viết báo cáo” mà là “mở tệp và viết một câu”."},
+        {"text": "Когда начало сделано, продолжать намного легче, потому что страх уходит.", "translation": "Khi đã bắt đầu, làm tiếp dễ hơn nhiều vì nỗi sợ tan đi."},
+        {"text": "И последнее: не ругайте себя за вчерашний день.", "translation": "Và điều cuối cùng: đừng mắng mình vì ngày hôm qua."},
+        {"text": "Исследования показали, что студенты, которые простили себя за прошлые задержки, к следующему экзамену готовились раньше.", "translation": "Nghiên cứu cho thấy những sinh viên tha thứ cho mình về những lần chậm trễ trước đã ôn sớm hơn cho kỳ thi sau."}
+      ],
+      "questions": [
+        {"id": "rn13-0", "prompt": "Người trì hoãn khác người lười ở điểm nào?", "answer": "Luôn lo lắng", "distractors": ["Làm việc nhanh hơn", "Ngủ ít hơn", "Thích dọn nhà"], "explanation": "Тот, кто откладывает, всё время переживает."},
+        {"id": "rn13-1", "prompt": "Theo bài nói, thật ra ta tránh né điều gì?", "answer": "Cảm xúc khó chịu", "distractors": ["Công việc nặng", "Lời phê bình của sếp", "Sự cô đơn"], "explanation": "Мы избегаем не работы, а неприятных чувств."},
+        {"id": "rn13-2", "prompt": "Lời khuyên chính là gì?", "answer": "Làm bước đầu thật nhỏ", "distractors": ["Nghiêm khắc với bản thân", "Lập kế hoạch cả tuần", "Nhờ người khác nhắc"], "explanation": "Гораздо полезнее уменьшить первый шаг."}
+      ] },
+    {"id": "14", "name": "Khiếu nại về tủ bếp", "summary": "Khách gọi cho công ty nội thất", "speakers": ["Nhân viên", "Khách"],
+      "lines": [
+        {"who": 0, "text": "Мебельная компания «Уют», меня зовут Ольга. Чем могу помочь?", "translation": "Công ty nội thất Uyut, tôi là Olga. Tôi giúp gì được ạ?"},
+        {"who": 1, "text": "Добрый день. Месяц назад я заказал у вас кухню. Её обещали привезти до десятого числа, а сегодня уже восемнадцатое.", "translation": "Chào chị. Một tháng trước tôi đặt tủ bếp ở chỗ chị. Các chị hứa giao trước ngày mười, mà hôm nay đã mười tám rồi."},
+        {"who": 0, "text": "Назовите, пожалуйста, номер заказа.", "translation": "Anh cho tôi số đơn hàng."},
+        {"who": 1, "text": "Четыреста семнадцать.", "translation": "Bốn trăm mười bảy."},
+        {"who": 0, "text": "Да, вижу. К сожалению, фабрика задержала двери нужного вам цвета. Остальное уже на складе.", "translation": "Vâng, tôi thấy rồi. Rất tiếc nhà máy giao chậm phần cánh tủ đúng màu anh chọn. Phần còn lại đã ở kho."},
+        {"who": 1, "text": "Почему же мне никто не позвонил? Я дважды отпрашивался с работы, чтобы ждать доставку.", "translation": "Sao không ai gọi cho tôi? Tôi đã hai lần xin nghỉ làm để đợi giao hàng."},
+        {"who": 0, "text": "Вы правы, это наша ошибка. Мы можем привезти шкафы завтра, а двери установить через неделю.", "translation": "Anh nói đúng, đây là lỗi của chúng tôi. Chúng tôi có thể chở tủ tới ngày mai, còn cánh tủ thì một tuần nữa lắp."},
+        {"who": 1, "text": "Нет, жить неделю среди коробок я не хочу. Привезите всё сразу.", "translation": "Không, tôi không muốn sống cả tuần giữa đống thùng hộp. Hãy chở tới một lần."},
+        {"who": 0, "text": "Тогда двадцать шестого, в субботу, чтобы вам не пришлось отпрашиваться. И мы вернём вам десять процентов стоимости.", "translation": "Vậy thì ngày hai mươi sáu, thứ bảy, để anh khỏi phải xin nghỉ. Và chúng tôi sẽ hoàn lại mười phần trăm giá trị."},
+        {"who": 1, "text": "Хорошо, но пришлите мне это, пожалуйста, в письменном виде.", "translation": "Được, nhưng chị gửi cho tôi điều đó bằng văn bản nhé."}
+      ],
+      "questions": [
+        {"id": "rn14-0", "prompt": "Vì sao giao hàng chậm?", "answer": "Nhà máy chưa giao cánh tủ đúng màu", "distractors": ["Khách đổi đơn hàng", "Xe chở hàng hỏng trên đường tới kho", "Kho bị mất đồ"], "explanation": "Фабрика задержала двери нужного вам цвета."},
+        {"id": "rn14-1", "prompt": "Khách không đồng ý điều gì?", "answer": "Giao làm hai lần", "distractors": ["Nhận vào thứ bảy", "Được hoàn 10%", "Trả lời bằng văn bản"], "explanation": "Жить неделю среди коробок я не хочу. Привезите всё сразу."},
+        {"id": "rn14-2", "prompt": "Cuối cùng khách yêu cầu gì?", "answer": "Gửi thỏa thuận bằng văn bản", "distractors": ["Trả lại toàn bộ tiền", "Gặp trực tiếp giám đốc cửa hàng", "Đổi sang màu khác"], "explanation": "Пришлите мне это, пожалуйста, в письменном виде."}
+      ] },
+    {"id": "15", "name": "Ký ức không phải kho lưu trữ", "summary": "Bài nói của một nhà thần kinh học",
+      "lines": [
+        {"text": "Мы привыкли сравнивать память с архивом: событие записали, положили на полку, а потом достали в том же виде.", "translation": "Ta quen so sánh trí nhớ với kho lưu trữ: sự việc được ghi lại, cất lên giá, rồi lấy ra y nguyên."},
+        {"text": "Это сравнение удобно, но в корне неверно.", "translation": "So sánh ấy tiện lợi nhưng sai từ gốc."},
+        {"text": "Каждый раз, когда мы что-то вспоминаем, мозг собирает событие заново, словно реставратор, у которого сохранилась лишь часть фрагментов.", "translation": "Mỗi lần ta nhớ lại điều gì, bộ não dựng lại sự việc từ đầu, như người phục chế chỉ còn giữ được một phần mảnh vỡ."},
+        {"text": "Недостающее он дополняет тем, что кажется правдоподобным, причём делает это незаметно для нас самих.", "translation": "Phần thiếu được nó bù bằng những gì có vẻ hợp lý, mà lại làm vậy chính ta cũng không hay."},
+        {"text": "Отсюда удивительный парадокс: чем чаще мы рассказываем историю, тем увереннее мы в ней и тем дальше она может уйти от действительности.", "translation": "Từ đó có một nghịch lý đáng ngạc nhiên: càng kể một chuyện nhiều lần, ta càng tin chắc vào nó và nó càng có thể rời xa sự thật."},
+        {"text": "Именно поэтому юристы всё осторожнее относятся к показаниям очевидцев: уверенный тон свидетеля ещё не гарантирует точности.", "translation": "Chính vì thế giới luật sư ngày càng thận trọng với lời khai của người chứng kiến: giọng điệu chắc chắn của nhân chứng chưa bảo đảm sự chính xác."},
+        {"text": "Можно ли считать такую память недостатком? Я бы не спешил с выводами.", "translation": "Có thể coi trí nhớ như vậy là khiếm khuyết không? Tôi sẽ không vội kết luận."},
+        {"text": "Та же самая гибкость позволяет нам представлять будущее: мы берём обломки прошлого и складываем из них то, чего ещё не было.", "translation": "Chính sự linh hoạt ấy cho phép ta hình dung tương lai: ta lấy những mảnh vụn quá khứ mà ghép thành điều chưa từng có."},
+        {"text": "Люди, утратившие память, как правило, не могут описать и свой завтрашний день.", "translation": "Những người mất trí nhớ thường cũng không mô tả nổi ngày mai của mình."},
+        {"text": "Так что наша память неточна не потому, что плохо устроена, а потому, что создана не только для прошлого.", "translation": "Vậy nên trí nhớ của ta không chính xác không phải vì được cấu tạo tồi, mà vì nó không chỉ được tạo ra cho quá khứ."}
+      ],
+      "questions": [
+        {"id": "rn15-0", "prompt": "Người nói so bộ não với ai?", "answer": "Người phục chế", "distractors": ["Người thủ thư", "Luật sư", "Nhà văn"], "explanation": "Словно реставратор, у которого сохранилась лишь часть фрагментов."},
+        {"id": "rn15-1", "prompt": "Nghịch lý được nhắc tới là gì?", "answer": "Càng kể nhiều càng chắc mà càng dễ sai", "distractors": ["Càng già càng nhớ rõ", "Càng cố nhớ chi tiết thì càng quên nhanh", "Càng sợ càng nhớ lâu"], "explanation": "Чем чаще мы рассказываем историю, тем увереннее мы в ней и тем дальше она может уйти от действительности."},
+        {"id": "rn15-2", "prompt": "Sự linh hoạt của trí nhớ giúp ta làm gì?", "answer": "Hình dung tương lai", "distractors": ["Quên nỗi đau", "Học ngoại ngữ", "Phát hiện lời nói dối"], "explanation": "Гибкость позволяет нам представлять будущее."}
+      ] },
+    {"id": "16", "name": "Hội nghị bàn về bảo tàng miễn phí", "summary": "Hai người tranh luận", "speakers": ["Giám đốc bảo tàng", "Nhà kinh tế"],
+      "lines": [
+        {"who": 0, "text": "Я убеждена, что вход в государственные музеи должен быть бесплатным: общество уже заплатило за них налогами.", "translation": "Tôi tin chắc rằng vào bảo tàng nhà nước phải miễn phí: xã hội đã trả tiền cho chúng qua thuế."},
+        {"who": 1, "text": "Звучит благородно, но давайте посмотрим, кто этим воспользуется. Опыт других стран показывает, что чаще начинают ходить те, кто и раньше ходил.", "translation": "Nghe thì cao đẹp, nhưng hãy xem ai sẽ hưởng lợi. Kinh nghiệm các nước cho thấy người đi nhiều hơn là những người vốn đã hay đi."},
+        {"who": 0, "text": "То есть человека с низким доходом останавливает не цена билета?", "translation": "Nghĩa là thứ ngăn người thu nhập thấp không phải giá vé?"},
+        {"who": 1, "text": "Не только цена. Его останавливает расстояние, нехватка времени и ощущение, что музей не для него.", "translation": "Không chỉ giá vé. Thứ ngăn họ là khoảng cách, thiếu thời gian và cảm giác bảo tàng không dành cho mình."},
+        {"who": 0, "text": "С последним соглашусь. К нам приходили подростки, которые боялись спросить, можно ли здесь разговаривать.", "translation": "Điều cuối thì tôi đồng ý. Từng có các em thiếu niên đến chỗ chúng tôi mà không dám hỏi ở đây có được nói chuyện không."},
+        {"who": 1, "text": "Вот именно. Так не разумнее ли оставить билеты, а вырученные деньги направить на автобусы для школ из отдалённых районов?", "translation": "Chính thế. Vậy chẳng phải hợp lý hơn là giữ vé, rồi dùng tiền thu được lo xe buýt cho các trường vùng xa sao?"},
+        {"who": 0, "text": "При одном условии: чтобы эти деньги действительно дошли до школ, а не растворились в бюджете.", "translation": "Với một điều kiện: số tiền đó phải thật sự đến được các trường chứ không tan biến vào ngân sách."},
+        {"who": 1, "text": "Это справедливое опасение. Отчёт о расходах можно публиковать ежеквартально.", "translation": "Lo ngại đó xác đáng. Báo cáo chi tiêu có thể công bố hằng quý."},
+        {"who": 0, "text": "Тогда я готова отказаться от своего первоначального предложения, но бесплатный день раз в неделю всё же сохранила бы.", "translation": "Vậy tôi sẵn sàng rút đề nghị ban đầu, nhưng vẫn muốn giữ một ngày miễn phí mỗi tuần."},
+        {"who": 1, "text": "Против этого я возражать не стану.", "translation": "Điều đó thì tôi không phản đối."}
+      ],
+      "questions": [
+        {"id": "rn16-0", "prompt": "Theo nhà kinh tế, miễn phí vé thường có lợi cho ai?", "answer": "Người vốn đã hay đi bảo tàng", "distractors": ["Người thu nhập thấp", "Khách nước ngoài", "Học sinh ở các vùng xa xôi"], "explanation": "Чаще начинают ходить те, кто и раньше ходил."},
+        {"id": "rn16-1", "prompt": "Nhà kinh tế đề nghị dùng tiền vé vào việc gì?", "answer": "Xe buýt cho trường vùng xa", "distractors": ["Sửa chữa bảo tàng", "Tăng lương nhân viên", "Mua thêm tranh"], "explanation": "Направить на автобусы для школ из отдалённых районов."},
+        {"id": "rn16-2", "prompt": "Cuối cùng giám đốc vẫn muốn giữ điều gì?", "answer": "Một ngày miễn phí mỗi tuần", "distractors": ["Miễn phí hoàn toàn", "Giảm giá cho thiếu niên", "Báo cáo hằng năm"], "explanation": "Бесплатный день раз в неделю всё же сохранила бы."}
+      ] },
+    {"id": "17", "name": "Chuyến tàu cuối của tuyến đường nhỏ", "summary": "Phóng sự phát thanh",
+      "lines": [
+        {"text": "Ранним утром на станции Берёзовка непривычно людно: сегодня отсюда отправляется последний поезд.", "translation": "Sáng sớm ở ga Beryozovka đông khác thường: hôm nay chuyến tàu cuối cùng rời ga này."},
+        {"text": "Узкоколейную дорогу построили почти сто лет назад, чтобы вывозить лес, но со временем она стала единственной связью четырёх посёлков с большим миром.", "translation": "Tuyến đường ray hẹp được xây gần trăm năm trước để chở gỗ, nhưng dần dần nó thành mối liên hệ duy nhất của bốn thị trấn với thế giới bên ngoài."},
+        {"text": "Закрыть её решили не из-за аварий, как пишут в интернете, а по куда более прозаичной причине: содержание обходится впятеро дороже, чем приносят билеты.", "translation": "Người ta quyết định đóng nó không phải vì tai nạn như trên mạng viết, mà vì lý do tầm thường hơn nhiều: chi phí duy trì đắt gấp năm lần tiền vé."},
+        {"text": "Вместо поезда обещают пустить автобус, однако местные жители относятся к этому скептически.", "translation": "Thay cho tàu, người ta hứa sẽ cho chạy xe buýt, nhưng dân địa phương tỏ ra hoài nghi."},
+        {"text": "«Весной дорогу размывает так, что трактор не проедет», говорит Нина Васильевна, которая сорок лет продавала здесь билеты.", "translation": "“Mùa xuân đường bị xói đến nỗi máy kéo còn không qua được”, bà Nina Vasilyevna nói, người bán vé ở đây bốn mươi năm."},
+        {"text": "Она не плачет и не жалуется, только просит машиниста дать прощальный гудок подлиннее.", "translation": "Bà không khóc cũng không than, chỉ xin bác lái tàu kéo hồi còi tạm biệt dài hơn một chút."},
+        {"text": "Впрочем, у истории может быть и продолжение.", "translation": "Thế nhưng câu chuyện có thể còn phần tiếp."},
+        {"text": "Группа молодых инженеров предлагает сохранить хотя бы восемь километров пути для туристов.", "translation": "Một nhóm kỹ sư trẻ đề nghị giữ lại ít nhất tám ki lô mét đường ray cho khách du lịch."},
+        {"text": "Деньги на первый этап уже собраны, остаётся получить разрешение, а его судьба решится не раньше осени.", "translation": "Tiền cho giai đoạn đầu đã quyên đủ, chỉ còn xin giấy phép, mà số phận của nó sớm nhất mùa thu mới được quyết định."}
+      ],
+      "questions": [
+        {"id": "rn17-0", "prompt": "Vì sao tuyến đường bị đóng?", "answer": "Chi phí lớn hơn tiền vé nhiều lần", "distractors": ["Xảy ra nhiều tai nạn", "Rừng quanh đó hết gỗ để chở đi", "Dân bỏ đi hết"], "explanation": "Содержание обходится впятеро дороже, чем приносят билеты. Chuyện tai nạn là tin trên mạng."},
+        {"id": "rn17-1", "prompt": "Vì sao dân địa phương không tin vào xe buýt?", "answer": "Mùa xuân đường bị xói lở", "distractors": ["Vé xe quá đắt", "Xe chạy quá ít chuyến", "Không có tài xế"], "explanation": "Весной дорогу размывает так, что трактор не проедет."},
+        {"id": "rn17-2", "prompt": "Kế hoạch của nhóm kỹ sư trẻ còn thiếu gì?", "answer": "Giấy phép", "distractors": ["Tiền", "Đầu tàu", "Kỹ sư có kinh nghiệm"], "explanation": "Деньги уже собраны, остаётся получить разрешение."}
+      ] },
+    {"id": "18", "name": "Về sự im lặng của người dịch", "summary": "Tiểu luận đọc trên đài",
+      "lines": [
+        {"text": "Переводчика принято хвалить за незаметность: дескать, хороший перевод подобен чистому стеклу.", "translation": "Người ta quen khen người dịch vì sự vô hình: rằng bản dịch hay giống như tấm kính trong."},
+        {"text": "Метафора изящная, да вот беда: стекло ничего не выбирает, а переводчик только этим и занят.", "translation": "Ẩn dụ thật thanh nhã, khổ nỗi: tấm kính chẳng lựa chọn gì, còn người dịch thì chỉ làm mỗi việc đó."},
+        {"text": "Возьмём простейшее английское обращение «you». Русскому читателю придётся сообщить, на «ты» герои или на «вы», хотя автор об этом и не помышлял.", "translation": "Lấy cách xưng hô đơn giản nhất trong tiếng Anh, từ you. Ta buộc phải cho độc giả Nga biết các nhân vật gọi nhau là ty hay vy, dù tác giả không hề nghĩ tới."},
+        {"text": "И когда посреди романа влюблённые переходят на «ты», это событие целиком на совести переводчика.", "translation": "Và khi giữa cuốn tiểu thuyết đôi tình nhân chuyển sang gọi ty, sự kiện ấy hoàn toàn do lương tâm người dịch gánh."},
+        {"text": "Стало быть, невидимость его мнимая: он присутствует в каждой строке, как дирижёр присутствует в музыке, не издавая ни звука.", "translation": "Vậy thì sự vô hình của họ là giả: họ hiện diện trong từng dòng, như nhạc trưởng hiện diện trong âm nhạc mà không phát ra tiếng nào."},
+        {"text": "Отчего же мы вспоминаем о нём, лишь споткнувшись о неловкую фразу?", "translation": "Vậy cớ sao ta chỉ nhớ đến họ khi vấp phải một câu vụng về?"},
+        {"text": "Вероятно, нам не хочется расставаться с иллюзией, будто мы беседуем с автором наедине.", "translation": "Có lẽ ta không muốn từ bỏ ảo tưởng rằng mình đang trò chuyện riêng với tác giả."},
+        {"text": "Признать посредника значило бы признать, что в комнате нас трое.", "translation": "Thừa nhận người trung gian có nghĩa là thừa nhận trong phòng có ba người."},
+        {"text": "Но, право же, третий здесь не лишний: без него разговор попросту не состоялся бы.", "translation": "Nhưng quả thật, người thứ ba ở đây không hề thừa: không có họ, cuộc trò chuyện đơn giản là đã không diễn ra."}
+      ],
+      "questions": [
+        {"id": "rn18-0", "prompt": "Vì sao người nói không đồng ý với hình ảnh tấm kính?", "answer": "Người dịch luôn phải lựa chọn", "distractors": ["Kính dễ vỡ", "Bản dịch nào cũng có lỗi", "Người dịch muốn nổi tiếng"], "explanation": "Стекло ничего не выбирает, а переводчик только этим и занят."},
+        {"id": "rn18-1", "prompt": "Ví dụ về từ “you” cho thấy điều gì?", "answer": "Người dịch phải quyết định điều tác giả không nói", "distractors": ["Tiếng Anh lịch sự hơn tiếng Nga trong mọi cách xưng hô", "Tác giả Anh viết mơ hồ", "Nhân vật Nga ít thân mật"], "explanation": "Придётся сообщить, на «ты» герои или на «вы», хотя автор об этом и не помышлял."},
+        {"id": "rn18-2", "prompt": "Theo người nói, vì sao độc giả quên người dịch?", "answer": "Muốn tin rằng mình nói chuyện riêng với tác giả", "distractors": ["Tên người dịch in quá nhỏ", "Không biết ngoại ngữ", "Bản dịch thường dở"], "explanation": "Нам не хочется расставаться с иллюзией, будто мы беседуем с автором наедине."}
+      ] },
+    {"id": "19", "name": "Phỏng vấn đạo diễn già", "summary": "Chuyện sau buổi diễn cuối", "speakers": ["Nhà báo", "Đạo diễn"],
+      "lines": [
+        {"who": 0, "text": "Аркадий Львович, вы объявили, что этот спектакль последний. Неужели не жаль?", "translation": "Ông Arkady Lvovich, ông tuyên bố đây là vở cuối cùng. Chẳng lẽ ông không tiếc?"},
+        {"who": 1, "text": "Жаль бывает того, чего не успел. А я, грешным делом, успел даже лишнее.", "translation": "Người ta tiếc cái chưa kịp làm. Còn tôi, nói thật lòng, đã kịp làm cả những thứ thừa."},
+        {"who": 0, "text": "Критики пишут, что в финале вы сознательно обманули зрителя.", "translation": "Giới phê bình viết rằng ở đoạn kết ông cố ý lừa khán giả."},
+        {"who": 1, "text": "Помилуйте, какой обман! Я всего лишь не зажёг свет, когда все его ждали. Пусть посидят в темноте и решат сами, простил герой или нет.", "translation": "Xin anh, lừa gì đâu! Tôi chỉ không bật đèn khi mọi người chờ đèn sáng. Cứ để họ ngồi trong bóng tối mà tự quyết định nhân vật đã tha thứ hay chưa."},
+        {"who": 0, "text": "А вы сами знаете ответ?", "translation": "Còn chính ông có biết câu trả lời không?"},
+        {"who": 1, "text": "Знал, пока не начал репетировать. Потом актёр однажды промолчал там, где полагалась реплика, и вся моя концепция пошла прахом. К счастью.", "translation": "Tôi biết, cho đến khi bắt đầu tập. Rồi có lần diễn viên im lặng ở chỗ đáng lẽ phải có lời thoại, thế là cả ý đồ của tôi tan tành. May thay."},
+        {"who": 0, "text": "Значит, режиссёр вовсе не всесилен?", "translation": "Nghĩa là đạo diễn hoàn toàn không toàn năng?"},
+        {"who": 1, "text": "Режиссёр вроде садовника: он может поставить подпорку, но тянуть росток за макушку бессмысленно, разве что вырвешь с корнем.", "translation": "Đạo diễn giống người làm vườn: có thể cắm cọc đỡ, nhưng kéo ngọn mầm lên thì vô nghĩa, họa chăng chỉ nhổ bật cả rễ."},
+        {"who": 0, "text": "Чем же вы займётесь теперь?", "translation": "Vậy giờ ông sẽ làm gì?"},
+        {"who": 1, "text": "Буду ходить в театр зрителем и вовсю шуршать программкой. Всю жизнь мечтал.", "translation": "Tôi sẽ đến nhà hát làm khán giả và tha hồ sột soạt tờ chương trình. Mơ ước cả đời đấy."}
+      ],
+      "questions": [
+        {"id": "rn19-0", "prompt": "Ở đoạn kết, đạo diễn đã làm gì?", "answer": "Để sân khấu tối để khán giả tự nghĩ", "distractors": ["Đổi lời thoại cuối", "Cho nhân vật tha thứ", "Cho nhân vật chính bỏ đi trong im lặng"], "explanation": "Я всего лишь не зажёг свет. Пусть посидят в темноте и решат сами."},
+        {"id": "rn19-1", "prompt": "Điều gì làm ý đồ ban đầu của ông thay đổi?", "answer": "Diễn viên im lặng ở chỗ có lời thoại", "distractors": ["Lời chê của giới phê bình", "Khán giả bỏ về ngay buổi diễn đầu tiên", "Nhà hát thiếu tiền"], "explanation": "Актёр однажды промолчал там, где полагалась реплика."},
+        {"id": "rn19-2", "prompt": "Ông so đạo diễn với người làm vườn để nói gì?", "answer": "Chỉ có thể nâng đỡ, không thể ép", "distractors": ["Phải làm việc ngoài trời", "Cần cắt bỏ phần thừa", "Phải chờ đúng mùa"], "explanation": "Может поставить подпорку, но тянуть росток за макушку бессмысленно."}
+      ] },
+    {"id": "20", "name": "Cái giá của tốc độ", "summary": "Bình luận về thư từ",
+      "lines": [
+        {"text": "Ещё каких-нибудь полтора века назад письмо из Петербурга в Иркутск шло неделями, и никому не приходило в голову извиняться за задержку.", "translation": "Mới chừng một thế kỷ rưỡi trước, lá thư từ Peterburg đến Irkutsk đi hàng tuần liền, và chẳng ai nghĩ đến chuyện xin lỗi vì chậm trễ."},
+        {"text": "Нынче же, промолчав час, мы уже чувствуем себя должниками.", "translation": "Còn nay, im lặng một giờ là ta đã thấy mình như mắc nợ."},
+        {"text": "Принято думать, что медлительность почты была досадной помехой; я же осмелюсь утверждать, что она исподволь воспитывала мысль.", "translation": "Người ta thường nghĩ sự chậm chạp của bưu điện là trở ngại đáng bực; còn tôi dám khẳng định rằng nó âm thầm rèn giũa tư duy."},
+        {"text": "Зная, что ответ придёт нескоро, человек невольно спрашивал себя, что из сказанного сохранит смысл через месяц.", "translation": "Biết rằng lâu mới có hồi âm, người ta bất giác tự hỏi trong những điều mình nói, điều gì một tháng sau vẫn còn ý nghĩa."},
+        {"text": "Сиюминутное отсеивалось само собой, обида успевала остыть, а нежность, напротив, настояться.", "translation": "Cái nhất thời tự nó rơi rụng, nỗi giận kịp nguội, còn niềm trìu mến trái lại kịp ngấm."},
+        {"text": "Разумеется, идеализировать прошлое легко: сколько вестей опоздало, сколько людей так и не узнали главного.", "translation": "Dĩ nhiên lý tưởng hóa quá khứ thì dễ: biết bao tin tức đến muộn, biết bao người không bao giờ biết được điều hệ trọng."},
+        {"text": "И я отнюдь не призываю запрягать лошадей.", "translation": "Và tôi tuyệt nhiên không kêu gọi thắng lại xe ngựa."},
+        {"text": "Речь о другом: скорость, избавив нас от ожидания, незаметно отняла и то, что в ожидании созревало.", "translation": "Chuyện tôi muốn nói là khác: tốc độ, khi giải thoát ta khỏi chờ đợi, cũng lặng lẽ lấy đi những gì chín dần trong chờ đợi."},
+        {"text": "Вернуть это нетрудно: достаточно иной раз написать ответ и отправить его лишь наутро.", "translation": "Lấy lại điều đó không khó: chỉ cần đôi khi viết thư trả lời rồi sáng hôm sau mới gửi."}
+      ],
+      "questions": [
+        {"id": "rn20-0", "prompt": "Theo người nói, thư chậm có tác dụng gì?", "answer": "Rèn cách suy nghĩ", "distractors": ["Làm người ta quên nhau", "Khiến giá thư tăng", "Giữ được bí mật"], "explanation": "Она исподволь воспитывала мысль."},
+        {"id": "rn20-1", "prompt": "Người nói thừa nhận điều gì về quá khứ?", "answer": "Nhiều tin quan trọng đã đến quá muộn", "distractors": ["Người ta viết hay hơn", "Thư từ thường bị người lạ đọc trộm", "Ít người biết chữ"], "explanation": "Сколько вестей опоздало, сколько людей так и не узнали главного."},
+        {"id": "rn20-2", "prompt": "Lời khuyên cuối bài là gì?", "answer": "Viết xong để sáng hôm sau mới gửi", "distractors": ["Viết thư tay", "Chỉ trả lời thư quan trọng", "Tắt điện thoại buổi tối"], "explanation": "Достаточно иной раз написать ответ и отправить его лишь наутро."}
+      ] }
+  ]
+}

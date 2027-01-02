@@ -56,7 +56,7 @@
   },
   "stats": {
     "title": "Tiến độ", "streak": "Bạn đã học {days} ngày liên tiếp.", "noStreak": "Trả lời một câu để bắt đầu chuỗi ngày học.", "week": "Số câu đã trả lời trong {days} ngày",
-    "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"], "learned": "Đã học {seen}/{total}", "mastered": "Nhớ lâu {count}", "drawing": "Viết tay", "typing": "Gõ chữ", "building": "Ghép câu", "speaking": "Nói", "byPart": "Theo từng phần", "reading": "Đọc hiểu"
+    "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"], "learned": "Đã học {seen}/{total}", "mastered": "Nhớ lâu {count}", "drawing": "Viết tay", "typing": "Gõ chữ", "building": "Ghép câu", "speaking": "Nói", "byPart": "Theo từng phần", "reading": "Đọc hiểu", "hearing": "Nghe hiểu"
   },
   "ask": {
     "radical": { "meaning": "Bộ này nghĩa là gì?", "char": "Chọn đúng bộ thủ", "byMeaning": "{meaning} (bộ {hanviet})", "pinyin": "Pinyin là gì?", "hanviet": "Âm Hán Việt là gì?", "draw": "Viết bộ {hanviet} ({pinyin})" },
@@ -85,7 +85,7 @@
       "futursimple": "gốc tương lai của {infinitive} + đuôi -ai, -as, -a, -ons, -ez, -ont", "conditionnel": "gốc tương lai của {infinitive} + đuôi -ais, -ais, -ait, -ions, -iez, -aient", "subjonctif": "sau que, đuôi thường là -e, -es, -e, -ions, -iez, -ent", "plusqueparfait": "{auxiliary} ở imparfait + phân từ {participle}" },
     "tense": "**{name}**: {form}. {example}", "blank": "**{answer}**. {explanation} ({source})"
   },
-  "skills": { "draw": "viết tay", "type": "gõ chữ", "build": "ghép câu", "speak": "nói" },
+  "skills": { "draw": "viết tay", "type": "gõ chữ", "build": "ghép câu", "speak": "nói", "hear": "nghe bài dài" },
   "speaking": {
     "title": "Luyện nói", "practice": "Luyện nói", "start": "Nói {count} câu", "about": "Nghe câu mẫu, đọc to vào micro, app chấm từng từ. Câu đã quen thì chỉ hiện nghĩa để bạn tự nói.",
     "progress": "{level}: đã nói {seen}/{total} câu", "mic": "Bấm để nói", "tap": "Bấm rồi nói", "again": "Bấm để nói lại", "listening": "Đang nghe, bạn nói đi", "heard": "Máy nghe được:",
@@ -112,8 +112,8 @@
   "path": {
     "works": "Tác phẩm",
     "title": "Lộ trình", "subtitle": "{levels} mức độ, {lessons} bài học", "progress": "Đã học {seen}/{total} mục", "continue": "Học tiếp: {name}", "startHere": "Kế hoạch mỗi ngày lấy từ mức này", "isStart": "Kế hoạch mỗi ngày đang lấy mục mới từ mức này.",
-    "lesson": "{index}. {name}", "done": "Xong", "contents": { "items": "{count} mục", "grammar": "ngữ pháp", "dialogue": "hội thoại", "reading": "bài đọc", "works": "{count} tác phẩm" },
-    "learn": "Học {count} mục mới", "quiz": "Quiz bài này", "speak": "Luyện nói bài này", "grammar": "Ngữ pháp", "dialogues": "Hội thoại", "readings": "Đọc hiểu", "items": "Từ và mục trong bài", "next": "Bài tiếp: {name}", "changed": "Đã đổi. Mục mới sẽ lấy từ {name}."
+    "lesson": "{index}. {name}", "done": "Xong", "contents": { "items": "{count} mục", "grammar": "ngữ pháp", "dialogue": "hội thoại", "reading": "bài đọc", "works": "{count} tác phẩm", "listenings": "{count} bài nghe" },
+    "learn": "Học {count} mục mới", "quiz": "Quiz bài này", "speak": "Luyện nói bài này", "grammar": "Ngữ pháp", "dialogues": "Hội thoại", "readings": "Đọc hiểu", "listenings": "Bài nghe", "items": "Từ và mục trong bài", "next": "Bài tiếp: {name}", "changed": "Đã đổi. Mục mới sẽ lấy từ {name}."
   },
   "practice": { "subtitle": "{dialogues} hội thoại, {readings} bài đọc", "dialogues": "Hội thoại", "readings": "Đọc hiểu" },
   "dialogue": {
@@ -123,6 +123,11 @@
   "reading": {
     "tapHint": "Chạm từ có gạch chân để xem nghĩa.", "questions": "Câu hỏi", "gap": "({number}) ____", "help": { "none": "Chỉ bài đọc", "pinyin": "Pinyin", "furigana": "Furigana", "translation": "Bản dịch" },
     "known": "Đã học {seen}/{total} từ", "unread": "Chưa đọc", "finished": "Đúng {correct}/{total} câu", "again": "Làm lại bài này"
+  },
+  "listening": {
+    "subtitle": "{count} bài nghe, xếp từ dễ tới khó", "about": "Thông báo, tin nhắn, bản tin và cuộc trò chuyện. Nghe cả bài rồi trả lời ba câu hỏi, chữ hiện ra sau khi bạn trả lời hết.",
+    "intro": "Đọc trước câu hỏi, nghe cả bài, rồi chọn câu trả lời. Nghe lại bao nhiêu lần cũng được.", "play": "Nghe cả bài", "slow": "Nghe chậm", "stop": "Dừng",
+    "playing": "Đang đọc câu {index}/{total}", "transcript": "Nội dung bài nghe", "show": "Không nghe được, xem chữ luôn"
   },
   "exam": {
     "title": "Đề Part 5 mini", "about": "{questions} câu trong {minutes} phút, trộn ngữ pháp, các thì và từ vựng. Chỉ biết đúng sai sau khi nộp bài.", "start": "Bắt đầu tính giờ", "resume": "Làm tiếp đề đang dở",
@@ -134,7 +139,7 @@
   "grammar": { "subtitle": "{count} chủ điểm, từ dễ tới khó", "mixed": "Quiz trộn {count} câu", "quiz": "Làm {count} câu" },
   "pinyin": { "title": "Pinyin", "subtitle": "Bốn thanh và các âm dễ nhầm", "tone": "Thanh {number}", "toneMeaning": "Thanh {tone}: {meaning}", "learn": "Học: {name}", "quiz": "Quiz nghe pinyin", "tapHint": "Chạm từng ô để nghe và so sánh." },
   "zh": {
-    "sections": { "path": "Lộ trình", "radicals": "Bộ thủ", "writing": "Tập viết", "pinyin": "Pinyin", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
+    "sections": { "path": "Lộ trình", "radicals": "Bộ thủ", "writing": "Tập viết", "pinyin": "Pinyin", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "listening": "Bài nghe", "classics": "Kinh điển" },
     "radicals": {
       "name": "Bộ thủ", "title": "{pinyin}, bộ {hanviet}", "subtitle": "Đã học {seen}/{total} bộ", "learn": "Học {count} bộ mới", "search": "Tìm bộ thủ", "placeholder": "Tìm: nước, thủy, shui, 水", "notFound": "Không tìm thấy bộ nào.",
       "traditional": "Phồn thể", "variants": "Dạng khác", "number": "Số thứ tự", "foundIn": "Có trong"
@@ -144,7 +149,7 @@
   },
   "ru": {
     "subtitles": { "letters": "{letters} chữ cái, chia theo độ dễ nhầm", "writing": "Chữ viết tay khác chữ in", "typing": "Bàn phím Nga có sẵn trong app", "tenses": "Ba thì của động từ", "words": "{words} từ, từ nhập môn tới C2", "grammar": "{topics} chủ điểm: các cách, thể động từ, so sánh" },
-    "sections": { "path": "Lộ trình", "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
+    "sections": { "path": "Lộ trình", "letters": "Chữ cái", "writing": "Viết tay", "typing": "Gõ từ", "tenses": "Các thì", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "listening": "Bài nghe", "classics": "Kinh điển" },
     "letters": { "listen": "Nghe chữ cái", "learn": "Học {count} chữ", "review": "Xem lại", "quiz": "Quiz {count} chữ cái", "about": "Tên chữ: {name}. IPA: {ipa}" },
     "writing": { "intro": "Người Nga viết tay khác chữ in khá nhiều: т viết như m, д như g, и như u. Xem thứ tự nét, tô theo mẫu, rồi tự viết để app chấm.", "learn": "Tập viết {count} chữ mới", "again": "Tập viết lại {count} chữ", "quiz": "Quiz viết tay", "label": "Tập viết {char}", "title": "{char}, đọc là {sound}" },
     "typing": { "intro": "Gõ bằng bàn phím Nga có sẵn trong app, không cần cài thêm. Không phải gõ dấu trọng âm, е và ё đều được chấp nhận.", "learn": "Gõ {count} từ mới", "again": "Gõ lại {count} từ", "score": "Đúng {correct}/{seen}", "tense": "Tập gõ dạng đúng", "learnedWords": "Gõ lại từ đã học" },
@@ -152,7 +157,7 @@
     "vocabulary": { "words": { "learn": "Học {count} từ mới", "search": "Tìm từ", "placeholder": "Tìm: дом, nhà" } }
   },
   "en": {
-    "sections": { "path": "Lộ trình", "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ vựng", "practice": "Thực hành", "classics": "Kinh điển" },
+    "sections": { "path": "Lộ trình", "tenses": "12 thì", "phrasalVerbs": "Phrasal verb", "idioms": "Idiom", "grammar": "Ngữ pháp", "business": "Từ vựng", "practice": "Thực hành", "listening": "Bài nghe", "classics": "Kinh điển" },
     "tenses": { "subtitle": "12 thì, câu hỏi theo kiểu TOEIC Part 5", "diagnose": "Kiểm tra xem quên thì nào", "pairs": "Các cặp dễ nhầm", "use": "Dùng khi", "negative": "Phủ định", "question": "Câu hỏi", "signals": "Dấu hiệu", "pitfall": "Dễ sai" },
     "grammar": { "subtitle": "{count} chủ điểm, từ câu đầu tiên tới văn trang trọng" },
     "practice": { "subtitle": "Hội thoại, đề có tính giờ và bài đọc", "part": "Part {part}", "parts": { "part6": "Điền từ hoặc câu vào chỗ trống trong bài.", "part7": "Đọc rồi trả lời câu hỏi." } },
@@ -163,7 +168,7 @@
     }
   },
   "fr": {
-    "sections": { "path": "Lộ trình", "sounds": "Phát âm", "tenses": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
+    "sections": { "path": "Lộ trình", "sounds": "Phát âm", "tenses": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "listening": "Bài nghe", "classics": "Kinh điển" },
     "subtitles": { "sounds": "{sounds} cách viết và âm, từ quen tới lạ", "tenses": "{tenses} thì, {verbs} động từ hay dùng nhất", "words": "{words} từ, danh từ luôn kèm mạo từ", "grammar": "{topics} chủ điểm, từ mạo từ tới đảo ngữ" },
     "sounds": { "intro": "Tiếng Pháp viết nhiều hơn đọc. Nắm các cách viết này thì gặp từ mới bạn cũng đọc được.", "learn": "Học {count} âm", "review": "Xem lại", "quiz": "Quiz nghe {count} âm", "ipa": "IPA: {ipa}" },
     "tenses": { "verbs": "{count} động từ mẫu", "type": "Tập gõ dạng đúng" },
@@ -172,7 +177,7 @@
   },
   "ja": {
     "scripts": { "hiragana": "hiragana", "katakana": "katakana" },
-    "sections": { "path": "Lộ trình", "kana": "Kana", "kanji": "Kanji", "writing": "Tập viết", "verbs": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "classics": "Kinh điển" },
+    "sections": { "path": "Lộ trình", "kana": "Kana", "kanji": "Kanji", "writing": "Tập viết", "verbs": "Chia động từ", "words": "Từ vựng", "grammar": "Ngữ pháp", "practice": "Thực hành", "listening": "Bài nghe", "classics": "Kinh điển" },
     "subtitles": { "kana": "Hiragana và katakana, kèm âm đục và âm ghép", "kanji": "{kanji} chữ, có âm on, âm kun và Hán Việt", "writing": "Viết từng nét, app chấm thứ tự nét", "verbs": "{forms} thể, {verbs} động từ mẫu", "words": "{words} từ, có cách đọc và Hán Việt", "grammar": "{topics} chủ điểm, từ câu với です" },
     "kana": { "name": "Kana", "intro": "Mỗi chữ là một nhịp đọc. Học hiragana trước, rồi tới katakana dùng cho từ mượn. Chạm một ô để nghe.", "learn": "Học: {name}", "quiz": "Quiz nghe kana", "pair": "Cùng âm" },
     "kanji": { "name": "Kanji", "learn": "Học {count} kanji mới", "on": "Âm on", "kun": "Âm kun", "hanviet": "Hán Việt", "words": "Có trong từ" },

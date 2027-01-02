@@ -1,0 +1,362 @@
+{
+  "listenings": [
+    {"id": "0", "name": "Gia đình của Tom", "summary": "Một người tự giới thiệu",
+      "lines": [
+        {"text": "Hello! My name is Tom. I am from London.", "translation": "Xin chào! Tôi tên là Tom. Tôi đến từ London."},
+        {"text": "This is my family. My mother is a teacher, and my father is a driver.", "translation": "Đây là gia đình tôi. Mẹ tôi là giáo viên, còn bố tôi là lái xe."},
+        {"text": "I have one sister. Her name is Lucy. She is ten years old.", "translation": "Tôi có một em gái. Em tên là Lucy. Em mười tuổi."},
+        {"text": "We have a small house and a big dog.", "translation": "Chúng tôi có một ngôi nhà nhỏ và một con chó to."},
+        {"text": "I love my family. Goodbye!", "translation": "Tôi yêu gia đình tôi. Tạm biệt!"}
+      ],
+      "questions": [
+        {"id": "en0-0", "prompt": "Mẹ của Tom làm nghề gì?", "answer": "Giáo viên", "distractors": ["Lái xe buýt", "Bác sĩ", "Y tá"], "explanation": "My mother is a teacher. Bố là lái xe: driver."},
+        {"id": "en0-1", "prompt": "Lucy mấy tuổi?", "answer": "Mười tuổi", "distractors": ["Sáu tuổi", "Hai tuổi", "Mười hai tuổi"], "explanation": "She is ten years old."},
+        {"id": "en0-2", "prompt": "Nhà Tom có con gì?", "answer": "Một con chó to", "distractors": ["Một con mèo nhỏ", "Hai con chó", "Một con chim"], "explanation": "We have a small house and a big dog."}
+      ] },
+    {"id": "1", "name": "Gặp nhau ở lớp học", "summary": "Hai người làm quen", "speakers": ["Anna", "Nam"],
+      "lines": [
+        {"who": 0, "text": "Hi! I’m Anna. What’s your name?", "translation": "Chào bạn! Mình là Anna. Bạn tên là gì?"},
+        {"who": 1, "text": "Hi, Anna. My name is Nam.", "translation": "Chào Anna. Mình tên là Nam."},
+        {"who": 0, "text": "Nice to meet you, Nam. Are you from China?", "translation": "Rất vui được gặp bạn, Nam. Bạn đến từ Trung Quốc à?"},
+        {"who": 1, "text": "No, I’m from Vietnam. And you?", "translation": "Không, mình đến từ Việt Nam. Còn bạn?"},
+        {"who": 0, "text": "I’m from Canada. Are you a student?", "translation": "Mình đến từ Canada. Bạn là sinh viên à?"},
+        {"who": 1, "text": "Yes, I am. Is this your book?", "translation": "Đúng vậy. Đây là sách của bạn à?"},
+        {"who": 0, "text": "Yes, it is. Thank you!", "translation": "Đúng rồi. Cảm ơn bạn!"},
+        {"who": 1, "text": "You’re welcome. See you tomorrow!", "translation": "Không có gì. Hẹn mai gặp lại!"}
+      ],
+      "questions": [
+        {"id": "en1-0", "prompt": "Nam đến từ đâu?", "answer": "Việt Nam", "distractors": ["Trung Quốc", "Canada", "Anh"], "explanation": "I’m from Vietnam."},
+        {"id": "en1-1", "prompt": "Anna đến từ đâu?", "answer": "Canada", "distractors": ["Anh", "Mỹ", "Trung Quốc"], "explanation": "I’m from Canada."},
+        {"id": "en1-2", "prompt": "Quyển sách là của ai?", "answer": "Anna", "distractors": ["Nam", "Giáo viên", "Một bạn khác"], "explanation": "Nam hỏi Is this your book?, Anna đáp Yes, it is."}
+      ] },
+    {"id": "2", "name": "Chìa khóa ở đâu?", "summary": "Hai vợ chồng tìm đồ trong nhà", "speakers": ["Vợ", "Chồng"],
+      "lines": [
+        {"who": 0, "text": "Where is my key?", "translation": "Chìa khóa của em đâu nhỉ?"},
+        {"who": 1, "text": "Is it on the table?", "translation": "Nó có ở trên bàn không?"},
+        {"who": 0, "text": "No, it isn’t. My phone is on the table.", "translation": "Không. Trên bàn là điện thoại của em."},
+        {"who": 1, "text": "Is it in your bag?", "translation": "Nó có trong túi em không?"},
+        {"who": 0, "text": "No. My bag is empty.", "translation": "Không. Túi em trống không."},
+        {"who": 1, "text": "Look! It’s under the chair, next to the cat.", "translation": "Nhìn kìa! Nó ở dưới ghế, cạnh con mèo."},
+        {"who": 0, "text": "Oh, yes! Thank you. Now, where is my coat?", "translation": "À, đúng rồi! Cảm ơn anh. Giờ thì áo khoác của em đâu?"},
+        {"who": 1, "text": "It’s behind the door!", "translation": "Nó ở sau cánh cửa ấy!"}
+      ],
+      "questions": [
+        {"id": "en2-0", "prompt": "Chìa khóa ở đâu?", "answer": "Dưới ghế", "distractors": ["Trên bàn", "Trong túi", "Sau cánh cửa"], "explanation": "It’s under the chair, next to the cat."},
+        {"id": "en2-1", "prompt": "Trên bàn có gì?", "answer": "Điện thoại", "distractors": ["Chìa khóa", "Cái túi", "Con mèo"], "explanation": "My phone is on the table."},
+        {"id": "en2-2", "prompt": "Cuối cùng người vợ tìm gì nữa?", "answer": "Áo khoác", "distractors": ["Điện thoại", "Giày", "Túi"], "explanation": "Where is my coat?"}
+      ] },
+    {"id": "3", "name": "Tin nhắn của bạn cùng phòng", "summary": "Tin nhắn thoại nhờ việc",
+      "lines": [
+        {"text": "Hi, Ben, it’s Sam. I’m still at work, and I finish at eight tonight.", "translation": "Chào Ben, Sam đây. Mình vẫn ở chỗ làm, tối nay tám giờ mình mới xong."},
+        {"text": "Can you help me with two things, please?", "translation": "Cậu giúp mình hai việc được không?"},
+        {"text": "First, can you buy some milk and eggs? We don’t have any for breakfast.", "translation": "Thứ nhất, cậu mua ít sữa và trứng nhé? Nhà mình hết đồ ăn sáng rồi."},
+        {"text": "The shop on Green Street is open until nine.", "translation": "Cửa hàng ở phố Green mở đến chín giờ."},
+        {"text": "Second, my sister is coming at seven. Can you open the door for her?", "translation": "Thứ hai, chị mình sẽ tới lúc bảy giờ. Cậu mở cửa giúp chị ấy nhé?"},
+        {"text": "She has long black hair and a red bag.", "translation": "Chị ấy tóc đen dài và có một cái túi đỏ."},
+        {"text": "I can make pasta for us when I get home. Thanks a lot! Bye!", "translation": "Về nhà mình sẽ nấu mì Ý cho cả bọn. Cảm ơn nhiều nhé! Tạm biệt!"}
+      ],
+      "questions": [
+        {"id": "en3-0", "prompt": "Sam nhờ mua gì?", "answer": "Sữa và trứng", "distractors": ["Mì Ý và sữa", "Bánh mì và trứng", "Trà và sữa"], "explanation": "Can you buy some milk and eggs?"},
+        {"id": "en3-1", "prompt": "Chị của Sam đến lúc mấy giờ?", "answer": "Bảy giờ", "distractors": ["Tám giờ", "Chín giờ", "Sáu giờ"], "explanation": "My sister is coming at seven. Tám giờ là lúc Sam xong việc."},
+        {"id": "en3-2", "prompt": "Ai sẽ nấu bữa tối?", "answer": "Sam", "distractors": ["Ben", "Chị của Sam", "Không ai cả"], "explanation": "I can make pasta for us when I get home."}
+      ] },
+    {"id": "4", "name": "Ngày thường của một đầu bếp", "summary": "Chuyện kể về công việc",
+      "lines": [
+        {"text": "My name is Rosa, and I work in a hotel kitchen.", "translation": "Tôi tên là Rosa, tôi làm việc trong bếp của một khách sạn."},
+        {"text": "I get up at four o’clock every morning because breakfast starts at six.", "translation": "Sáng nào tôi cũng dậy lúc bốn giờ vì bữa sáng bắt đầu từ sáu giờ."},
+        {"text": "I don’t drive. I go to work by bike, and the streets are very quiet.", "translation": "Tôi không lái xe. Tôi đạp xe đi làm, đường phố rất yên tĩnh."},
+        {"text": "I make bread and cakes, but I never make coffee. My friend Leo does that.", "translation": "Tôi làm bánh mì và bánh ngọt, nhưng không bao giờ pha cà phê. Việc đó bạn tôi, Leo, làm."},
+        {"text": "I finish at noon. In the afternoon I sleep for an hour, and then I play with my children.", "translation": "Tôi xong việc lúc mười hai giờ trưa. Buổi chiều tôi ngủ một tiếng, rồi chơi với các con."},
+        {"text": "We usually have dinner at six, and I go to bed at nine.", "translation": "Chúng tôi thường ăn tối lúc sáu giờ, và chín giờ tôi đi ngủ."},
+        {"text": "People say my day is strange, but I like it.", "translation": "Mọi người bảo ngày của tôi lạ lùng, nhưng tôi thích thế."}
+      ],
+      "questions": [
+        {"id": "en4-0", "prompt": "Rosa đi làm bằng gì?", "answer": "Xe đạp", "distractors": ["Ô tô", "Xe buýt", "Đi bộ"], "explanation": "I go to work by bike."},
+        {"id": "en4-1", "prompt": "Việc gì Rosa không làm?", "answer": "Pha cà phê", "distractors": ["Làm bánh mì", "Làm bánh ngọt", "Dậy sớm"], "explanation": "I never make coffee. My friend Leo does that."},
+        {"id": "en4-2", "prompt": "Mấy giờ Rosa xong việc?", "answer": "12 giờ trưa", "distractors": ["6 giờ chiều", "9 giờ sáng", "4 giờ chiều"], "explanation": "I finish at noon. Noon là mười hai giờ trưa."}
+      ] },
+    {"id": "5", "name": "Mua vé ở nhà ga", "summary": "Khách hỏi chuyến tàu", "speakers": ["Nhân viên", "Khách"],
+      "lines": [
+        {"who": 0, "text": "Good morning. How can I help you?", "translation": "Chào buổi sáng. Tôi giúp gì được cho chị?"},
+        {"who": 1, "text": "Hello. I’d like a ticket to Oxford, please.", "translation": "Chào anh. Cho tôi một vé đi Oxford."},
+        {"who": 0, "text": "Today?", "translation": "Đi hôm nay ạ?"},
+        {"who": 1, "text": "Yes. What time is the next train?", "translation": "Vâng. Chuyến tới lúc mấy giờ?"},
+        {"who": 0, "text": "The next train is at ten fifteen, but it’s slow. There is a fast train at ten thirty.", "translation": "Chuyến tới lúc mười giờ mười lăm, nhưng chạy chậm. Có chuyến nhanh lúc mười giờ ba mươi."},
+        {"who": 1, "text": "The fast train, please. How much is it?", "translation": "Cho tôi chuyến nhanh. Bao nhiêu tiền ạ?"},
+        {"who": 0, "text": "It’s eighteen pounds.", "translation": "Mười tám bảng."},
+        {"who": 1, "text": "Can I pay by card?", "translation": "Tôi trả bằng thẻ được không?"},
+        {"who": 0, "text": "Yes, of course. Your train leaves from platform four.", "translation": "Tất nhiên rồi. Tàu của chị khởi hành ở sân ga số bốn."},
+        {"who": 1, "text": "Thank you. Is there a café here?", "translation": "Cảm ơn anh. Ở đây có quán cà phê không?"},
+        {"who": 0, "text": "Yes, it’s next to the ticket machines.", "translation": "Có, ngay cạnh các máy bán vé."}
+      ],
+      "questions": [
+        {"id": "en5-0", "prompt": "Khách đi chuyến mấy giờ?", "answer": "10 giờ 30", "distractors": ["10 giờ 15", "10 giờ 40", "4 giờ"], "explanation": "Khách chọn chuyến nhanh: a fast train at ten thirty."},
+        {"id": "en5-1", "prompt": "Vé giá bao nhiêu?", "answer": "18 bảng", "distractors": ["80 bảng", "15 bảng", "8 bảng"], "explanation": "It’s eighteen pounds. Chú ý eighteen (18) khác eighty (80)."},
+        {"id": "en5-2", "prompt": "Tàu chạy từ sân ga nào?", "answer": "Số 4", "distractors": ["Số 10", "Số 5", "Số 14"], "explanation": "Your train leaves from platform four."}
+      ] },
+    {"id": "6", "name": "Thông báo ở siêu thị", "summary": "Loa báo khuyến mãi",
+      "lines": [
+        {"text": "Good afternoon, shoppers, and welcome to Fresh Market.", "translation": "Chào buổi chiều quý khách, chào mừng đến với Fresh Market."},
+        {"text": "Today only, all fruit juice is half price. You can find it at the back of the store, near the bread.", "translation": "Chỉ hôm nay, mọi loại nước ép trái cây giảm nửa giá. Quý khách tìm ở cuối cửa hàng, gần quầy bánh mì."},
+        {"text": "If you spend more than thirty dollars, we will give you a free shopping bag.", "translation": "Nếu mua trên ba mươi đô la, quý khách sẽ được tặng một túi mua sắm."},
+        {"text": "Our café on the first floor is closed this week because we are painting the walls.", "translation": "Quán cà phê ở tầng một đóng cửa tuần này vì chúng tôi đang sơn tường."},
+        {"text": "But don’t worry, there is a coffee machine next to the main entrance.", "translation": "Nhưng đừng lo, có máy bán cà phê cạnh cửa chính."},
+        {"text": "One more thing: a little boy has lost his blue jacket.", "translation": "Một điều nữa: một bé trai bị mất chiếc áo khoác xanh."},
+        {"text": "If you find it, please take it to the customer service desk.", "translation": "Nếu quý khách thấy, xin mang tới quầy dịch vụ khách hàng."},
+        {"text": "The store closes at nine tonight. Thank you for shopping with us!", "translation": "Cửa hàng đóng cửa lúc chín giờ tối nay. Cảm ơn quý khách đã mua sắm!"}
+      ],
+      "questions": [
+        {"id": "en6-0", "prompt": "Hôm nay món gì giảm nửa giá?", "answer": "Nước ép trái cây", "distractors": ["Bánh mì", "Cà phê", "Các loại túi mua sắm"], "explanation": "All fruit juice is half price. Bánh mì chỉ nằm gần đó."},
+        {"id": "en6-1", "prompt": "Vì sao quán cà phê đóng cửa?", "answer": "Đang sơn tường", "distractors": ["Hỏng máy pha", "Thiếu nhân viên", "Hết cà phê"], "explanation": "Because we are painting the walls."},
+        {"id": "en6-2", "prompt": "Ai nhặt được áo khoác xanh thì làm gì?", "answer": "Mang tới quầy dịch vụ khách hàng", "distractors": ["Để ở cửa chính", "Gọi cho mẹ cậu bé", "Đưa cho quán cà phê"], "explanation": "Please take it to the customer service desk."}
+      ] },
+    {"id": "7", "name": "Kỳ nghỉ không như ý", "summary": "Một người kể về chuyến đi",
+      "lines": [
+        {"text": "Last month my husband and I went to the beach for four days.", "translation": "Tháng trước vợ chồng tôi đi biển bốn ngày."},
+        {"text": "We chose the hotel because the photos looked beautiful.", "translation": "Chúng tôi chọn khách sạn vì ảnh trông rất đẹp."},
+        {"text": "When we arrived, our room was clean, but the window didn’t close.", "translation": "Khi tới nơi, phòng thì sạch nhưng cửa sổ không đóng được."},
+        {"text": "It rained on the first night, and my clothes got wet!", "translation": "Đêm đầu tiên trời mưa, quần áo tôi ướt hết!"},
+        {"text": "The next morning the manager said sorry and gave us a better room with a sea view.", "translation": "Sáng hôm sau người quản lý xin lỗi và đổi cho chúng tôi phòng tốt hơn, nhìn ra biển."},
+        {"text": "After that, everything was great. We swam every day, and we took a boat to a small island.", "translation": "Sau đó mọi thứ đều tuyệt. Ngày nào chúng tôi cũng bơi, và còn đi thuyền ra một hòn đảo nhỏ."},
+        {"text": "My husband tried fishing, but he only caught an old shoe.", "translation": "Chồng tôi thử câu cá, nhưng chỉ câu được một chiếc giày cũ."},
+        {"text": "We laughed about it all evening. We’re going back next summer.", "translation": "Chúng tôi cười chuyện đó cả buổi tối. Hè sang năm chúng tôi sẽ quay lại."}
+      ],
+      "questions": [
+        {"id": "en7-0", "prompt": "Phòng đầu tiên có vấn đề gì?", "answer": "Cửa sổ không đóng được", "distractors": ["Phòng bẩn", "Phòng chỉ có một giường nhỏ", "Quá ồn"], "explanation": "The window didn’t close. Phòng thì sạch (clean)."},
+        {"id": "en7-1", "prompt": "Người quản lý đã làm gì?", "answer": "Đổi cho phòng tốt hơn", "distractors": ["Trả lại tiền", "Sửa cửa sổ", "Giặt quần áo cho họ"], "explanation": "Gave us a better room with a sea view."},
+        {"id": "en7-2", "prompt": "Người chồng câu được gì?", "answer": "Một chiếc giày cũ", "distractors": ["Một con cá rất to", "Không gì cả", "Một cái túi"], "explanation": "He only caught an old shoe."}
+      ] },
+    {"id": "8", "name": "Đặt lịch khám răng", "summary": "Gọi điện tới phòng khám", "speakers": ["Lễ tân", "Bệnh nhân"],
+      "lines": [
+        {"who": 0, "text": "Smile Dental Clinic, good morning.", "translation": "Phòng khám răng Smile xin chào."},
+        {"who": 1, "text": "Good morning. I’d like to see the dentist, please. I have a toothache.", "translation": "Chào chị. Tôi muốn khám nha sĩ. Tôi bị đau răng."},
+        {"who": 0, "text": "Oh dear. How long have you had it?", "translation": "Ôi. Anh đau bao lâu rồi?"},
+        {"who": 1, "text": "Since Monday. It hurts when I drink something cold.", "translation": "Từ thứ hai. Cứ uống gì lạnh là đau."},
+        {"who": 0, "text": "Doctor Brown is free on Thursday at two o’clock. Is that okay?", "translation": "Bác sĩ Brown rảnh hai giờ thứ năm. Được không ạ?"},
+        {"who": 1, "text": "I’m afraid I have a meeting then. Do you have anything earlier?", "translation": "Tiếc là lúc đó tôi có cuộc họp. Có giờ nào sớm hơn không?"},
+        {"who": 0, "text": "Let me see. You could come tomorrow at eight thirty, before work.", "translation": "Để tôi xem. Anh có thể đến tám giờ rưỡi sáng mai, trước giờ làm."},
+        {"who": 1, "text": "That’s perfect. My name is David Lee.", "translation": "Thế thì tuyệt quá. Tôi tên là David Lee."},
+        {"who": 0, "text": "Thank you, Mr. Lee. Please come ten minutes early because you need to fill in a form.", "translation": "Cảm ơn anh Lee. Anh đến sớm mười phút nhé vì anh cần điền một tờ đơn."},
+        {"who": 1, "text": "Sure. See you tomorrow.", "translation": "Vâng. Hẹn mai gặp."}
+      ],
+      "questions": [
+        {"id": "en8-0", "prompt": "Khi nào anh David thấy đau?", "answer": "Khi uống đồ lạnh", "distractors": ["Khi ăn đồ ngọt", "Khi nói chuyện", "Khi ngủ"], "explanation": "It hurts when I drink something cold."},
+        {"id": "en8-1", "prompt": "Vì sao anh không đến được thứ năm?", "answer": "Có cuộc họp", "distractors": ["Phải đi công tác", "Phòng khám đóng cửa", "Bác sĩ bận"], "explanation": "I have a meeting then."},
+        {"id": "en8-2", "prompt": "Anh nên có mặt lúc mấy giờ?", "answer": "8 giờ 20", "distractors": ["8 giờ 30", "8 giờ 40", "2 giờ"], "explanation": "Lịch hẹn 8 giờ 30 và phải đến sớm mười phút: come ten minutes early."}
+      ] },
+    {"id": "9", "name": "Tin nhắn thoại về đơn hàng", "summary": "Nhân viên gọi cho khách",
+      "lines": [
+        {"text": "Hello, this is a message for Ms. Carter. My name is Daniel, and I’m calling from Hillside Furniture.", "translation": "Xin chào, đây là lời nhắn cho chị Carter. Tôi là Daniel, gọi từ cửa hàng nội thất Hillside."},
+        {"text": "I’m calling about the dining table you ordered last Friday.", "translation": "Tôi gọi về bộ bàn ăn chị đặt thứ sáu tuần trước."},
+        {"text": "The good news is that the table has arrived at our warehouse.", "translation": "Tin tốt là bàn đã về tới kho của chúng tôi."},
+        {"text": "Unfortunately, when we checked it this morning, we noticed a scratch on one of the legs.", "translation": "Rất tiếc, khi kiểm tra sáng nay, chúng tôi thấy một vết xước ở một chân bàn."},
+        {"text": "We can offer you two options. You can wait about ten days for a new one, or you can take this table with a twenty percent discount.", "translation": "Chúng tôi có hai lựa chọn. Chị có thể đợi khoảng mười ngày để nhận bàn mới, hoặc lấy bàn này với giá giảm hai mươi phần trăm."},
+        {"text": "The scratch is quite small, and I’ve sent some photos to your email address so you can decide.", "translation": "Vết xước khá nhỏ, tôi đã gửi vài tấm ảnh vào email của chị để chị quyết định."},
+        {"text": "Either way, delivery will be free.", "translation": "Dù chọn cách nào, chúng tôi cũng giao hàng miễn phí."},
+        {"text": "Please call me back before five o’clock on Wednesday, because the delivery truck leaves early on Thursday morning.", "translation": "Xin chị gọi lại cho tôi trước năm giờ chiều thứ tư, vì xe giao hàng khởi hành sáng sớm thứ năm."},
+        {"text": "My direct number is on the receipt. Thank you, and I’m very sorry for the trouble.", "translation": "Số máy trực tiếp của tôi có trên hóa đơn. Cảm ơn chị và rất xin lỗi vì sự phiền hà này."}
+      ],
+      "questions": [
+        {"id": "en9-0", "prompt": "Cái bàn có vấn đề gì?", "answer": "Một vết xước ở chân bàn", "distractors": ["Sai màu", "Thiếu một chân", "Bị giao nhầm sang nhà khác"], "explanation": "We noticed a scratch on one of the legs."},
+        {"id": "en9-1", "prompt": "Nếu lấy luôn cái bàn này, chị Carter được gì?", "answer": "Giảm giá 20%", "distractors": ["Giảm giá 10%", "Tặng thêm ghế", "Hoàn lại toàn bộ tiền"], "explanation": "Take this table with a twenty percent discount. Mười là số ngày chờ bàn mới."},
+        {"id": "en9-2", "prompt": "Chị Carter nên làm gì trước năm giờ thứ tư?", "answer": "Gọi lại cho Daniel", "distractors": ["Gửi ảnh cái bàn", "Đến kho xem hàng", "Trả tiền giao hàng"], "explanation": "Please call me back before five o’clock on Wednesday."}
+      ] },
+    {"id": "10", "name": "Chuyến tham quan nhà máy sô cô la", "summary": "Hướng dẫn viên nói với khách",
+      "lines": [
+        {"text": "Good morning, everyone, and welcome to the Bellini chocolate factory. I’m Grace, and I’ll be your guide today.", "translation": "Chào buổi sáng mọi người, chào mừng đến nhà máy sô cô la Bellini. Tôi là Grace, hướng dẫn viên của mọi người hôm nay."},
+        {"text": "The tour lasts about an hour. We’ll begin in the museum, where you’ll learn how the Bellini family started the business in nineteen twelve.", "translation": "Chuyến tham quan kéo dài khoảng một tiếng. Ta sẽ bắt đầu ở bảo tàng, nơi mọi người tìm hiểu gia đình Bellini lập nghiệp năm 1912 thế nào."},
+        {"text": "They didn’t sell chocolate at first. They sold tea.", "translation": "Ban đầu họ không bán sô cô la. Họ bán trà."},
+        {"text": "After that, we’ll walk through the production area.", "translation": "Sau đó ta sẽ đi qua khu sản xuất."},
+        {"text": "The machines are loud, so please wear the headphones you were given at the entrance. That way, you’ll be able to hear me.", "translation": "Máy móc rất ồn, nên xin đeo tai nghe được phát ở cửa vào. Như vậy mọi người mới nghe được tôi nói."},
+        {"text": "You may take photos in the museum, but not in the production area.", "translation": "Mọi người được chụp ảnh trong bảo tàng, nhưng không được chụp ở khu sản xuất."},
+        {"text": "Finally, we’ll visit the tasting room, where you can try six kinds of chocolate.", "translation": "Cuối cùng ta sẽ vào phòng nếm thử, nơi mọi người được thử sáu loại sô cô la."},
+        {"text": "If you’re allergic to nuts, please tell me now, and I’ll prepare a special box for you.", "translation": "Ai dị ứng với các loại hạt xin báo tôi ngay, tôi sẽ chuẩn bị một hộp riêng."}
+      ],
+      "questions": [
+        {"id": "en10-0", "prompt": "Ban đầu gia đình Bellini bán gì?", "answer": "Trà", "distractors": ["Sô cô la", "Cà phê", "Bánh ngọt"], "explanation": "They didn’t sell chocolate at first. They sold tea."},
+        {"id": "en10-1", "prompt": "Vì sao khách phải đeo tai nghe?", "answer": "Để nghe được hướng dẫn viên", "distractors": ["Để nghe nhạc", "Để bảo vệ tóc", "Để nghe bản dịch tiếng nước mình"], "explanation": "The machines are loud… That way, you’ll be able to hear me."},
+        {"id": "en10-2", "prompt": "Ở đâu không được chụp ảnh?", "answer": "Khu sản xuất", "distractors": ["Bảo tàng", "Phòng nếm thử", "Cửa vào"], "explanation": "You may take photos in the museum, but not in the production area."}
+      ] },
+    {"id": "11", "name": "Chuyển văn phòng", "summary": "Hai đồng nghiệp nói chuyện", "speakers": ["Priya", "Mark"],
+      "lines": [
+        {"who": 0, "text": "Mark, have you heard? We’re moving to the new building in March.", "translation": "Mark, anh nghe chưa? Tháng ba mình chuyển sang tòa nhà mới đấy."},
+        {"who": 1, "text": "Really? I thought it was planned for the summer.", "translation": "Thật à? Tôi tưởng kế hoạch là mùa hè."},
+        {"who": 0, "text": "It was, but the owner of this building wants to renovate it, so we have to leave earlier.", "translation": "Trước thì thế, nhưng chủ tòa nhà này muốn sửa chữa nên mình phải đi sớm hơn."},
+        {"who": 1, "text": "That’s a pity. I can walk to work from my apartment now. How far is the new place?", "translation": "Tiếc thật. Giờ tôi đi bộ từ nhà đến chỗ làm được. Chỗ mới cách bao xa?"},
+        {"who": 0, "text": "It’s about twenty minutes by train. The company has promised to pay for everyone’s train pass, though.", "translation": "Khoảng hai mươi phút đi tàu. Nhưng công ty hứa trả tiền vé tàu tháng cho mọi người."},
+        {"who": 1, "text": "Well, that helps. Will we finally get more meeting rooms?", "translation": "Thế cũng đỡ. Mình cuối cùng có thêm phòng họp không?"},
+        {"who": 0, "text": "Yes, six of them, and a kitchen on every floor. The only problem is that there won’t be enough desks for everybody.", "translation": "Có, sáu phòng, và tầng nào cũng có bếp. Vấn đề duy nhất là sẽ không đủ bàn cho tất cả."},
+        {"who": 1, "text": "So where are we supposed to sit?", "translation": "Thế mình ngồi đâu?"},
+        {"who": 0, "text": "Each team will work from home two days a week. Our team leader is making the schedule now.", "translation": "Mỗi nhóm sẽ làm ở nhà hai ngày một tuần. Trưởng nhóm mình đang lập lịch."},
+        {"who": 1, "text": "In that case, I’d better ask for Mondays.", "translation": "Vậy thì tôi nên xin ngày thứ hai."}
+      ],
+      "questions": [
+        {"id": "en11-0", "prompt": "Vì sao họ phải chuyển sớm hơn?", "answer": "Chủ tòa nhà muốn sửa chữa", "distractors": ["Công ty muốn tiết kiệm", "Tòa nhà mới xong sớm", "Hết chỗ cho nhân viên mới"], "explanation": "The owner of this building wants to renovate it."},
+        {"id": "en11-1", "prompt": "Công ty hứa trả tiền gì?", "answer": "Vé tàu tháng", "distractors": ["Tiền thuê nhà", "Bữa trưa", "Máy tính mới"], "explanation": "The company has promised to pay for everyone’s train pass."},
+        {"id": "en11-2", "prompt": "Vấn đề của văn phòng mới là gì?", "answer": "Không đủ bàn", "distractors": ["Ít phòng họp", "Không có bếp", "Quá ồn"], "explanation": "There won’t be enough desks for everybody."}
+      ] },
+    {"id": "12", "name": "Podcast về giấc ngủ trưa", "summary": "Lời khuyên dựa trên nghiên cứu",
+      "lines": [
+        {"text": "If you’ve ever put your head down on your desk after lunch and woken up an hour later feeling worse than before, this episode is for you.", "translation": "Nếu bạn từng gục đầu xuống bàn sau bữa trưa rồi tỉnh dậy một tiếng sau thấy còn mệt hơn, tập này dành cho bạn."},
+        {"text": "The problem isn’t the nap itself. It’s the length.", "translation": "Vấn đề không phải ở giấc ngủ trưa. Mà ở độ dài của nó."},
+        {"text": "After about thirty minutes, your brain slips into deep sleep, and being pulled out of that stage leaves you confused and slow.", "translation": "Sau khoảng ba mươi phút, não bạn chìm vào giấc ngủ sâu, và bị kéo ra khỏi giai đoạn đó khiến bạn lơ mơ và chậm chạp."},
+        {"text": "Researchers even have a name for it: sleep inertia.", "translation": "Các nhà nghiên cứu còn có tên cho hiện tượng này: quán tính giấc ngủ."},
+        {"text": "So the sweet spot is somewhere between ten and twenty minutes, just enough to clear your head.", "translation": "Vì vậy khoảng lý tưởng là từ mười đến hai mươi phút, vừa đủ để đầu óc tỉnh táo."},
+        {"text": "Here’s a trick that sounds crazy but works: drink a cup of coffee right before you lie down.", "translation": "Đây là một mẹo nghe điên rồ nhưng có hiệu quả: uống một tách cà phê ngay trước khi nằm xuống."},
+        {"text": "Caffeine takes roughly twenty minutes to kick in, so it wakes you up exactly when you need to get going.", "translation": "Cà phê in mất chừng hai mươi phút mới có tác dụng, nên nó đánh thức bạn đúng lúc bạn cần làm việc tiếp."},
+        {"text": "Timing matters, too. Nap after three, and you’ll probably pay for it at bedtime.", "translation": "Thời điểm cũng quan trọng. Ngủ sau ba giờ chiều thì có lẽ tối bạn sẽ phải trả giá."},
+        {"text": "And if you regularly struggle to fall asleep at night, skip the nap altogether. You need that tiredness.", "translation": "Và nếu bạn thường xuyên khó ngủ ban đêm, hãy bỏ hẳn giấc ngủ trưa. Bạn cần sự mệt mỏi đó."}
+      ],
+      "questions": [
+        {"id": "en12-0", "prompt": "Vì sao ngủ trưa một tiếng dễ thấy mệt hơn?", "answer": "Bị đánh thức giữa giấc ngủ sâu", "distractors": ["Nằm quá lâu ở một tư thế", "Ăn trưa quá no", "Phòng quá sáng"], "explanation": "After about thirty minutes, your brain slips into deep sleep."},
+        {"id": "en12-1", "prompt": "Vì sao nên uống cà phê trước khi nằm?", "answer": "Nó có tác dụng đúng lúc cần dậy", "distractors": ["Nó giúp ta ngủ nhanh và sâu hơn", "Nó làm ấm người", "Nó giúp tiêu hóa"], "explanation": "Caffeine takes roughly twenty minutes to kick in."},
+        {"id": "en12-2", "prompt": "Ai nên bỏ hẳn giấc ngủ trưa?", "answer": "Người khó ngủ ban đêm", "distractors": ["Người không uống cà phê", "Người làm việc văn phòng", "Người dậy sớm"], "explanation": "If you regularly struggle to fall asleep at night, skip the nap altogether."}
+      ] },
+    {"id": "13", "name": "Phỏng vấn một người bỏ việc ngân hàng", "summary": "Chuyện khởi nghiệp", "speakers": ["Người dẫn chương trình", "Helen"],
+      "lines": [
+        {"who": 0, "text": "Helen, you walked away from a senior position at a bank to repair old bicycles. What did your colleagues say?", "translation": "Helen, chị bỏ vị trí cấp cao ở ngân hàng để đi sửa xe đạp cũ. Đồng nghiệp nói gì?"},
+        {"who": 1, "text": "Most of them thought I was burned out and would be back within six months. That was nine years ago.", "translation": "Đa số nghĩ tôi kiệt sức và sáu tháng nữa sẽ quay lại. Đó là chín năm trước."},
+        {"who": 0, "text": "Were you burned out?", "translation": "Chị có kiệt sức không?"},
+        {"who": 1, "text": "Not really. I was bored. I could no longer explain to my kids what I actually did all day.", "translation": "Không hẳn. Tôi chán. Tôi không còn giải thích được cho các con cả ngày mình thật ra làm gì."},
+        {"who": 0, "text": "What was the hardest part of starting over?", "translation": "Phần khó nhất khi bắt đầu lại là gì?"},
+        {"who": 1, "text": "Oddly enough, pricing. I kept undercharging because I felt guilty asking friends for money. I nearly went under in the second year.", "translation": "Lạ thay, là định giá. Tôi cứ tính rẻ vì thấy ngại lấy tiền bạn bè. Năm thứ hai suýt nữa tôi phá sản."},
+        {"who": 0, "text": "How did you turn things around?", "translation": "Chị xoay chuyển thế nào?"},
+        {"who": 1, "text": "I started running repair workshops. People pay to learn, and many of them come back with a more serious job for us.", "translation": "Tôi mở các buổi dạy sửa xe. Người ta trả tiền để học, và nhiều người quay lại nhờ chúng tôi việc lớn hơn."},
+        {"who": 0, "text": "So teaching customers to fix their own bikes didn’t hurt your business?", "translation": "Vậy dạy khách tự sửa xe không làm hại việc kinh doanh của chị?"},
+        {"who": 1, "text": "Quite the opposite. Once people understand how much work goes into it, they stop complaining about the bill.", "translation": "Hoàn toàn ngược lại. Một khi hiểu việc này tốn bao nhiêu công, họ thôi phàn nàn về hóa đơn."}
+      ],
+      "questions": [
+        {"id": "en13-0", "prompt": "Vì sao Helen bỏ ngân hàng?", "answer": "Thấy chán công việc", "distractors": ["Bị kiệt sức", "Bị sa thải", "Muốn kiếm nhiều tiền hơn"], "explanation": "Not really. I was bored. Kiệt sức chỉ là điều đồng nghiệp nghĩ."},
+        {"id": "en13-1", "prompt": "Vì sao năm thứ hai chị suýt phá sản?", "answer": "Tính giá quá rẻ", "distractors": ["Ít khách", "Mất trộm", "Thuê quá nhiều người"], "explanation": "I kept undercharging because I felt guilty asking friends for money."},
+        {"id": "en13-2", "prompt": "Các buổi dạy sửa xe đem lại điều gì?", "answer": "Khách hiểu công sức và quay lại", "distractors": ["Khách tự sửa và không đến nữa", "Chị tuyển được thợ mới", "Giá phụ tùng rẻ hơn"], "explanation": "Họ quay lại với việc lớn hơn và stop complaining about the bill."}
+      ] },
+    {"id": "14", "name": "Họp về chiến dịch quảng cáo", "summary": "Hai người bất đồng ý kiến", "speakers": ["Laura", "James"],
+      "lines": [
+        {"who": 0, "text": "So, the campaign launches in three weeks, and we still haven’t settled on the main image.", "translation": "Vậy là ba tuần nữa chiến dịch bắt đầu mà mình vẫn chưa chốt ảnh chính."},
+        {"who": 1, "text": "I thought we’d agreed on the one with the mountain. It tested well with younger customers.", "translation": "Tôi tưởng mình đã thống nhất tấm có ngọn núi. Nó được khách trẻ đánh giá tốt."},
+        {"who": 0, "text": "It did, but our over-fifties found it confusing. They assumed we were selling holidays, not insurance.", "translation": "Đúng vậy, nhưng khách trên năm mươi thấy khó hiểu. Họ tưởng ta bán kỳ nghỉ chứ không phải bảo hiểm."},
+        {"who": 1, "text": "Fair point. And they’re the ones who actually buy the policy.", "translation": "Có lý. Mà chính họ mới là người thật sự mua."},
+        {"who": 0, "text": "Exactly. I’d rather go with the family in the kitchen, even if it’s a bit ordinary.", "translation": "Đúng thế. Tôi thà chọn tấm gia đình trong bếp, dù hơi bình thường."},
+        {"who": 1, "text": "My worry is that it looks like every other insurance ad out there.", "translation": "Tôi lo là nó giống hệt mọi quảng cáo bảo hiểm khác."},
+        {"who": 0, "text": "What if we kept the kitchen photo but rewrote the headline to make it funnier?", "translation": "Nếu giữ ảnh gian bếp nhưng viết lại tiêu đề cho hài hước hơn thì sao?"},
+        {"who": 1, "text": "That could work. I’ll ask the copywriters for three versions by Friday.", "translation": "Có thể được. Tôi sẽ bảo nhóm viết lời đưa ba phương án trước thứ sáu."},
+        {"who": 0, "text": "Great. Just make sure the legal team sees them before the client does. Last time we had to pull an ad because nobody had checked the small print.", "translation": "Tuyệt. Nhớ cho bộ phận pháp lý xem trước khi khách hàng xem. Lần trước mình phải gỡ quảng cáo vì không ai kiểm tra dòng chữ nhỏ."},
+        {"who": 1, "text": "Don’t remind me.", "translation": "Đừng nhắc nữa."}
+      ],
+      "questions": [
+        {"id": "en14-0", "prompt": "Ảnh ngọn núi có vấn đề gì?", "answer": "Khách lớn tuổi hiểu nhầm là bán kỳ nghỉ", "distractors": ["Khách trẻ thấy ảnh quá giống công ty khác", "Vi phạm bản quyền", "Quá tối"], "explanation": "They assumed we were selling holidays, not insurance."},
+        {"id": "en14-1", "prompt": "Họ thống nhất làm gì?", "answer": "Giữ ảnh gian bếp và viết lại tiêu đề", "distractors": ["Dùng cả hai ảnh", "Hoãn chiến dịch", "Thuê người chụp một bộ ảnh mới"], "explanation": "We kept the kitchen photo but rewrote the headline."},
+        {"id": "en14-2", "prompt": "Ai phải xem các phương án trước khách hàng?", "answer": "Bộ phận pháp lý", "distractors": ["Giám đốc", "Nhóm thiết kế", "Nhóm khách trẻ"], "explanation": "Make sure the legal team sees them before the client does."}
+      ] },
+    {"id": "15", "name": "Bài giảng về lỗi sống sót", "summary": "Cách ta rút ra kết luận sai",
+      "lines": [
+        {"text": "During the Second World War, analysts studied bombers that had returned from missions and mapped where the bullet holes were.", "translation": "Trong Thế chiến thứ hai, các nhà phân tích nghiên cứu những máy bay ném bom trở về sau nhiệm vụ và đánh dấu vị trí các lỗ đạn."},
+        {"text": "The wings and the body were riddled with damage; the engines were almost untouched.", "translation": "Cánh và thân chi chít vết đạn; động cơ thì gần như nguyên vẹn."},
+        {"text": "The obvious conclusion was to reinforce the wings.", "translation": "Kết luận hiển nhiên là gia cố phần cánh."},
+        {"text": "A statistician named Abraham Wald argued precisely the reverse.", "translation": "Một nhà thống kê tên Abraham Wald lập luận hoàn toàn ngược lại."},
+        {"text": "The holes, he pointed out, showed where a plane could be hit and still make it home.", "translation": "Ông chỉ ra rằng những lỗ đạn cho thấy chỗ máy bay có thể trúng đạn mà vẫn về được."},
+        {"text": "The planes struck in the engine weren’t in the sample, because they were at the bottom of the sea.", "translation": "Những chiếc trúng động cơ không có trong mẫu, vì chúng đã nằm dưới đáy biển."},
+        {"text": "We make the same mistake whenever we study success by interviewing only the successful.", "translation": "Ta phạm đúng sai lầm đó mỗi khi nghiên cứu thành công mà chỉ phỏng vấn người thành công."},
+        {"text": "We’re told that famous founders dropped out of college and took enormous risks.", "translation": "Người ta kể rằng những nhà sáng lập nổi tiếng đã bỏ đại học và liều lĩnh ghê gớm."},
+        {"text": "What we’re not told is how many thousands did exactly the same and quietly went bankrupt.", "translation": "Điều người ta không kể là có bao nhiêu nghìn người làm y như vậy rồi lặng lẽ phá sản."},
+        {"text": "None of this means that success stories are worthless.", "translation": "Điều này không có nghĩa là những câu chuyện thành công vô giá trị."},
+        {"text": "It means that before you draw a lesson from them, you should ask a rather uncomfortable question: who is missing from this picture?", "translation": "Nó có nghĩa là trước khi rút ra bài học, bạn nên hỏi một câu khá khó chịu: ai đang vắng mặt trong bức tranh này?"}
+      ],
+      "questions": [
+        {"id": "en15-0", "prompt": "Ban đầu người ta định gia cố phần nào?", "answer": "Cánh", "distractors": ["Động cơ", "Buồng lái", "Đuôi"], "explanation": "The obvious conclusion was to reinforce the wings."},
+        {"id": "en15-1", "prompt": "Vì sao ít thấy lỗ đạn ở động cơ?", "answer": "Máy bay trúng động cơ không trở về", "distractors": ["Động cơ được bọc thép dày", "Địch không bắn vào động cơ", "Người ta đã sửa trước khi đếm"], "explanation": "The planes struck in the engine weren’t in the sample."},
+        {"id": "en15-2", "prompt": "Người giảng khuyên điều gì?", "answer": "Hỏi xem ai đang vắng mặt trong dữ liệu", "distractors": ["Không đọc chuyện thành công", "Chỉ phỏng vấn người thất bại", "Mạo hiểm nhiều hơn khi còn trẻ tuổi"], "explanation": "Ask a rather uncomfortable question: who is missing from this picture?"}
+      ] },
+    {"id": "16", "name": "Tranh luận về chấm bài bằng AI", "summary": "Hai giảng viên đại học", "speakers": ["Giáo sư Reed", "Tiến sĩ Osman"],
+      "lines": [
+        {"who": 0, "text": "The faculty wants our view on using software to grade first-year essays, and I’ll be frank: I find the idea depressing.", "translation": "Khoa muốn biết ý kiến chúng ta về việc dùng phần mềm chấm luận năm nhất, và tôi nói thẳng: tôi thấy ý tưởng đó thật nản."},
+        {"who": 1, "text": "I expected you to say that. But consider what happens now. Students wait five weeks for feedback, by which time they’ve forgotten what they wrote.", "translation": "Tôi đoán trước là bà sẽ nói vậy. Nhưng hãy xem hiện giờ thế nào. Sinh viên đợi năm tuần mới có nhận xét, khi ấy họ đã quên mình viết gì."},
+        {"who": 0, "text": "That’s an argument for hiring more staff, not for handing the job to a machine.", "translation": "Đó là lý do để tuyển thêm người, không phải để giao việc cho máy."},
+        {"who": 1, "text": "In an ideal world, certainly. The budget, however, isn’t going to double overnight.", "translation": "Trong thế giới lý tưởng thì đúng. Nhưng ngân sách sẽ không tăng gấp đôi sau một đêm."},
+        {"who": 0, "text": "My real objection is that students will learn to please the algorithm. They’ll produce tidy, predictable essays that say nothing.", "translation": "Điều tôi thật sự phản đối là sinh viên sẽ học cách làm vừa lòng thuật toán. Họ sẽ viết những bài gọn gàng, dễ đoán mà chẳng nói lên điều gì."},
+        {"who": 1, "text": "I share that concern, which is why I’d never let it assign a mark. But it could flag missing references or unclear paragraphs on a draft, within minutes.", "translation": "Tôi cũng lo như vậy, nên tôi sẽ không bao giờ để nó cho điểm. Nhưng nó có thể chỉ ra chỗ thiếu trích dẫn hay đoạn khó hiểu trong bản nháp, chỉ trong vài phút."},
+        {"who": 0, "text": "So it would comment on drafts, and the final version would still be read by a human being?", "translation": "Tức là nó nhận xét bản nháp, còn bản cuối vẫn do con người đọc?"},
+        {"who": 1, "text": "Precisely. And because the drafts would be cleaner, we could spend our time on the ideas rather than the commas.", "translation": "Chính xác. Và vì bản nháp sạch hơn, chúng ta có thể dành thời gian cho ý tưởng thay vì dấu phẩy."},
+        {"who": 0, "text": "Put like that, it’s harder to object. I’d want students to be told clearly what it does, and to be free to opt out.", "translation": "Nói như vậy thì khó phản đối hơn. Tôi muốn sinh viên được nói rõ nó làm gì, và được tự do từ chối."},
+        {"who": 1, "text": "I can live with that. Shall we draft a joint statement?", "translation": "Tôi chấp nhận được. Ta soạn một bản tuyên bố chung nhé?"}
+      ],
+      "questions": [
+        {"id": "en16-0", "prompt": "Lo ngại lớn nhất của giáo sư Reed là gì?", "answer": "Sinh viên viết để vừa lòng thuật toán", "distractors": ["Phần mềm quá đắt", "Giảng viên dần mất việc vào tay máy", "Sinh viên gian lận"], "explanation": "Students will learn to please the algorithm."},
+        {"id": "en16-1", "prompt": "Theo tiến sĩ Osman, phần mềm nên làm gì?", "answer": "Nhận xét bản nháp", "distractors": ["Cho điểm bài cuối", "Viết lại đoạn văn", "Phát hiện đạo văn"], "explanation": "It could flag missing references or unclear paragraphs on a draft. Ông không để nó cho điểm."},
+        {"id": "en16-2", "prompt": "Giáo sư Reed đặt ra điều kiện gì?", "answer": "Sinh viên được biết rõ và được từ chối", "distractors": ["Trường phải tuyển thêm giảng viên trước", "Thử trong một năm", "Chỉ dùng cho năm cuối"], "explanation": "Told clearly what it does, and to be free to opt out."}
+      ] },
+    {"id": "17", "name": "Phóng sự về hòn đảo không ô tô", "summary": "Bài tường thuật trên đài",
+      "lines": [
+        {"text": "The first thing you notice on the island is not what you hear but what you don’t.", "translation": "Điều đầu tiên bạn nhận ra trên đảo không phải là thứ bạn nghe thấy, mà là thứ bạn không nghe thấy."},
+        {"text": "Cars have been banned here since the nineteen fifties, and the loudest sound on the main street is a loose bicycle chain.", "translation": "Ô tô bị cấm ở đây từ những năm 1950, và tiếng to nhất trên phố chính là một sợi xích xe đạp lỏng."},
+        {"text": "Visitors find this charming. Residents, it turns out, have more mixed feelings.", "translation": "Du khách thấy thế thật duyên dáng. Còn cư dân thì hóa ra có cảm xúc lẫn lộn hơn."},
+        {"text": "Margaret Doyle, who has run the bakery for thirty years, tells me that a sack of flour costs her almost twice what it would on the mainland.", "translation": "Margaret Doyle, người mở tiệm bánh ba mươi năm nay, kể với tôi rằng một bao bột tốn của bà gần gấp đôi so với trên đất liền."},
+        {"text": "It arrives by ferry, travels by horse cart, and is carried up the last hill by hand.", "translation": "Nó tới bằng phà, đi tiếp bằng xe ngựa, và được vác tay qua con dốc cuối."},
+        {"text": "Two years ago, a proposal to allow small electric vans was put to a vote.", "translation": "Hai năm trước, một đề xuất cho phép xe tải điện nhỏ được đưa ra bỏ phiếu."},
+        {"text": "To everyone’s surprise, it was the young people who defeated it.", "translation": "Trước sự ngạc nhiên của mọi người, chính giới trẻ đã bác bỏ nó."},
+        {"text": "Their reasoning was hardly romantic: without the silence, they argued, the tourists would stop coming, and so would their wages.", "translation": "Lý lẽ của họ chẳng lãng mạn gì: không còn sự tĩnh lặng, khách du lịch sẽ thôi đến, và tiền lương của họ cũng vậy."},
+        {"text": "A compromise was eventually reached.", "translation": "Cuối cùng người ta đạt được thỏa hiệp."},
+        {"text": "There is now a single electric vehicle on the island, and it is an ambulance.", "translation": "Giờ trên đảo có đúng một chiếc xe điện, và đó là xe cứu thương."},
+        {"text": "Margaret voted for the vans. She still thinks she was right, but she admits that she sleeps remarkably well.", "translation": "Margaret đã bỏ phiếu ủng hộ xe tải. Bà vẫn nghĩ mình đúng, nhưng thừa nhận rằng bà ngủ ngon lạ thường."}
+      ],
+      "questions": [
+        {"id": "en17-0", "prompt": "Vì sao bột mì của bà Margaret đắt?", "answer": "Vận chuyển tới đảo vất vả", "distractors": ["Bà dùng loại hảo hạng", "Thuế trên đảo cao", "Chỉ có một người bán"], "explanation": "It arrives by ferry, travels by horse cart, and is carried up the last hill by hand."},
+        {"id": "en17-1", "prompt": "Vì sao giới trẻ bỏ phiếu chống xe tải điện?", "answer": "Sợ mất khách du lịch và thu nhập", "distractors": ["Yêu không khí lãng mạn", "Lo tai nạn trên các con phố dốc", "Không biết lái xe"], "explanation": "Without the silence, the tourists would stop coming, and so would their wages."},
+        {"id": "en17-2", "prompt": "Chiếc xe điện duy nhất trên đảo dùng để làm gì?", "answer": "Chở bệnh nhân", "distractors": ["Chở bột mì", "Chở khách du lịch", "Thu gom rác"], "explanation": "It is an ambulance: xe cứu thương."}
+      ] },
+    {"id": "18", "name": "Tiểu luận về sự buồn chán", "summary": "Bài đọc trên đài",
+      "lines": [
+        {"text": "We have, without quite meaning to, abolished boredom.", "translation": "Chẳng hẳn cố ý, chúng ta đã xóa bỏ sự buồn chán."},
+        {"text": "The line at the bank, the waiting room, the long bus ride home: each of these once obliged us to keep company with our own minds, and each has now been colonized by a glowing rectangle.", "translation": "Hàng người chờ ở ngân hàng, phòng đợi, chuyến xe buýt dài về nhà: mỗi thứ ấy từng buộc ta bầu bạn với tâm trí mình, và nay mỗi thứ đều đã bị một hình chữ nhật phát sáng chiếm đóng."},
+        {"text": "It would be churlish to pretend that nothing has been gained.", "translation": "Thật nhỏ nhen nếu làm như chẳng có gì được thêm vào."},
+        {"text": "I have learned the rudiments of Portuguese between train stations, and I’m not about to give it back.", "translation": "Tôi đã học những điều sơ đẳng của tiếng Bồ Đào Nha giữa các ga tàu, và tôi không định trả lại."},
+        {"text": "But boredom, for all its bad press, was never merely an absence.", "translation": "Nhưng buồn chán, dù bị nói xấu đủ điều, chưa bao giờ chỉ là một sự trống vắng."},
+        {"text": "It was the itch that drove us to invent games out of pebbles, to strike up conversations with strangers, to wonder.", "translation": "Nó là cơn ngứa ngáy thúc ta bày trò chơi từ những viên sỏi, bắt chuyện với người lạ, và thắc mắc."},
+        {"text": "A child who complains of having nothing to do is standing, had we but the patience to leave her there, on the threshold of making something up.", "translation": "Đứa trẻ than không có gì làm thật ra đang đứng, giá như ta đủ kiên nhẫn để mặc nó ở đó, ngay ngưỡng cửa của việc nghĩ ra điều gì."},
+        {"text": "We rush in with a screen, and the threshold quietly disappears.", "translation": "Ta vội chen vào với một màn hình, và ngưỡng cửa lặng lẽ biến mất."},
+        {"text": "I don’t propose that we smash our phones; I’m far too fond of mine.", "translation": "Tôi không đề nghị đập điện thoại; tôi quá yêu chiếc của mình."},
+        {"text": "I suggest only that we leave, here and there, a little of the day unfurnished, and see what moves in.", "translation": "Tôi chỉ gợi ý rằng ta để lại, đây đó, một chút thời gian trong ngày không bày biện gì, và xem điều gì sẽ dọn vào."}
+      ],
+      "questions": [
+        {"id": "en18-0", "prompt": "Người nói nhắc tới tiếng Bồ Đào Nha để làm gì?", "answer": "Thừa nhận điện thoại cũng có ích", "distractors": ["Khoe khả năng ngoại ngữ", "Chứng minh tàu hay trễ", "Khuyên người nghe học một ngoại ngữ"], "explanation": "It would be churlish to pretend that nothing has been gained."},
+        {"id": "en18-1", "prompt": "Theo bài, buồn chán có vai trò gì?", "answer": "Thúc đẩy óc sáng tạo và tò mò", "distractors": ["Giúp đầu óc nghỉ ngơi hoàn toàn", "Làm người ta kiên nhẫn", "Khiến trẻ nghe lời"], "explanation": "It was the itch that drove us to invent games… to wonder."},
+        {"id": "en18-2", "prompt": "Lời đề nghị cuối bài là gì?", "answer": "Để trống vài khoảng trong ngày", "distractors": ["Bỏ điện thoại", "Sắp xếp lại nhà cửa", "Hạn chế trẻ em xem màn hình"], "explanation": "Leave, here and there, a little of the day unfurnished. Unfurnished ở đây là nghĩa bóng."}
+      ] },
+    {"id": "19", "name": "Phỏng vấn người viết tiểu sử", "summary": "Sự thật và lòng tử tế", "speakers": ["Nhà báo", "Người viết tiểu sử"],
+      "lines": [
+        {"who": 0, "text": "Your new biography is remarkably unsparing. Did the family try to talk you out of any of it?", "translation": "Cuốn tiểu sử mới của ông thẳng thắn không nương tay. Gia đình có cố thuyết phục ông bỏ phần nào không?"},
+        {"who": 1, "text": "They were scrupulously polite about it, which is how the English tell you they’re furious.", "translation": "Họ lịch sự đến từng chi tiết, và đó là cách người Anh cho bạn biết họ đang giận điên."},
+        {"who": 0, "text": "And yet you left in the letters to his brother.", "translation": "Vậy mà ông vẫn giữ những lá thư gửi người em trai."},
+        {"who": 1, "text": "I had to. Take those out and you have a plaster saint. He was capable of astonishing meanness, and he knew it, and that knowledge is what makes the late poems bearable.", "translation": "Tôi buộc phải giữ. Bỏ chúng đi thì chỉ còn một vị thánh thạch cao. Ông ấy có thể nhỏ nhen đến kinh ngạc, ông ấy biết điều đó, và chính sự tự biết ấy khiến những bài thơ cuối đời trở nên dung thứ được."},
+        {"who": 0, "text": "Is there anything you decided to withhold?", "translation": "Có điều gì ông quyết định giữ lại không công bố không?"},
+        {"who": 1, "text": "One thing. It concerned somebody who is still alive and who never asked to be a footnote.", "translation": "Một điều. Nó liên quan đến một người vẫn còn sống và chưa bao giờ xin được làm một dòng chú thích."},
+        {"who": 0, "text": "Some would call that a failure of nerve.", "translation": "Có người sẽ gọi đó là thiếu can đảm."},
+        {"who": 1, "text": "Some already have. I’d say that a biographer’s license covers the dead, and only grudgingly extends to bystanders.", "translation": "Có người đã gọi thế rồi. Tôi cho rằng giấy phép của người viết tiểu sử chỉ áp dụng với người chết, và chỉ miễn cưỡng mở rộng tới người ngoài cuộc."},
+        {"who": 0, "text": "After eleven years in his company, do you actually like him?", "translation": "Sau mười một năm bầu bạn với ông ấy, ông có thật sự thích ông ấy không?"},
+        {"who": 1, "text": "On alternate Tuesdays. But I’ve never once been bored by him, and I can’t say that of many people I like.", "translation": "Lúc có lúc không. Nhưng tôi chưa một lần thấy chán ông ấy, và tôi không thể nói thế về nhiều người mà tôi thích."}
+      ],
+      "questions": [
+        {"id": "en19-0", "prompt": "Vì sao ông giữ lại những lá thư?", "answer": "Để nhân vật không bị tô thành thánh", "distractors": ["Để trả thù gia đình", "Vì nhà xuất bản yêu cầu", "Để sách bán chạy"], "explanation": "Take those out and you have a plaster saint."},
+        {"id": "en19-1", "prompt": "Ông đã giấu đi điều gì?", "answer": "Chuyện liên quan đến một người còn sống", "distractors": ["Một bài thơ dở", "Bệnh của nhà thơ", "Lời đe dọa của gia đình nhà thơ với ông"], "explanation": "It concerned somebody who is still alive."},
+        {"id": "en19-2", "prompt": "“On alternate Tuesdays” cho thấy ông cảm thấy thế nào về nhà thơ?", "answer": "Lúc thích lúc không", "distractors": ["Rất yêu quý", "Ghét cay đắng", "Hoàn toàn thờ ơ"], "explanation": "Cách nói đùa: cứ cách một thứ ba mới thích, tức là lúc thích lúc không."}
+      ] },
+    {"id": "20", "name": "Bài phát biểu của thẩm phán về hưu", "summary": "Về sự nghi ngờ",
+      "lines": [
+        {"text": "When I was first appointed to the bench, an older colleague gave me a fountain pen and a warning.", "translation": "Khi tôi mới được bổ nhiệm làm thẩm phán, một đồng nghiệp lớn tuổi tặng tôi một cây bút máy và một lời cảnh báo."},
+        {"text": "The pen has long since leaked its last; the warning has held up rather better.", "translation": "Cây bút từ lâu đã rỉ hết mực; lời cảnh báo thì bền hơn nhiều."},
+        {"text": "Beware, he said, of the morning on which you wake up certain.", "translation": "Hãy coi chừng, ông nói, cái buổi sáng mà anh thức dậy thấy mình chắc chắn."},
+        {"text": "I took this, in my vanity, for the melancholy of a tired man.", "translation": "Trong lúc tự phụ, tôi coi đó là nỗi u sầu của một người đã mệt mỏi."},
+        {"text": "It took me the better part of a decade, and one judgment I would give a great deal to have back, to see that he’d been handing me the whole of the job.", "translation": "Phải mất gần một thập kỷ, và một phán quyết mà tôi sẵn lòng đánh đổi rất nhiều để được rút lại, tôi mới thấy ông đã trao cho tôi toàn bộ cốt lõi của nghề."},
+        {"text": "For the law does not ask us to be free of doubt. It asks us to act in spite of it, and to show our working.", "translation": "Bởi luật pháp không đòi chúng ta hết nghi ngờ. Nó đòi chúng ta hành động bất chấp nghi ngờ, và trình bày rõ lập luận của mình."},
+        {"text": "A reasoned judgment is, when all is said and done, an invitation to be proved wrong by somebody cleverer.", "translation": "Một phán quyết có lập luận, suy cho cùng, là lời mời để ai đó thông minh hơn chứng minh ta sai."},
+        {"text": "I have been overturned on appeal eleven times. Nine of them stung, and two of them, I now believe, were mistaken.", "translation": "Tôi đã bị tòa phúc thẩm bác mười một lần. Chín lần làm tôi đau, và hai lần, giờ tôi tin, là họ nhầm."},
+        {"text": "But I never once thought that the system would have been better off had nobody been allowed to try.", "translation": "Nhưng chưa một lần tôi nghĩ hệ thống sẽ tốt hơn nếu không ai được phép thử."},
+        {"text": "To those of you starting out, I have no fountain pens, only the same warning, a little the worse for wear, and I commend it to you.", "translation": "Với các bạn mới vào nghề, tôi không có bút máy, chỉ có đúng lời cảnh báo ấy, hơi sờn đi một chút, và tôi xin gửi gắm nó cho các bạn."}
+      ],
+      "questions": [
+        {"id": "en20-0", "prompt": "Lời cảnh báo của người đồng nghiệp là gì?", "answer": "Coi chừng khi thấy mình quá chắc chắn", "distractors": ["Đừng tin luật sư", "Đừng làm việc khi mệt", "Giữ kín ý kiến riêng"], "explanation": "Beware of the morning on which you wake up certain."},
+        {"id": "en20-1", "prompt": "Lúc đầu ông nghĩ gì về lời cảnh báo?", "answer": "Chỉ là nỗi buồn của người mệt mỏi", "distractors": ["Là lời khuyên quý nhất ông từng nhận", "Là lời đe dọa", "Là câu nói đùa"], "explanation": "I took this, in my vanity, for the melancholy of a tired man."},
+        {"id": "en20-2", "prompt": "Ông nghĩ gì về việc phán quyết bị bác?", "answer": "Cần thiết cho hệ thống dù có lúc đau", "distractors": ["Là nỗi nhục lớn", "Nên bị hạn chế", "Luôn luôn đúng"], "explanation": "I never once thought that the system would have been better off had nobody been allowed to try."}
+      ] }
+  ]
+}
