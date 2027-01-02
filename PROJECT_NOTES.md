@@ -17,14 +17,14 @@ Mỗi ô: số từ (và cụm), chủ điểm ngữ pháp, hội thoại, bài 
 |---|---|---|---|---|---|
 | Nhập môn | 62, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 | 48, 1, 1, 1, 0 |
 | A1 (HSK 1) | 96, 3, 2, 2, 2 | 114, 3, 2, 2, 1 | 96, 3, 2, 2, 2 | 96, 4, 2, 2, 1 | 96, 4, 2, 2, 1 |
-| A2 (HSK 2) | 138, 3, 4, 4, 3 | 103, 3, 4, 3, 3 | 105, 4, 2, 3, 4 | 96, 3, 2, 2, 2 | 96, 3, 2, 2, 2 |
-| B1 (HSK 3) | 139, 6, 3, 4, 5 | 99, 6, 3, 4, 8 | 100, 6, 2, 6, 6 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 2 |
+| A2 (HSK 2) | 151, 3, 4, 4, 3 | 185, 3, 4, 3, 3 | 183, 4, 2, 3, 4 | 174, 3, 2, 2, 2 | 174, 3, 2, 2, 2 |
+| B1 (HSK 3) | 288, 6, 3, 4, 5 | 180, 6, 3, 4, 8 | 178, 6, 2, 6, 6 | 174, 3, 2, 2, 3 | 174, 3, 2, 2, 2 |
 | B2 (HSK 4) | 96, 3, 2, 2, 4 | 96, 3, 2, 2, 9 | 116, 4, 2, 2, 11 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 5 |
 | C1 (HSK 5) | 96, 3, 2, 2, 11 | 96, 3, 2, 2, 5 | 96, 6, 2, 2, 3 | 96, 3, 2, 2, 2 | 96, 3, 2, 2, 4 |
 | C2 (HSK 6) | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 5 | 96, 3, 2, 2, 8 | 96, 3, 2, 2, 3 | 96, 3, 2, 2, 4 |
-| **Tổng** | 723, 22, 16, 17, 30 | 652, 22, 16, 16, 31 | 657, 27, 13, 18, 34 | 624, 20, 13, 13, 14 | 624, 20, 13, 13, 18 |
+| **Tổng** | 885, 22, 16, 17, 30 | 815, 22, 16, 16, 31 | 813, 27, 13, 18, 34 | 780, 20, 13, 13, 14 | 780, 20, 13, 13, 18 |
 
-Ngoài ra: Nhật có 208 kana, 445 kanji, 11 thể với 16 động từ mẫu; Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (657 gồm 462 từ, 107 phrasal verb, 88 idiom).
+Ngoài ra: Nhật có 208 kana, 445 kanji, 11 thể với 16 động từ mẫu; Pháp có 27 cách viết và âm, 8 thì với 16 động từ mẫu; Trung có 214 bộ thủ và 54 âm pinyin; Nga có 33 chữ cái và 3 thì; Anh có 12 thì và đề Part 5 (813 gồm 618 từ, 107 phrasal verb, 88 idiom).
 
 **Chuẩn chung cho mọi ngôn ngữ, kể cả ngôn ngữ thêm sau:** bảy bậc. Nhập môn ít nhất 48 từ, 1 ngữ pháp, 1 hội thoại, 1 bài đọc. Từ A1 tới C2, mỗi bậc ít nhất 96 từ, 3 ngữ pháp, 2 hội thoại, 2 bài đọc, 1 tác phẩm. `FLOOR` trong `tests/path.test.mjs` kiểm tra. Ngôn ngữ chưa đủ bậc phải có `"isGrowing": true` trong `language.json`, đủ bảy bậc thì bỏ dòng đó. Ghép HSK 1 tới 6 với A1 tới C2 chỉ là thứ tự học trong app, không phải quy đổi bằng cấp: Fachverband Chinesisch xếp HSK 6 chỉ khoảng B2.
 
@@ -144,6 +144,12 @@ Mã tự sinh: `bs-` ghép câu, `rtw-` gõ từ Nga, `ftw-` gõ từ Pháp, `fv
 - Nghĩa tiếng Việt, câu ví dụ, câu hỏi và giải thích là tự soạn, **chưa có người bản ngữ xem lại**.
 
 ## Nhật ký
+
+### 2027-01-02: Thêm 793 từ A2 và B1
+- **Nội dung thêm:** Trung 162, Nga 163, Anh 156, Pháp 156, Nhật 156 từ. Bài học mới: Trung `hsk2-10`, `hsk3-11` tới `hsk3-20`; Nga `a2-10` tới `a2-15`, `b1-9` tới `b1-14`; Anh `a2-9` tới `a2-14`, `b1-10` tới `b1-15`; Pháp và Nhật `a2-9` tới `a2-14`, `b1-9` tới `b1-14`. Đều nằm ngay trước bài kinh điển của bậc.
+- **Tiếng Trung giờ đủ từ HSK 2.0 cấp 1 tới 3**, trừ các cặp như 虽然……但是…… thì học từng từ. Còn thiếu 509 từ cấp 4. Kỳ thi đã chuyển sang HSK 3.0 từ tháng 12/2026 với danh sách từ khác, chưa đối chiếu theo danh sách đó.
+- **Công cụ soạn:** `/mnt/project-files/ba-thu-tieng/cong-cu-tu-vung/` (ngoài repo). Nguồn là `<mã>.txt`, `gan-nghia.txt` (nhóm gần nghĩa). `chk.py` soát từ điển, `build.py` chèn vào `data/`, `ids.mjs` thêm mã. `build.py` chỉ chạy được một lần trên bản chưa có các từ này.
+- **Đã soát:** pinyin với CC-CEDICT, trọng âm và dạng từ Nga với OpenRussian, chính tả Anh và Pháp, giống với Lefff, cách đọc tiếng Nhật với JMdict và UniDic. Chưa có người bản ngữ xem lại.
 
 ### 2026-12-31: Tiếng Nhật B1 tới C2, đủ bảy bậc
 - **Nội dung thêm:** 384 từ, 284 kanji, chủ điểm `jg8` tới `jg19`, hội thoại `jd5` tới `jd12`, bài đọc `jr5` tới `jr12`, bốn thể `passive`, `causative`, `causativepassive`, `imperative`. Bỏ `isGrowing` của tiếng Nhật.

@@ -30,6 +30,7 @@
       {"id":"hsk2-7","name":"Sinh hoạt và thể thao","items":["hz-开始","hz-准备","hz-休息","hz-起床","hz-上班","hz-生病","hz-旅游","hz-运动","hz-跑步","hz-游泳","hz-唱歌","hz-跳舞","hz-踢足球","hz-欢迎"],"dialogues":["5"],"readings":["4"]},
       {"id":"hsk2-8","name":"Tính từ và màu sắc","items":["hz-高","hz-长","hz-新","hz-贵","hz-便宜","hz-快","hz-慢","hz-远","hz-近","hz-忙","hz-累","hz-对","hz-错","hz-好吃","hz-快乐","hz-白","hz-黑","hz-红"],"readings":["2"]},
       {"id":"hsk2-9","name":"Phó từ và từ nối","items":["hz-也","hz-还","hz-再","hz-最","hz-真","hz-非常","hz-已经","hz-正在","hz-一起","hz-别","hz-可能","hz-从","hz-离","hz-因为","hz-所以","hz-但是","hz-为什么"],"grammar":["5"],"dialogues":["4"]},
+      {"id":"hsk2-10","name":"Từ nhỏ và thời tiết","items":["hz-一下","hz-往","hz-得","hz-过","hz-着","hz-比","hz-虽然","hz-宾馆","hz-打篮球","hz-日","hz-晴","hz-阴","hz-雪"]},
       {"id":"hsk2-classics","name":"Tác phẩm kinh điển","readings":["c1","c2","c10"]}
     ]},
     {"id":"hsk3","name":"B1 (HSK 3)","summary":"Kể chuyện, so sánh, nêu ý kiến","lessons":[
@@ -43,6 +44,16 @@
       {"id":"hsk3-8","name":"Thời gian và thiên nhiên","items":["hz-季节","hz-春天","hz-夏天","hz-秋天","hz-冬天","hz-太阳","hz-月亮","hz-刮风","hz-周末","hz-节日","hz-以前","hz-最近","hz-后来","hz-刚才"],"grammar":["11"],"dialogues":["8"],"readings":["8"]},
       {"id":"hsk3-9","name":"Phó từ và từ nối","items":["hz-如果","hz-或者","hz-而且","hz-为了","hz-除了","hz-经常","hz-总是","hz-一定","hz-一直","hz-终于","hz-突然","hz-其实","hz-特别","hz-更","hz-几乎"],"grammar":["10"]},
       {"id":"hsk3-10","name":"Bộ thủ ít gặp","groups":["radical-rare"]},
+      {"id":"hsk3-11","name":"Trường lớp","items":["hz-作业","hz-成绩","hz-年级","hz-班","hz-数学","hz-历史","hz-体育","hz-词典","hz-句子","hz-黑板","hz-笔记本","hz-中文","hz-留学","hz-教","hz-讲"]},
+      {"id":"hsk3-12","name":"Giải trí và sở thích","items":["hz-音乐","hz-节目","hz-游戏","hz-爱好","hz-感兴趣","hz-比赛","hz-爬山","hz-画","hz-照片","hz-照相机","hz-故事","hz-新闻","hz-文化","hz-有名"]},
+      {"id":"hsk3-13","name":"Thiên nhiên và màu sắc","items":["hz-动物","hz-熊猫","hz-马","hz-鸟","hz-草","hz-花","hz-树","hz-春","hz-夏","hz-秋","hz-冬","hz-绿","hz-蓝","hz-黄河","hz-世界"]},
+      {"id":"hsk3-14","name":"Phương hướng và nơi chốn","items":["hz-东","hz-西","hz-南","hz-北方","hz-中间","hz-楼","hz-层","hz-角","hz-站","hz-洗手间","hz-起飞","hz-离开","hz-经过","hz-接","hz-过去"]},
+      {"id":"hsk3-15","name":"Lượng từ và con số","items":["hz-万","hz-半","hz-刻","hz-元","hz-分","hz-双","hz-条","hz-辆","hz-位","hz-种","hz-段","hz-口","hz-包","hz-米","hz-一共"]},
+      {"id":"hsk3-16","name":"Hành động thường ngày","items":["hz-完成","hz-结束","hz-解决","hz-发现","hz-遇到","hz-照顾","hz-聊天","hz-上网","hz-发","hz-电子邮件","hz-用","hz-关","hz-试","hz-哭","hz-起来"]},
+      {"id":"hsk3-17","name":"Dự định và yêu cầu","items":["hz-打算","hz-愿意","hz-同意","hz-要求","hz-需要","hz-应该","hz-必须","hz-了解","hz-放心","hz-小心","hz-办法","hz-机会","hz-关系","hz-水平","hz-声音"]},
+      {"id":"hsk3-18","name":"Tính chất","items":["hz-一样","hz-一般","hz-安静","hz-干净","hz-容易","hz-难","hz-方便","hz-清楚","hz-重要","hz-主要","hz-奇怪","hz-热情","hz-坏","hz-旧","hz-短","hz-差"]},
+      {"id":"hsk3-19","name":"Thời gian và trình tự","items":["hz-先","hz-然后","hz-最后","hz-马上","hz-一会儿","hz-一边","hz-久","hz-又","hz-越","hz-极","hz-多么","hz-比较","hz-当然"]},
+      {"id":"hsk3-20","name":"Giới từ, đại từ và từ nối","items":["hz-把","hz-被","hz-跟","hz-为","hz-向","hz-关于","hz-根据","hz-像","hz-自己","hz-别人","hz-其他","hz-只","hz-只有","hz-不但","hz-地","hz-啊"]},
       {"id":"hsk3-classics","name":"Tác phẩm kinh điển","readings":["c3","c4","c11","c12","c13"]}
     ]},
     {"id":"hsk4","name":"B2 (HSK 4)","summary":"Bàn luận, từ nối phức tạp, tản văn ngắn","lessons":[

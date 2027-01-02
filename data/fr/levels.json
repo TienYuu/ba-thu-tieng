@@ -29,6 +29,12 @@
       {"id":"a2-6","name":"Cảm xúc và tính cách","items":["fw-heureux","fw-triste","fw-content","fw-gentil","fw-inquiet","fw-en-colère","fw-drôle","fw-timide","fw-la-peur","fw-espérer","fw-rire","fw-pleurer"]},
       {"id":"a2-7","name":"Kể chuyện","items":["fw-d-abord","fw-ensuite","fw-enfin","fw-soudain","fw-pendant","fw-depuis","fw-déjà","fw-souvent","fw-parfois","fw-jamais","fw-parce-que","fw-quand"],"tenses":["imparfait"],"readings":["4"]},
       {"id":"a2-8","name":"Nhà hàng và ngày lễ","items":["fw-le-restaurant","fw-la-carte","fw-le-serveur","fw-une-entrée","fw-le-dessert","fw-l-addition","fw-un-anniversaire","fw-le-cadeau","fw-la-fête","fw-inviter","fw-offrir","fw-délicieux"],"grammar":["7"]},
+      {"id":"a2-9","name":"Nhà cửa và đồ dùng","items":["fw-le-salon","fw-un-escalier","fw-un-étage","fw-un-ascenseur","fw-les-meubles","fw-le-miroir","fw-une-assiette","fw-un-verre","fw-la-fourchette","fw-le-couteau","fw-la-cuillère","fw-une-serviette","fw-le-réfrigérateur"]},
+      {"id":"a2-10","name":"Gia đình và con người","items":["fw-les-parents","fw-la-grand-mère","fw-le-grand-père","fw-un-oncle","fw-une-tante","fw-un-cousin","fw-le-mari","fw-un-garçon","fw-une-personne","fw-les-gens","fw-mince","fw-intelligent","fw-marié"]},
+      {"id":"a2-11","name":"Món ăn","items":["fw-le-poulet","fw-le-bœuf","fw-une-pomme-de-terre","fw-une-tomate","fw-une-orange","fw-le-sucre","fw-le-sel","fw-le-beurre","fw-le-lait","fw-la-soupe","fw-une-bouteille","fw-sucré","fw-avoir-faim"]},
+      {"id":"a2-12","name":"Động từ hằng ngày","items":["fw-se-lever","fw-se-coucher","fw-ouvrir","fw-fermer","fw-chercher","fw-trouver","fw-attendre","fw-répondre","fw-demander","fw-aider","fw-donner","fw-mettre","fw-entrer"]},
+      {"id":"a2-13","name":"Tính từ và vị trí","items":["fw-long","fw-court","fw-propre","fw-sale","fw-lourd","fw-rapide","fw-libre","fw-occupé","fw-devant","fw-derrière","fw-sous","fw-entre","fw-loin"]},
+      {"id":"a2-14","name":"Giải trí và thời gian","items":["fw-la-musique","fw-une-chanson","fw-un-film","fw-un-jeu","fw-le-musée","fw-la-piscine","fw-nager","fw-courir","fw-danser","fw-le-week-end","fw-une-année","fw-tard","fw-tôt"]},
       {"id":"a2-classics","name":"Hugo và La Fontaine","readings":["c1","c2"]}
     ]},
     {"id":"b1","name":"B1","summary":"Nêu ý kiến, kể kinh nghiệm, tương lai và giả định","lessons":[
@@ -40,6 +46,12 @@
       {"id":"b1-6","name":"Công nghệ và truyền thông","items":["fw-un-écran","fw-un-logiciel","fw-télécharger","fw-un-mot-de-passe","fw-un-réseau","fw-envoyer","fw-recevoir","fw-un-courriel","fw-une-panne","fw-réparer","fw-utile","fw-fonctionner"],"tenses":["conditionnel"],"grammar":["9"]},
       {"id":"b1-7","name":"Cảm xúc sâu hơn","items":["fw-la-joie","fw-la-tristesse","fw-la-colère","fw-la-honte","fw-fier","fw-jaloux","fw-déçu","fw-étonné","fw-s-inquiéter","fw-s-ennuyer","fw-plaire","fw-manquer"],"readings":["6"]},
       {"id":"b1-8","name":"Từ nối ý","items":["fw-cependant","fw-pourtant","fw-donc","fw-puisque","fw-grâce-à","fw-à-cause-de","fw-au-lieu-de","fw-sauf","fw-surtout","fw-environ","fw-plutôt","fw-malgré"]},
+      {"id":"b1-9","name":"Học hành và ngôn ngữ","items":["fw-une-matière","fw-les-connaissances","fw-une-note","fw-une-langue","fw-la-traduction","fw-une-règle","fw-une-phrase","fw-un-mot","fw-une-erreur","fw-expliquer","fw-traduire","fw-enseigner","fw-un-diplôme"]},
+      {"id":"b1-10","name":"Hành động và thay đổi","items":["fw-commencer","fw-arrêter","fw-continuer","fw-changer","fw-devenir","fw-décider","fw-choisir","fw-perdre","fw-gagner","fw-rendre","fw-emprunter","fw-prêter","fw-déménager"]},
+      {"id":"b1-11","name":"Ăn mặc, tiêu dùng","items":["fw-les-vêtements","fw-la-mode","fw-une-réduction","fw-la-qualité","fw-un-produit","fw-une-commande","fw-livrer","fw-rembourser","fw-dépenser","fw-faire-la-queue","fw-se-plaindre","fw-léger","fw-confortable"]},
+      {"id":"b1-12","name":"Sức khỏe và lối sống","items":["fw-la-santé","fw-une-habitude","fw-un-régime","fw-le-sommeil","fw-une-douleur","fw-un-rhume","fw-une-blessure","fw-une-ordonnance","fw-respirer","fw-se-sentir","fw-grossir","fw-maigrir","fw-fort"]},
+      {"id":"b1-13","name":"Thiên nhiên và nơi ở","items":["fw-la-campagne","fw-la-forêt","fw-une-rivière","fw-un-lac","fw-une-île","fw-un-oiseau","fw-un-cheval","fw-le-ciel","fw-une-étoile","fw-un-village","fw-un-loyer","fw-un-orage","fw-la-chaleur"]},
+      {"id":"b1-14","name":"Thời gian và mức độ","items":["fw-autrefois","fw-récemment","fw-bientôt","fw-tout-de-suite","fw-pendant-que","fw-avant","fw-après","fw-presque","fw-assez","fw-trop","fw-seulement","fw-par-exemple","fw-à-peu-près"]},
       {"id":"b1-classics","name":"Verlaine và Perrault","readings":["c3","c4","c5"]}
     ]},
     {"id":"b2","name":"B2","summary":"Tranh luận, xã hội, văn hóa, subjonctif","lessons":[

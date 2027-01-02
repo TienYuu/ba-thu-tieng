@@ -43,6 +43,12 @@
     {"id": "a2-kanji6", "name": "Kanji 6: 考 知 近 遠...", "items": ["jk-考", "jk-知", "jk-近", "jk-遠", "jk-長", "jk-早", "jk-明", "jk-暑", "jk-寒", "jk-楽", "jk-古"]},
     {"id": "a2-7", "name": "Cảm xúc và suy nghĩ", "items": ["jw-思う", "jw-考える", "jw-分かる", "jw-知る", "jw-嬉しい", "jw-悲しい", "jw-心配", "jw-笑う", "jw-泣く", "jw-難しい", "jw-簡単", "jw-大切"], "grammar": ["5"], "tenses": ["ba"]},
     {"id": "a2-8", "name": "Gặp gỡ và hẹn hò", "items": ["jw-会う", "jw-待つ", "jw-約束", "jw-手紙", "jw-予定", "jw-招待", "jw-結婚", "jw-あげる", "jw-もらう", "jw-くれる", "jw-一緒に", "jw-遅れる"], "grammar": ["6"], "dialogues": ["4"], "tenses": ["volitional"]},
+    {"id": "a2-9", "name": "Đồ dùng và quần áo", "items": ["jw-机", "jw-椅子", "jw-鍵", "jw-箱", "jw-冷蔵庫", "jw-眼鏡", "jw-帽子", "jw-シャツ", "jw-ズボン", "jw-お皿", "jw-箸", "jw-荷物", "jw-新聞"]},
+    {"id": "a2-10", "name": "Ăn uống", "items": ["jw-料理", "jw-朝ご飯", "jw-晩ご飯", "jw-卵", "jw-塩", "jw-砂糖", "jw-お菓子", "jw-お酒", "jw-甘い", "jw-辛い", "jw-まずい", "jw-お腹", "jw-食堂"]},
+    {"id": "a2-11", "name": "Động từ hằng ngày", "items": ["jw-洗う", "jw-切る", "jw-座る", "jw-立つ", "jw-持つ", "jw-貸す", "jw-借りる", "jw-返す", "jw-消す", "jw-呼ぶ", "jw-歌う", "jw-走る", "jw-急ぐ"]},
+    {"id": "a2-12", "name": "Tính từ và trạng từ", "items": ["jw-長い", "jw-短い", "jw-広い", "jw-狭い", "jw-明るい", "jw-暗い", "jw-早い", "jw-若い", "jw-有名", "jw-便利", "jw-時々", "jw-少し", "jw-全部"]},
+    {"id": "a2-13", "name": "Thời gian và vị trí", "items": ["jw-午前", "jw-午後", "jw-来週", "jw-先週", "jw-去年", "jw-夏休み", "jw-前", "jw-後ろ", "jw-中", "jw-外", "jw-隣", "jw-道", "jw-橋"]},
+    {"id": "a2-14", "name": "Người và hoạt động", "items": ["jw-祖父", "jw-祖母", "jw-両親", "jw-夫", "jw-妻", "jw-大人", "jw-店員", "jw-趣味", "jw-散歩", "jw-料金", "jw-交差点", "jw-郵便局", "jw-声"]},
     {"id": "a2-classics", "name": "Haiku và Urashima Tarō", "readings": ["c1", "c2"]}
   ] },
   {"id": "b1", "name": "B1 (N3)", "summary": "Ý kiến, kinh nghiệm, bị động, điều kiện", "lessons": [
@@ -59,6 +65,12 @@
     {"id": "b1-6", "name": "Thiên nhiên và môi trường", "items": ["jw-環境", "jw-自然", "jw-地震", "jw-台風", "jw-気温", "jw-森", "jw-湖", "jw-景色", "jw-動物", "jw-植物", "jw-捨てる", "jw-守る"], "readings": ["6"]},
     {"id": "b1-7", "name": "Công việc và dự định", "items": ["jw-給料", "jw-残業", "jw-面接", "jw-経済", "jw-目的", "jw-目標", "jw-計画", "jw-準備", "jw-辞める", "jw-選ぶ", "jw-決める", "jw-間に合う"], "grammar": ["10"], "dialogues": ["6"]},
     {"id": "b1-8", "name": "Cảm xúc và ý kiến", "items": ["jw-意見", "jw-賛成", "jw-反対", "jw-理由", "jw-感じる", "jw-恥ずかしい", "jw-寂しい", "jw-怖い", "jw-怒る", "jw-楽しむ", "jw-期待", "jw-感謝"], "tenses": ["imperative"]},
+    {"id": "b1-9", "name": "Học hành và ngôn ngữ", "items": ["jw-大学", "jw-卒業", "jw-入学", "jw-留学", "jw-科学", "jw-数学", "jw-問題", "jw-辞書", "jw-言葉", "jw-文章", "jw-説明", "jw-翻訳", "jw-発音"]},
+    {"id": "b1-10", "name": "Hành động và thay đổi", "items": ["jw-変わる", "jw-変える", "jw-集める", "jw-集まる", "jw-見つける", "jw-落とす", "jw-拾う", "jw-壊れる", "jw-直す", "jw-起こる", "jw-逃げる", "jw-助ける", "jw-届く"]},
+    {"id": "b1-11", "name": "Giao tiếp và ý kiến", "items": ["jw-連絡", "jw-案内", "jw-紹介", "jw-注意", "jw-会話", "jw-返事", "jw-冗談", "jw-嘘", "jw-本当", "jw-必要", "jw-特別", "jw-丁寧", "jw-親切"]},
+    {"id": "b1-12", "name": "Mua sắm và dịch vụ", "items": ["jw-値段", "jw-割引", "jw-財布", "jw-注文", "jw-予約", "jw-品物", "jw-売り場", "jw-受付", "jw-両替", "jw-無料", "jw-足りる", "jw-並ぶ", "jw-選手"]},
+    {"id": "b1-13", "name": "Trạng từ và từ nối", "items": ["jw-最近", "jw-最初", "jw-最後", "jw-急に", "jw-特に", "jw-絶対に", "jw-必ず", "jw-多分", "jw-やっと", "jw-ずっと", "jw-しかし", "jw-だから", "jw-例えば"]},
+    {"id": "b1-14", "name": "Đời sống", "items": ["jw-生活", "jw-人生", "jw-将来", "jw-昔", "jw-季節", "jw-空気", "jw-石", "jw-星", "jw-月", "jw-鳥", "jw-試合", "jw-勝つ", "jw-負ける"]},
     {"id": "b1-classics", "name": "Nhà hàng lắm yêu cầu", "readings": ["c3", "c4"]}
   ] },
   {"id": "b2", "name": "B2 (N2)", "summary": "Xã hội, kính ngữ, văn viết", "lessons": [
